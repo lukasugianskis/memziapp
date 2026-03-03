@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Account / Login</title>
+<link rel="icon" href="images/favicon.ico" type="image/ico">
+
+<!-- Firebase (compat) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
+body { margin: 0; height: 100vh; background: #f6f7f9; display: flex; align-items: center; justify-content: center; }
+.card { width: 420px; background: #fff; border-radius: 28px; padding: 40px 36px; box-shadow: 0 0 0 1px #e5e9f0; text-align: center; overflow: hidden; position: relative; }
+.brand { display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; font-size: 22px; margin-bottom: 18px; }
+.brand img { width: 28px; height: 28px; }
+h1 { margin: 0 0 24px; font-size: 36px; font-weight: 800; color: #0f172a; }
+.toggle { display: flex; background: #f1f4f9; border-radius: 999px; padding: 6px; margin: 0 auto 26px; width: fit-content; }
+.toggle button { border: none; background: transparent; padding: 10px 22px; border-radius: 999px; font-weight: 600; cursor: pointer; color: #64748b; transition: 0.3s; }
+.toggle .active { background: #fff; color: #0f172a; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.auth-btn { width: 100%; padding: 14px; border-radius: 999px; border: 2px solid #e5e9f0; background: #fff; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer; color: #0f172a; margin-bottom: 14px; }
+.auth-btn:hover { background: #f1f4f9; }
+.divider { display: flex; align-items: center; gap: 12px; margin: 26px 0; color: #64748b; font-weight: 600; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: #e5e9f0; }
+input { width: 100%; padding: 14px; border-radius: 999px; border: 2px solid #e5e9f0; font-size: 15px; margin-bottom: 12px; }
+.slide-down { max-height: 0; overflow: hidden; transition: max-height 0.6s ease, opacity 0.8s ease; opacity: 0; }
+.slide-down.active { max-height: 500px; opacity: 1; transition: max-height 0.6s ease, opacity 0.8s ease 0s; }
+.microsoft-btn { background: #fff; border: 2px solid #e5e9f0; color: #0f172a; }
+.microsoft-btn:hover { background: #f3f4f6; }
+.microsoft-icon { color: #00a4ef; font-weight: bold; }
+.note { font-size: 13px; color:#64748b; margin-top:8px;}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="app">
+
+  <div class="brand">
+    <img src="images/webicon.svg" alt="">
+    memzi.app
+  </div>
+
+  <h1>Let's get started!</h1>
+
+  <div class="toggle">
+    <button id="signupTab">Sign up</button>
+    <button id="signinTab" class="active">Sign in</button>
+  </div>
+
+  <button class="auth-btn" onclick="showEmail()">
+    <i class="fa-regular fa-envelope"></i>
+    Sign in with Email
+  </button>
+
+  <div class="divider">Other options</div>
+
+  <button class="auth-btn" onclick="googleLogin()">
+    <i class="fa-brands fa-google"></i>
+    Sign in with Google
+  </button>
+
+  <button class="auth-btn microsoft-btn" onclick="microsoftLogin()">
+    <i class="fa-brands fa-microsoft microsoft-icon"></i>
+    Sign in with Microsoft
+  </button>
+
+  <!-- Email Sign In -->
+  <div id="emailSignInBox" class="slide-down">
+    <input id="signinEmail" type="email" placeholder="Email">
+    <input id="signinPassword" type="password" placeholder="Password">
+    <button class="auth-btn" onclick="emailSignIn()">Continue</button>
+  </div>
+
+  <!-- Email Sign Up -->
+  <div id="signupForm" class="slide-down">
+    <input id="signupEmail" type="email" placeholder="Email">
+    <input id="signupPassword" type="password" placeholder="Password">
+    <button class="auth-btn" onclick="emailSignUp()">
+      <i class="fa-solid fa-user-plus"></i>
+      Sign Up
+    </button>
+    <p class="note">We’ll send a short verification code to your email.</p>
+  </div>
+
+</div>
+
+<script>
+/* Firebase init (compat) */
+firebase.initializeApp({
+  apiKey: "AIzaSyCCVCdehMJHuPCN_YblbANoY_wxplCZY6o",
+  authDomain: "memzi-app.firebaseapp.com",
+  projectId: "memzi-app",
+  storageBucket: "memzi-app.firebasestorage.app",
+  messagingSenderId: "349085053833",
+  appId: "1:349085053833:web:453159a83aef206ff02758"
+});
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+/* Persist session across restarts */
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(console.error);
+
+/* EmailJS */
+emailjs.init("YOUR_EMAILJS_PUBLIC_KEY");
+
+/* Tabs */
+const signupTab = document.getElementById('signupTab');
+const signinTab = document.getElementById('signinTab');
+const signupForm = document.getElementById('signupForm');
+const emailSignInBox = document.getElementById('emailSignInBox');
+
+signupTab.onclick = () => {
+  signupForm.classList.add("active");
+  emailSignInBox.classList.remove("active");
+  signupTab.classList.add("active");
+  signinTab.classList.remove("active");
+};
+signinTab.onclick = () => {
+  signupForm.classList.remove("active");
+  emailSignInBox.classList.remove("active");
+  signinTab.classList.add("active");
+  signupTab.classList.remove("active");
+};
+function showEmail() { emailSignInBox.classList.toggle("active"); }
+
+/* Helpers */
+const USERS_COLLECTION = "users";
+function firstWord(name) { return String(name || '').trim().split(/\s+/)[0] || 'User'; }
+function deriveUsername(email, displayName) {
+  if (displayName && displayName.trim()) return displayName.trim();
+  if (email && email.includes('@')) return email.split('@')[0];
+  return 'User';
+}
+function avatarFallback(username) {
+  // Single initial to avoid "GU"
+  return `https://ui-avatars.com/api/?name=${encodeURIComponent(firstWord(username))}&length=1&background=EEF2F7&color=4A4F56`;
+}
+async function ensureProfile(user) {
+  if (!user) return null;
+  const ref = db.collection(USERS_COLLECTION).doc(user.uid);
+  const snap = await ref.get();
+  
+  console.log('ensureProfile called for user:', user.uid);
+  console.log('User document exists:', snap.exists);
+  
+  if (!snap.exists) {
+    // Create a minimal profile with streak tracking; onboarding can refine it later
+    const username = deriveUsername(user.email || '', user.displayName || '');
+    const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+    
+    console.log('Creating new user document with stats');
+    
+    await ref.set({
+      username,
+      avatarUrl: user.photoURL || '',
+      level: 1,
+      xpInLevel: 0,
+      nextLevelXp: 1500,
+      onboarded: false,
+      // Initialize stats for streak tracking
+      stats: {
+        streak: 1,
+        xp: 10,
+        coins: 5,
+        lastActive: today,
+        completions: [today],
+        frozen: []
+      },
+      // Fallback for legacy format
+      completions: [today],
+      frozen: [],
+      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    
+    console.log('User document created successfully');
+    return (await ref.get()).data();
+  } else {
+    // Touch updatedAt
+    console.log('User already exists, updating timestamp');
+    await ref.set({ updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+    return snap.data();
+  }
+}
+function routeAfterAuth(profile, user) {
+  // If onboarding already completed or username set, go to home; else onboarding
+  const hasOnboarded = !!profile?.onboarded || !!profile?.username;
+  const dest = hasOnboarded ? "home.html" : "onboarding.html";
+  window.location.href = dest;
+}
+
+/* Auth state: if already logged in, route appropriately */
+auth.onAuthStateChanged(async (user) => {
+  if (user) {
+    try {
+      const profile = await ensureProfile(user);
+      routeAfterAuth(profile, user);
+    } catch (e) {
+      console.error("Session check failed:", e);
+      window.location.href = "home.html";
+    }
+  }
+});
+
+/* Google */
+async function googleLogin() {
+  const provider = new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  try {
+    const res = await auth.signInWithPopup(provider);
+    const profile = await ensureProfile(res.user);
+    routeAfterAuth(profile, res.user);
+  } catch (error) {
+    console.error("Google login error:", error);
+    alert('Google login failed: ' + (error?.message || 'Unknown error'));
+  }
+}
+
+/* Microsoft */
+async function microsoftLogin() {
+  const provider = new firebase.auth.OAuthProvider('microsoft.com');
+  provider.setCustomParameters({ tenant: 'common', prompt: 'select_account' });
+  provider.addScope('openid'); provider.addScope('email'); provider.addScope('profile');
+  try {
+    const res = await auth.signInWithPopup(provider);
+    const profile = await ensureProfile(res.user);
+    routeAfterAuth(profile, res.user);
+  } catch (error) {
+    console.error("Microsoft login error:", error);
+    if (error.code === 'auth/popup-blocked') {
+      alert('Please allow popups or use signInWithRedirect.');
+    } else {
+      alert('Microsoft login failed: ' + (error?.message || 'Unknown error'));
+    }
+  }
+}
+
+/* Email Sign In */
+async function emailSignIn() {
+  const email = document.getElementById('signinEmail').value.trim();
+  const password = document.getElementById('signinPassword').value;
+  if (!email || !password) return alert('Please enter both email and password');
+  try {
+    const res = await auth.signInWithEmailAndPassword(email, password);
+    const profile = await ensureProfile(res.user);
+    routeAfterAuth(profile, res.user);
+  } catch (error) {
+    console.error("Email sign in error:", error);
+    alert('Sign in failed: ' + (error?.message || 'Unknown error'));
+  }
+}
+
+/* Email Sign Up WITH verification + initial profile stub */
+async function emailSignUp() {
+  const email = document.getElementById('signupEmail').value.trim();
+  const password = document.getElementById('signupPassword').value;
+  if (!email || !password) return alert('Please enter both email and password');
+  if (password.length < 6) return alert('Password should be at least 6 characters');
+
+  try {
+    const res = await auth.createUserWithEmailAndPassword(email, password);
+    const user = res.user;
+    const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+    
+    console.log('New user created:', user.uid, 'Email:', email);
+
+    // Create initial profile with stats
+    const username = deriveUsername(email, '');
+    const userDocRef = db.collection(USERS_COLLECTION).doc(user.uid);
+    
+    await userDocRef.set({
+      username,
+      avatarUrl: '',
+      level: 1,
+      xpInLevel: 0,
+      nextLevelXp: 1500,
+      onboarded: false,
+      // Initialize stats for streak tracking
+      stats: {
+        streak: 1,
+        xp: 10,
+        coins: 5,
+        lastActive: today,
+        completions: [today],
+        frozen: []
+      },
+      // Fallback for legacy format
+      completions: [today],
+      frozen: [],
+      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    
+    console.log('User document created in Firestore:', user.uid);
+
+    // Create verification code doc
+    const code = Math.floor(10000 + Math.random() * 90000).toString();
+    await db.collection("emailVerifications").doc(user.uid).set({
+      code,
+      expiresAt: firebase.firestore.Timestamp.fromDate(new Date(Date.now() + 10 * 60 * 1000))
+    });
+    
+    console.log('Verification code created');
+
+    // Send code via EmailJS (optional - may fail if not configured)
+    try {
+      await emailjs.send("service_ndf4w9i", "TEMPLATE_ID", { to_email: email, code });
+      console.log('Verification email sent');
+    } catch (emailErr) {
+      console.warn('EmailJS failed (non-critical):', emailErr);
+    }
+
+    // Go to verify then onboarding
+    window.location.href = "verify-email.html";
+  } catch (error) {
+    console.error("Sign up error:", error);
+    alert('Sign up failed: ' + (error?.message || 'Unknown error'));
+  }
+}
+</script>
+
+</body>
+</html>

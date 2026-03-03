@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Memzi | Sidebar</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+    :root{
+      --bg:#ffffff; --text:#0f1113; --muted:#6b7178; --border:#e7ebf2;
+      --radius:18px; --sidebar:260px;
+    }
+
+    *{box-sizing:border-box;}
+    html, body { height:100%; margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { background: #ffffff; color: var(--text); overflow:hidden; }
+
+    .sb {
+      width: 95%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 10px;
+      background: #ffffff;
+      border-right: 1.5px solid #e5e5e5;
+    }
+
+    /* Brand logo */
+    .sb-brand {
+      display: flex;
+      align-items: center;
+      padding-bottom: 10px;
+    }
+    .sb-brand .brand-logo {
+      height: 30px;
+      width: auto;
+      object-fit: contain;
+      margin-left: 10px;
+      margin-top: 10px;
+    }
+
+    /* Navigation links */
+    .sb-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 20px;
+    }
+    .sb-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 15px;
+      text-decoration: none;
+      color: #64748b;
+      font-weight: 600;
+      font-size: 16px;
+      transition: background 180ms ease, transform 180ms ease, color 180ms ease;
+    }
+    .sb-link .sb-arrow {
+      margin-left: auto;
+      color: inherit;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .sb-link:hover { color: #202020; background-color: #f7f7f7; }
+    .sb-link.active { background: transparent; color: #202020; border: solid 2px #e8e8e8;}
+    .sb-link .nav-img { width: 30px; height: 30px; border-radius: 0px; object-fit: fill; }
+
+    /* Footer user chip at bottom */
+    .sb-footer {
+      margin-top: auto; /* sticks to bottom */
+      padding: 6px 10px 8px 10px;
+    }
+
+    .username-row-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 -10px;
+      padding: 8px 10px;
+      border-radius: 15px;
+      width: calc(100% + 20px);
+      text-decoration: none;
+      color: inherit;
+      transition: background 180ms ease, color 180ms ease;
+    }
+    .username-row-link:hover {
+      background: #f7f7f7;
+      color: #202020;
+    }
+
+    .sidebar-settings {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      transition: transform 0.2s ease, filter 0.2s ease;
+      filter: grayscale(1) brightness(1.2);
+    }
+    .sidebar-settings:hover { transform: scale(1); }
+
+    .sb-footer .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ff9d2e;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      flex-shrink: 0;
+    }
+    .sb-footer .name {
+      font-weight: 600;
+      font-size: 16px;
+      color: #5a5e64;
+      display: inline-block;
+      max-width: 140px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      vertical-align: middle;
+    }
+
+    .user-text-and-icon {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: 1;
+      gap: 8px;
+      min-width: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sb">
+
+    <!-- Brand logo -->
+    <div class="sb-brand">
+      <img class="brand-logo" src="/docs/images/logo.png" alt="Memzi">
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sb-nav">
+      <a class="sb-link" data-route="practice" href="/docs/home.html">
+        <img class="nav-img" src="/docs/images/house.png" alt="">
+        <span>Home</span>
+        <i class="fa-solid fa-chevron-right sb-arrow" aria-hidden="true"></i>
+      </a>
+      <a class="sb-link" data-route="learn" href="/docs/subjects.html">
+        <img class="nav-img" src="/docs/images/target.png" style="scale: 0.9;">
+        <span>Practice Zone</span>
+        <i class="fa-solid fa-chevron-right sb-arrow" aria-hidden="true"></i>
+      </a>
+      <a class="sb-link" data-route="assessments" href="/docs/topics.html?subject=Biology">
+        <img class="nav-img" src="/docs/images/pencil.png" style="object-fit: contain;" alt="">
+        <span>Assessments</span>
+        <i class="fa-solid fa-chevron-right sb-arrow" aria-hidden="true"></i>
+      </a>
+       <a class="sb-link" data-route="assessments" href="/docs/topics.html?subject=Biology">
+        <img class="nav-img" src="/docs/images/graph.png" style="object-fit: contain;" alt="">
+        <span>Progress</span>
+        <i class="fa-solid fa-chevron-right sb-arrow" aria-hidden="true"></i>
+      </a>
+    </nav>
+
+    <!-- Footer: User info dynamically loaded from Firebase -->
+    <div class="sb-footer">
+      <a class="username-row-link" href="/docs/settings.html">
+        <img class="avatar" id="sidebarUserAvatarSmall" alt="Profile">
+        <span class="user-text-and-icon">
+          <span class="name" id="sidebarUsername">User</span>
+          <img src="/docs/images/settingsnew2.svg" alt="Settings" class="sidebar-settings">
+        </span>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+  const BASE = location.pathname.includes('/subjects/')
+    ? '../'
+    : '';
+
+  document.querySelectorAll('[data-route]').forEach(link => {
+    const href = link.getAttribute('href');
+    if (!href.startsWith('http')) {
+      link.setAttribute('href', BASE + href);
+    }
+  });
+
+  document.querySelectorAll('img').forEach(img => {
+    const src = img.getAttribute('src');
+    if (src && !src.startsWith('http')) {
+      img.setAttribute('src', BASE + src);
+    }
+  });
+</script>
+
+  <!-- Firebase + dynamic username/avatar -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCCVCdehMJHuPCN_YblbANoY_wxplCZY6o",
+      authDomain: "memzi-app.firebaseapp.com",
+      projectId: "memzi-app",
+      storageBucket: "memzi-app.firebasestorage.app",
+      messagingSenderId: "349085053833",
+      appId: "1:349085053833:web:453159a83aef206ff02758",
+      measurementId: "G-64N2KVKC42"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.href = "sign-in.html";
+        return;
+      }
+
+      const snap = await getDoc(doc(db, 'users', user.uid));
+      const profile = snap.exists() ? snap.data() : {};
+
+      const nameEl = document.getElementById('sidebarUsername');
+      const avatarEl = document.getElementById('sidebarUserAvatarSmall');
+
+      const displayName = profile.username || user.displayName || 'User';
+      const avatar = profile.avatarUrl || user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&length=1`;
+
+      if (nameEl) {
+        nameEl.textContent = displayName;
+        nameEl.title = displayName;
+      }
+      if (avatarEl) {
+        avatarEl.src = avatar;
+        avatarEl.alt = `${displayName} avatar`;
+      }
+    });
+  </script>
+
+</body>
+</html>

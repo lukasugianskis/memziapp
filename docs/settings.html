@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Memzi | Settings</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+    :root{
+      --bg:#ffffff; --text:#0f1113; --muted:#6b7178; --border:#d2d2d2;
+      --radius:18px; --sidebar:260px;
+      --accent:#ff8c33;
+      --danger:#e53935;
+    }
+
+    *{box-sizing:border-box;}
+    html, body { height:100%; margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { background:#f8fafc; color:var(--text); overflow:hidden; }
+
+    .sidebar-shell{
+      position:fixed;
+      left:0; top:0;
+      width:var(--sidebar);
+      height:100vh;
+      z-index:100;
+    }
+
+    .layout{
+      min-height:100vh;
+      display:grid;
+      grid-template-columns:1fr;
+      gap:20px;
+      padding:28px;
+      margin-left:var(--sidebar);
+    }
+
+    main{
+      max-width:720px;
+      width:100%;
+      margin:0 auto;
+      padding:0 8px 48px;
+      margin-top: 40px;
+    }
+
+    .settings-header{
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      margin-left: -20px;
+    }
+
+    .settings-header img{
+      width: 44px;
+      height: 44px;
+      transform: translateY(-5px);
+    }
+
+    h1{
+      margin:0 -20px 10px;
+      font-size:32px;
+      font-weight:800;
+      letter-spacing:-0.3px;
+    }
+
+    .card{
+      background:transparent;
+      border-radius:20px;
+      padding:20px;
+      transform: translateX(-40px);
+    }
+
+    .label{
+      font-weight:700;
+      color:#2c2c2c;
+      font-size:15px;
+      margin-bottom:6px;
+      display:block;
+    }
+    .input{
+      width:100%;
+      padding:14px 16px;
+      border-radius:12px;
+      border:1.4px solid #d7d7d7;
+      font-size:15px;
+      transition:border 0.15s ease, box-shadow 0.15s ease;
+      background:#fff;
+      margin-bottom: 18px;
+    }
+    .input:focus{
+      outline:none;
+      border-color:#b7c4ff;
+      box-shadow:0 0 0 3px rgba(86,122,255,0.2);
+    }
+    .input[disabled]{
+      background:#f4f4f4;
+      color:#7d7d7d;
+      cursor:not-allowed;
+    }
+
+    .avatar-wrap{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      margin-bottom:22px;
+    }
+    .avatar-circle{
+      width:108px;
+      height:108px;
+      border-radius:50%;
+      border:1.5px solid #dedede;
+      background:#fafafa;
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      position:relative;
+      box-shadow:0 6px 16px rgba(0,0,0,0.08);
+    }
+    .avatar-circle img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+    .avatar-choice{
+      width:52px; height:52px;
+      border-radius:50%;
+      cursor:pointer;
+      border:2px solid transparent;
+      object-fit:cover;
+      transition:border-color 0.15s ease;
+    }
+
+    .actions{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-top:12px;
+      flex-wrap: wrap;
+    }
+    .primary-btn{
+      padding:14px 18px;
+      border:none;
+      border-radius:14px;
+      background:#d3cec8;
+      color:#3f3a36;
+      font-weight:700;
+      cursor:pointer;
+      transition:background 0.15s ease, transform 0.12s ease;
+    }
+    .primary-btn.enabled{
+      background:#0f172a;
+      color:#fff;
+    }
+    .primary-btn:active{ transform:translateY(1px); }
+    .danger-link{
+      color:var(--danger);
+      font-weight:700;
+      cursor:pointer;
+      text-decoration:none;
+    }
+    .danger-link:hover{ text-decoration:underline; }
+    .muted-link{
+      color:#475569;
+      font-weight:700;
+      cursor:pointer;
+      text-decoration:none;
+    }
+    .muted-link:hover{ text-decoration:underline; }
+
+    .helper{
+      color:#6b7178;
+      font-size:13px;
+      margin-top:12px;
+    }
+
+    @media(max-width:960px){
+      .layout{
+        padding:22px;
+        margin-left:var(--sidebar);
+      }
+    }
+    @media(max-width:720px){
+      .layout{
+        padding:18px;
+        margin-left:0;
+      }
+      main{ padding:0 0 48px; width:100%; }
+    }
+  </style>
+</head>
+<body>
+  <div id="page">
+    <aside class="sidebar-shell" id="sidebar"></aside>
+
+    <div class="layout">
+      <main>
+        <div class="settings-header">
+          <img src="images/settings.png" alt="Settings Icon">
+          <h1>Settings</h1>
+        </div>
+        <div class="card">
+          <div class="label">Profile picture</div>
+          <div class="avatar-wrap">
+            <div class="avatar-circle">
+              <img id="avatarPreview" src="https://ui-avatars.com/api/?name=User&length=1" alt="Avatar preview">
+            </div>
+            <div>
+              <div class="label" style="margin-bottom:8px;">Choose an avatar</div>
+              <div id="avatarChoices" style="display:flex; gap:10px; flex-wrap:wrap;">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=user1" class="avatar-choice">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=user2" class="avatar-choice">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=user3" class="avatar-choice">
+              </div>
+              <div class="helper">Or keep the auto-generated initials avatar.</div>
+            </div>
+          </div>
+
+          <label class="label" for="firstName">First name</label>
+          <input class="input" id="firstName" type="text" placeholder="First name">
+
+          <label class="label" for="lastName">Last name</label>
+          <input class="input" id="lastName" type="text" placeholder="Last name">
+
+          <label class="label" for="email">Email</label>
+          <input class="input" id="email" type="email" disabled>
+
+          <div class="actions">
+            <button id="saveBtn" class="primary-btn" disabled>Save changes</button>
+            <a id="signOut" class="muted-link" href="#">Sign out</a>
+            <a id="deleteAccount" class="danger-link" href="#">Delete account</a>
+          </div>
+          <div id="statusMsg" class="helper" style="margin-top:8px;"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged, updateProfile, deleteUser, signOut } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCCVCdehMJHuPCN_YblbANoY_wxplCZY6o",
+    authDomain: "memzi-app.firebaseapp.com",
+    projectId: "memzi-app",
+    storageBucket: "memzi-app.firebasestorage.app",
+    messagingSenderId: "349085053833",
+    appId: "1:349085053833:web:453159a83aef206ff02758",
+    measurementId: "G-64N2KVKC42"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const sidebarEl = document.getElementById('sidebar');
+  let sidebarLoaded = false;
+
+  function updateSidebarUI(displayName, avatarUrl) {
+    if (!sidebarLoaded) return;
+    const nameEl   = sidebarEl.querySelector('#sidebarUsername');
+    const avatarEl = sidebarEl.querySelector('#sidebarUserAvatarSmall');
+    if (nameEl)   nameEl.textContent = displayName;
+    if (avatarEl) {
+      avatarEl.src = avatarUrl;
+      avatarEl.alt = `${displayName} avatar`;
+    }
+  }
+
+  (async function loadSidebar(){
+    try{
+      const html = await (await fetch('sidebar.html')).text();
+      sidebarEl.innerHTML = html;
+      sidebarEl.querySelector('[data-route="practice"]')?.classList.add('active');
+      sidebarLoaded = true;
+    }catch(e){
+      sidebarEl.innerHTML = '<div style="padding:16px">Sidebar failed to load.</div>';
+    }
+  })();
+
+  const avatarPreview = document.getElementById('avatarPreview');
+  const firstNameEl   = document.getElementById('firstName');
+  const lastNameEl    = document.getElementById('lastName');
+  const emailEl       = document.getElementById('email');
+  const saveBtn       = document.getElementById('saveBtn');
+  const deleteLink    = document.getElementById('deleteAccount');
+  const signOutLink   = document.getElementById('signOut');
+  const statusMsg     = document.getElementById('statusMsg');
+
+  let currentUser = null;
+  let selectedAvatarUrl = null;
+  let lastKnownDisplayName = 'User';
+  let lastKnownAvatar = `https://ui-avatars.com/api/?name=User&length=1`;
+
+  const setStatus = (msg, good=false) => {
+    statusMsg.textContent = msg || '';
+    statusMsg.style.color = good ? '#0f9d58' : '#6b7178';
+  };
+
+  function enableSave(enable){
+    saveBtn.disabled = !enable;
+    if (enable) saveBtn.classList.add('enabled');
+    else saveBtn.classList.remove('enabled');
+  }
+
+  function bindChangeListeners(){
+    [firstNameEl, lastNameEl].forEach(el=>{
+      el?.addEventListener('input', ()=> enableSave(true));
+    });
+
+    document.querySelectorAll('.avatar-choice').forEach(el => {
+      el.addEventListener('click', () => {
+        selectedAvatarUrl = el.src;
+        avatarPreview.src = selectedAvatarUrl;
+        document.querySelectorAll('.avatar-choice').forEach(c => c.style.borderColor = 'transparent');
+        el.style.borderColor = '#0f172a';
+        enableSave(true);
+      });
+    });
+  }
+
+  async function saveProfile(){
+    if (!currentUser) return;
+    enableSave(false);
+    setStatus('Saving...');
+
+    try{
+      const ref = doc(db, 'users', currentUser.uid);
+      const snap = await getDoc(ref);
+      const data = snap.exists() ? snap.data() : {};
+
+      const first = firstNameEl.value.trim();
+      const last  = lastNameEl.value.trim();
+
+      const displayName = [first, last].filter(Boolean).join(' ') || 'User';
+      const avatarUrl = selectedAvatarUrl
+        || data.avatarUrl
+        || currentUser.photoURL
+        || `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&length=1`;
+
+      await updateProfile(currentUser, { displayName, photoURL: avatarUrl });
+
+      await setDoc(ref, {
+        username: displayName,
+        firstName: first,
+        lastName: last,
+        avatarUrl,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+
+      lastKnownDisplayName = displayName;
+      lastKnownAvatar = avatarUrl;
+      updateSidebarUI(lastKnownDisplayName, lastKnownAvatar);
+
+      setStatus('Profile saved.', true);
+      enableSave(false);
+    }catch(err){
+      console.error(err);
+      setStatus('Could not save changes. Please retry.');
+      enableSave(true);
+    }
+  }
+
+  async function deleteAccount(){
+    if (!currentUser) return;
+    const confirmDelete = confirm('Delete your account? This cannot be undone.');
+    if (!confirmDelete) return;
+    try{
+      await deleteUser(currentUser);
+      window.location.href = 'sign-in.html';
+    }catch(err){
+      console.error(err);
+      alert('Delete failed (you may need to re-authenticate).');
+    }
+  }
+
+  async function signOutUser(){
+    try{
+      await signOut(auth);
+      window.location.href = 'sign-in.html';
+    }catch(err){
+      console.error(err);
+      alert('Sign-out failed. Please try again.');
+    }
+  }
+
+  saveBtn?.addEventListener('click', saveProfile);
+  deleteLink?.addEventListener('click', (e)=>{ e.preventDefault(); deleteAccount(); });
+  signOutLink?.addEventListener('click', (e)=>{ e.preventDefault(); signOutUser(); });
+  bindChangeListeners();
+
+  onAuthStateChanged(auth, async (user)=>{
+    if (!user) {
+      window.location.href = "sign-in.html";
+      return;
+    }
+    currentUser = user;
+    emailEl.value = user.email || '';
+
+    try{
+      const ref = doc(db, 'users', user.uid);
+      const snap = await getDoc(ref);
+      const profile = snap.exists() ? snap.data() : {};
+
+      firstNameEl.value = profile.firstName || (user.displayName || '').split(' ')[0] || '';
+      lastNameEl.value  = profile.lastName || (user.displayName || '').split(' ').slice(1).join(' ') || '';
+
+      const displayName = profile.username || user.displayName || 'User';
+      const avatar = profile.avatarUrl || user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&length=1`;
+
+      lastKnownDisplayName = displayName;
+      lastKnownAvatar = avatar;
+
+      avatarPreview.src = avatar;
+      selectedAvatarUrl = avatar;
+
+      updateSidebarUI(lastKnownDisplayName, lastKnownAvatar);
+
+      enableSave(false);
+      setStatus('');
+    }catch(err){
+      console.error('Failed to load profile data:', err);
+      setStatus('Failed to load profile.');
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Memzi | Home</title>
+  <link rel="icon" href="images/favicon.ico" type="image/ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="loading.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  </style>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:ital,wght@0,200..900;1,200..900&display=swap');
+</style>
+
+  <style>
+/* Page load blur animation */
+.page-enter { filter: blur(4px); transform: scale(1.005); opacity: 0.85; }
+.page-enter-active {
+  filter: blur(0); transform: scale(1); opacity: 1;
+  transition: filter 0.8s ease, transform 0.8s ease, opacity 0.6s ease;
+}
+
+:root{
+  --bg:#ffffff; --text:#0f1113; --muted:#6b7178; --border:#d2d2d2;
+  --radius:18px; --sidebar:260px;
+  --accent:#ff8c33; --accent-strong:#ff7a00; --accent-soft:#fff1e0; --freeze:#3b82f6;
+
+  --ring-track:#EBE9E6;
+  --ring-fill:#FFD54F;
+
+  /* Tweak pill sizing/position here */
+  --pill-width: 20px;
+  --pill-height: 22px;
+  --pill-top-shift: -28px; /* negative = lift closer to ring gap */
+}
+
+*{box-sizing:border-box; user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none;}
+html,body{height:100%}
+body{
+  margin:0; background:#f8fafc; color:var(--text);
+  font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  overflow:hidden;
+}
+
+html { scroll-behavior: smooth; }
+
+.sidebar-shell{position:fixed; left:0; top:0; width:var(--sidebar); height:100vh; z-index:100;}
+.layout{
+  height:100vh; overflow-y:auto;
+  display:grid; grid-template-columns: var(--sidebar) 1fr 320px;
+  gap:20px; padding:28px 28px 28px 0;
+}
+.main{grid-column:2; max-width:900px; width:70%; margin:0 auto;}
+.right{transform: translateX(-40px); grid-column:3; display:flex; flex-direction:column; gap:14px;}
+.card{
+  background:#fff; border:1.5px solid var(--border); border-radius:1rem;
+  padding:200px 15px 20px 15px; font-size:16px; font-weight:400;
+}
+.editable-frame{
+  padding:24px; height:20%; display:flex; flex-direction:column; justify-content:center; gap:10px;
+  border:2px dashed #d7dbea; background:#fbfcff; margin-bottom:50px; margin-top:20px;
+}
+
+/* WINTER ARC HERO */
+.winter-hero{
+  position:relative; overflow:hidden; border:none;
+  padding:32px 34px;
+  background: linear-gradient(165deg, #1442b7, #0088b4);
+  color:#e9f4ff; border-radius:24px; min-height:10px;
+  display:flex; flex-direction:column; justify-content:center; gap:18px;
+  box-shadow:0 20px 40px rgba(12, 74, 156, 0.25); isolation:isolate;
+}
+.winter-hero::after{
+  content:""; position:absolute; inset:0;
+  background: radial-gradient(circle at 25% 25%, rgba(255,255,255,0.10), transparent 35%),
+              radial-gradient(circle at 80% 15%, rgba(255,255,255,0.12), transparent 40%);
+  z-index:0;
+}
+.winter-copy{position:relative; z-index:1; display:flex; flex-direction:column; gap:10px;}
+.winter-title{font-size:36px; margin:0; font-weight:800; letter-spacing:-0.4px; line-height:1.15;}
+.winter-timer{display:flex; align-items:center; gap:10px; font-size:28px; font-weight:700; color:#d6e9ff;}
+.winter-timer .time{font-size:28px; letter-spacing:0.3px; color:#eaf5ff;}
+.winter-cta{
+  width:max-content; display:inline-flex; align-items:center; overflow:hidden; isolation:isolate;
+  gap:10px; padding:12px 18px; border-radius:13px; border:none;
+  background:linear-gradient(165deg, #d7f3fe, #adf4fe);
+  color:#0b355e; font-weight:800; cursor:pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  margin-top:5px; z-index:0;
+}
+.winter-cta:hover{transform: translateY(0px);}
+.snowfield{pointer-events:none; position:absolute; inset:0; z-index:1; overflow:hidden;}
+.snowflake{
+  position:absolute; top:-10%; color: rgba(255,255,255,0.75); font-size:10px; opacity:0.8;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.18));
+  animation: fall-sway var(--fall-duration) linear infinite;
+}
+@keyframes fall-sway{
+  0%{transform: translate3d(var(--drift-start, 0px), -15vh, 0); opacity:0;}
+  70%{opacity:0.95;}
+  80%{opacity:0.65;}
+  100%{transform: translate3d(var(--drift, 0px), 75vh, 0); opacity:0;}
+}
+
+/* SUBJECT BUTTONS using provided SVG */
+.practice-row{
+  display:flex; column-gap:66px;   /* horizontal spacing */
+  row-gap:20px;      /* smaller vertical gap (adjust as needed) */ margin:40px 0 26px;
+  flex-wrap:wrap; align-items:center; justify-content:center;
+}
+.practice-card{
+  display:flex; flex-direction:column; align-items:center; gap:10px; min-width:120px;
+}
+.subject-button{
+  position:relative; width:130px; height:130px; 
+  border:none; background:transparent; padding:0; cursor:pointer;
+}
+.subject-button:focus-visible{outline:2px solid #00b8ad; outline-offset:6px;}
+.subject-svg{
+  width:100%; height:100%; display:block;
+  filter: drop-shadow(0 14px 18px rgba(0,0,0,0.12));
+}
+
+/* Rings */
+.ring-track{
+  fill:none; stroke:var(--ring-track); stroke-width:77; stroke-linecap:round;
+}
+.ring-fill{
+  fill:none; stroke:var(--ring-fill); stroke-width:77; stroke-linecap:round;
+  transition: stroke-dashoffset 0.45s ease;
+  
+}
+
+
+
+/* Center core: only the LIGHT top circle moves on press */
+.subject-core .circle-top{
+  transition: transform 120ms ease, filter 120ms ease;
+}
+.subject-core .circle-bottom{
+  pointer-events:none;
+}
+.pressable {
+  transition: transform 120ms ease, filter 120ms ease;
+}
+
+.subject-button:hover .pressable {
+  filter: brightness(1.04);
+}
+
+.subject-button:active .pressable {
+  transform: translateY(40px);
+}
+
+/* Pill positioning and style (tweak with CSS vars) */
+.subject-pill{
+  width:var(--pill-width);
+  height:var(--pill-height);
+  border-radius:999px;
+  padding:0 16px;
+  display:inline-flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:10px; color:#6b6b6b;
+  background:#d4d4d4;
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.08);
+  margin-top:var(--pill-top-shift);
+  position:relative; z-index:2;
+}
+.subject-pill.is-filled{
+  background:#ffd54f; color:#6b5300;
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.10);
+}
+.badge-label{
+  margin-top:-10px;
+  font-size:15px; font-weight:600; color:#000;
+  display:flex; align-items:center; gap:4px; letter-spacing:-0.2px;
+}
+.badge-label .asterisk{color:#ff0000; font-weight:800;}
+
+/* Divider */
+.divider{
+  margin:20px 0; display:flex; align-items:center; font-weight:600; color:#979797;
+}
+.divider::before, .divider::after{
+  content:""; flex:1; border-top:1px solid #dddddd; margin:0 14px;
+}
+
+/* Divider 2 */
+.divider2{
+  margin:60px 0 12px; display:flex; align-items:center; font-weight:600; color:#979797;
+}
+.divider2::before, .divider2::after{
+  content:""; flex:1; border-top:1px solid #dddddd; margin:0 14px;
+}
+
+/* Badge gallery (uploaded badge images) */
+.badge-gallery{
+  margin-top: 60px;
+  margin-bottom: 60px;
+  display:flex; flex-wrap:wrap; gap:40px;
+  align-items:center; justify-content:center;
+}
+.earned-badge{
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  width:90px; 
+}
+
+#custom-tooltip {
+  position: fixed;
+  background: rgba(157, 157, 157, 0.8);
+  border: 3px solid #c5c5c5;
+  color: #fff;
+  font-family: 'Zalando Sans Expanded', sans-serif;
+  padding: 6px 10px;
+  border-radius: 16px;
+  font-size: 14px;
+  z-index: 1000;
+  display: none; /* hidden by default */
+    max-width: 200px;
+    visibility: hidden;
+}
+
+.earned-badge img{
+  width:100%; height:auto; display:block;
+}
+.earned-badge .earned-label{
+  font-size:13px; font-weight:600; color:#262525; text-align:center; line-height:1.3;
+}
+
+/* Locked badge state */
+.earned-badge.locked img,
+.earned-badge.locked svg { filter: grayscale(1) brightness(0.9); opacity: 0.58; }
+.earned-badge.locked .earned-label { color: #a8adb5; }
+.earned-badge.locked { pointer-events: auto; }
+
+/* Right column etc. (unchanged) */
+.mini-card{padding:20px;}
+.mini-title{font-weight:600; font-size:18px; margin-bottom:8px; color:#262525;}
+.bars{display:flex; align-items:flex-end; gap:6px; height:100px;}
+.bar{flex:1; background:#f1f3f6; border-radius:8px; overflow:hidden;}
+.bar>span{display:block; width:100%; height:var(--h,10%); background:#a8c8ff;}
+
+.right{gap:16px;}
+.status-bar{
+  display:grid; grid-template-columns:repeat(3,1fr);
+  align-items:center; width:100%; background:transparent;
+  border:1.2px solid transparent; border-radius:18px;
+  padding:14px 16px; font-weight:700; gap:0;
+}
+/* Make the status items pressable with hover */
+    .status-item{
+      display:flex; align-items:center; gap:6px; color:#7b2e00; font-size:16px;
+      white-space:nowrap; justify-content:center; font-variant-numeric:tabular-nums;
+    }
+.status-item:nth-child(1){justify-content:flex-start;}
+.status-item:nth-child(2){justify-content:center; transform:translateX(-10px);}
+.status-item:nth-child(3){justify-content:flex-end;}
+.status-item span{overflow:visible; text-overflow:clip; position:relative; top:0;}
+.status-item img{width:28px; height:28px; object-fit:contain; display:block; position: static;}
+.streak-value{color:#b96423; font-weight:700;}
+.xp-value{color:#b757fb; font-weight:700;}
+.coin-value{color:#f1ad0f; font-weight:700;}
+
+.insight-card{
+  position:relative; overflow:hidden; background:#ffe2e3; color:#c10008;
+  border-radius:22px; padding:22px 22px 70px 22px;
+  box-shadow:0 18px 48px rgba(0,0,0,0.08); border:1px solid #fad1d2; isolation:isolate;
+}
+.insight-card::after{
+  content:""; position:absolute; inset:0;
+  background: radial-gradient(circle at 80% 70%, rgba(255,182,190,0.25), transparent 45%),
+              radial-gradient(circle at 20% 20%, rgba(255,231,238,0.8), transparent 40%);
+  z-index:0;
+}
+.insight-illust{
+  position:absolute; bottom:-6px; right:20px;
+  font-size:120px; color:rgba(191, 32, 32, 0.08);
+  z-index:0; transform:rotate(-8deg);
+}
+.insight-body{position:relative; z-index:1; max-width:80%;}
+.insight-title{font-size:26px; font-weight:800; line-height:1.18; margin:0 0 10px 0; letter-spacing:-0.3px;}
+.insight-sub{font-size:17px; color:#ef3942; line-height:1.5; margin:0 0 18px 0;}
+.insight-btn{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:12px 18px; background:#ff4a53; color:#fff; font-weight:700;
+  border-radius:17px; border:none; cursor:pointer;
+  box-shadow:0 10px 30px rgba(184, 0, 61, 0.25);
+  transition:transform 0.12s ease, box-shadow 0.12s ease;
+}
+.insight-btn:hover{box-shadow:0 12px 36px rgba(184, 0, 43, 0.3);}
+.dot-row{
+  position:absolute; left:50%; bottom:18px; transform:translateX(-50%);
+  display:flex; gap:8px; z-index:1;
+}
+.dot-row span{
+  width:12px; height:12px; border-radius:50%;
+  background:#ffd0d2; cursor:pointer; transition:background 0.2s, box-shadow 0.2s;
+}
+.dot-row span.active{
+  background:#fb2c37; box-shadow:0 0 0 5px rgba(214, 0, 50, 0.18);
+}
+
+.right-grid{display:grid; grid-template-columns:1fr; gap:14px;}
+.right .card{padding:18px; border-radius:18px; border:1.2px solid #e4e7ec; box-shadow:0 10px 30px rgba(15,17,19,0.04);}
+.right .mini-title{font-size:16px; letter-spacing:-0.1px;}
+.bars{height:90px;}
+.bar{background:#eef2ff;}
+.bar>span{background:#6ea8ff;}
+
+.poll-card{
+      position:relative; overflow:hidden; background:#e9f5ff; color:#0b3b70;
+      border-radius:22px; padding:20px 20px 26px; border:1px solid #c7e4ff;
+      box-shadow:0 14px 32px rgba(0,0,0,0.06); isolation:isolate;
+      display:flex; flex-direction:column; gap:14px;
+      visibility: hidden;
+    }
+    .poll-title{font-size:26px; font-weight:800; margin-bottom:10px;}
+    .poll-question{font-size:17px; max-width: 200px; margin:0; color:#0f2f54;}
+    .poll-options{display:flex; flex-direction:column; gap:10px; margin:6px 0 4px;}
+    .poll-option{
+      border:1px solid #cfe6ff; border-radius:14px; padding:12px 14px; background:#fff;
+      display:flex; justify-content:space-between; align-items:center; cursor:pointer;
+      transition:transform 0.08s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+      font-weight:600; color:#0f2f54;
+    }
+    .poll-option:hover{background-color: #f8f8f8;}
+    .poll-option.active{
+      background: #eeeeee;
+    }
+    .poll-option .pct{font-weight:700; color:#1f4b89; font-variant-numeric:tabular-nums;}
+    .poll-footer{
+      display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+      font-size:13px; color:#315a96; font-weight:600;
+    }
+    .poll-status{display:flex; align-items:center; gap:6px;}
+    .poll-btn{
+      border:none; background:#0f70ff; color:#fff; padding:10px 14px; border-radius:12px;
+      font-weight:700; cursor:pointer;
+      transition:transform 0.08s ease, box-shadow 0.12s ease;
+    }
+    .poll-btn:disabled{opacity:0.6; cursor:not-allowed; box-shadow:none;}
+
+.streak-card{
+  background:#fff7e6; border:1px solid #ffe4c2; color:#7b2e00;
+  padding:18px; border-radius:20px; position:relative; overflow:hidden;
+  box-shadow:0 14px 36px rgba(0,0,0,0.06); isolation:isolate;
+}
+.streak-card::after{
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(circle at 80% 70%, rgba(255,189,89,0.18), transparent 45%),
+             radial-gradient(circle at 20% 20%, rgba(255,231,194,0.8), transparent 40%);
+  z-index:0;
+}
+.streak-body{position:relative; z-index:1;}
+.streak-top{display:flex; align-items:center; gap:5px; margin-bottom:6px;}
+.streak-icon-img{width:44px; height:44px; object-fit:contain; position: relative; top:-4px;}
+.streak-count{display:block; font-weight:800; font-size:24px; letter-spacing:-0.2px; color:#7b2e00; margin:0;}
+.streak-sub{margin:4px 7px 14px; font-size:15px; color:#9b4c12; line-height:1.4;}
+
+.streak-calendar{
+  background:rgba(255,255,255,0.82);
+  border:1px solid rgba(255,255,255,0.55);
+  border-radius:14px; padding:10px 12px;
+  display:grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap:8px; box-shadow:0 10px 24px rgba(255,126,43,0.08);
+}
+.streak-day{
+  text-align:center; display:flex; flex-direction:column; gap:6px;
+  color:#a86a30; font-weight:700; font-size:12px; min-width:0;
+}
+.streak-day .day-label{color:#b97436; letter-spacing:-0.05px; white-space:nowrap;}
+.streak-day .dot{
+  width:30px; height:30px; margin:0 auto; border-radius:50%;
+  border:2px dashed #ffcb9d; display:inline-flex; align-items:center; justify-content:center;
+  color:#ff8a1a; background:rgba(255,255,255,0.65); box-shadow:inset 0 0 0 1px rgba(255,255,255,0.25);
+  font-size:14px; transition:transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.streak-day.completed .dot{
+  background:linear-gradient(145deg, #ffb564, #ff9c38); color:#fff; border:2px solid #ffe6c7;
+}
+.streak-day.frozen .dot{
+  background:var(--freeze); color:#fff; border:none; box-shadow:0 6px 12px rgba(59,130,246,0.28);
+}
+.streak-day.today .dot{background:linear-gradient(145deg, #ffb564, #ff9c38); color:#fff; border:none; box-shadow:0 6px 12px rgba(255,126,43,0.22);}
+.streak-day.today.completed .dot{
+  border:2px solid #ffe6c7; background:linear-gradient(145deg, #ffb564, #ff9c38);
+}
+
+@keyframes dot-pop{
+  0% { transform: scale(0.85); box-shadow: 0 0 0 0 rgba(255,138,26,0.3); }
+  60%{ transform: scale(1.12); box-shadow: 0 10px 24px rgba(255,138,26,0.35); }
+  100%{ transform: scale(1); box-shadow: 0 6px 14px rgba(255,138,26,0.22); }
+}
+@keyframes check-pop{
+  0% { transform: scale(0) translateY(-4px); opacity: 0; }
+  55%{ transform: scale(1.18) translateY(1px); opacity: 1; }
+  100%{ transform: scale(1) translateY(0); opacity: 1; }
+}
+.dot.dot-activate { animation: dot-pop 0.45s ease-out; }
+.check-icon { display:inline-block; animation: check-pop 0.45s ease-out forwards; color:#fff; }
+
+@media (max-width:1100px){
+  .layout{grid-template-columns: var(--sidebar) 1fr;}
+  .right{grid-column:2; flex-direction:row; flex-wrap:wrap;}
+  .right .card{flex:1 1 240px;}
+  .insight-card{min-width:260px;}
+  .winter-hero{gap:14px;}
+}
+@media (max-width:800px){
+  .layout{grid-template-columns:1fr; padding:16px; margin-left:var(--sidebar);}
+  .main,.right{grid-column:auto;}
+  .insight-body{max-width:100%;}
+  .streak-calendar{grid-template-columns: repeat(7, minmax(34px, 1fr));}
+  .status-bar{flex-wrap:wrap;}
+}
+  </style>
+</head>
+
+<body>
+  <!-- Loading Overlay -->
+  <div id="loading-overlay">
+    <div class="loading-container">
+      <img class="loading-icon" src="images/loadingicon.svg" alt="Loading">
+    </div>
+  </div>
+
+  <div id="page">
+
+  <aside class="sidebar-shell" id="sidebar"></aside>
+
+  <div class="layout">
+
+    <!-- MAIN COLUMN -->
+    <main class="main">
+
+      <section class="card editable-frame winter-hero">
+        <div class="snowfield" aria-hidden="true"></div>
+        <div class="winter-copy">
+          <h2 style="font-family: 'Zalando Sans Expanded', sans-serif;" class="winter-title">Winter Arc Season</h2>
+          <div class="winter-timer">
+            <span style="font-family: 'Zalando Sans Expanded', sans-serif;">Ends in</span>
+            <span style="font-family: 'Zalando Sans Expanded', sans-serif;" class="time" id="winterCountdown">--d --h --m --s</span>
+          </div>
+          <button id="winter-cta" class="winter-cta">
+            Lock in
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <div class="divider">Subjects</div>
+
+      <!-- Subject buttons using provided SVG -->
+<section id="practice-row" class="practice-row">
+  <div class="practice-card chemistry" data-subject="chemistry" data-level="2" data-progress="0">
+    <button class="subject-button" type="button" aria-label="Chemistry badge">
+      <svg class="subject-svg" viewBox="0 0 1118 1124" aria-hidden="true">
+        <path class="ring-track" d="M740 1044.38C857.125 1007.28 933.53 940.761 999.12 836.873C1064.71 732.985 1091.44 609.243 1074.57 487.545C1057.7 365.847 998.332 254.039 906.96 171.904C815.588 89.7699 698.107 42.605 575.307 38.7557C452.506 34.9063 332.302 74.6207 235.965 150.871C139.628 227.122 73.3699 334.992 48.9144 455.395C24.4589 575.798 43.383 700.97 102.338 808.762C161.293 916.555 256.478 1000.02 371.05 1044.38" />
+        <path class="ring-fill" d="M740 1044.38C857.125 1007.28 933.53 940.761 999.12 836.873C1064.71 732.985 1091.44 609.243 1074.57 487.545C1057.7 365.847 998.332 254.039 906.96 171.904C815.588 89.7699 698.107 42.605 575.307 38.7557C452.506 34.9063 332.302 74.6207 235.965 150.871C139.628 227.122 73.3699 334.992 48.9144 455.395C24.4589 575.798 43.383 700.97 102.338 808.762C161.293 916.555 256.478 1000.02 371.05 1044.38" />
+        <g class="subject-core">
+          <circle class="circle-bottom" cx="560.016" cy="583" r="369.5" fill="#AB5EF3"/>
+          <g class="pressable">
+            <circle class="circle-top" cx="560.016" cy="546" r="369.5" fill="#BC79FD"/>
+            <text x="560" y="575" text-anchor="middle" dominant-baseline="middle"
+                  font-family="Zalando Sans Expanded, sans-serif" font-size="320" font-weight="700" fill="white">1</text>
+          </g>
+        </g>
+      </svg>
+    </button>
+    <div class="subject-pill">%</div>
+    <div class="badge-label">Chemistry <span class="asterisk">*</span></div>
+  </div>
+
+  <div class="practice-card biology" data-subject="biology" data-level="2" data-progress="0">
+    <button class="subject-button" type="button" aria-label="Biology badge">
+      <svg class="subject-svg" viewBox="0 0 1118 1124" aria-hidden="true">
+        <path class="ring-track" d="M740 1044.38C857.125 1007.28 933.53 940.761 999.12 836.873C1064.71 732.985 1091.44 609.243 1074.57 487.545C1057.7 365.847 998.332 254.039 906.96 171.904C815.588 89.7699 698.107 42.605 575.307 38.7557C452.506 34.9063 332.302 74.6207 235.965 150.871C139.628 227.122 73.3699 334.992 48.9144 455.395C24.4589 575.798 43.383 700.97 102.338 808.762C161.293 916.555 256.478 1000.02 371.05 1044.38" />
+        <path class="ring-fill" d="M740 1044.38C857.125 1007.28 933.53 940.761 999.12 836.873C1064.71 732.985 1091.44 609.243 1074.57 487.545C1057.7 365.847 998.332 254.039 906.96 171.904C815.588 89.7699 698.107 42.605 575.307 38.7557C452.506 34.9063 332.302 74.6207 235.965 150.871C139.628 227.122 73.3699 334.992 48.9144 455.395C24.4589 575.798 43.383 700.97 102.338 808.762C161.293 916.555 256.478 1000.02 371.05 1044.38" />
+        <g class="subject-core">
+          <circle class="circle-bottom" cx="560.016" cy="583" r="369.5" fill="#16AF9E"/>
+          <g class="pressable">
+            <circle class="circle-top" cx="560.016" cy="546" r="369.5" fill="#00CBB5"/>
+            <text x="560" y="575" text-anchor="middle" dominant-baseline="middle"
+                  font-family="Zalando Sans Expanded, sans-serif" font-size="320" font-weight="700" fill="white">2</text>
+          </g>
+        </g>
+      </svg>
+    </button>
+    <div class="subject-pill">%</div>
+    <div class="badge-label">Biology <span class="asterisk">*</span></div>
+  </div>
+
+  <div class="practice-card physics" data-subject="physics" data-level="2" data-progress="0">
+    <button class="subject-button" type="button" aria-label="Physics badge">
+      <svg class="subject-svg" viewBox="0 0 1118 1124" aria-hidden="true">
+        <path class="ring-track" d="M740 1044.38C857.125 1007.28 933.53 940.761 999.12 836.873C1064.71 732.985 1091.44 609.243 1074.57 487.545C1057.7 365.847 998.332 254.039 906.96 171.904C815.588 89.7699 698.107 42.605 575.307 38.7557C452.506 34.9063 332.302 74.6207 235.965 150.871C139.628 227.122 73.3699 334.992 48.9144 455.395C24.4589 575.798 43.383 700.97 102.338 808.762C161.293 916.555 256.478 1000.02 371.05 1044.38" />
+        <path class="ring-fill" d="M740 1044.38C857.125 1007.28 933.53 940.761 999.12 836.873C1064.71 732.985 1091.44 609.243 1074.57 487.545C1057.7 365.847 998.332 254.039 906.96 171.904C815.588 89.7699 698.107 42.605 575.307 38.7557C452.506 34.9063 332.302 74.6207 235.965 150.871C139.628 227.122 73.3699 334.992 48.9144 455.395C24.4589 575.798 43.383 700.97 102.338 808.762C161.293 916.555 256.478 1000.02 371.05 1044.38" />
+        <g class="subject-core">
+          <circle class="circle-bottom" cx="560.016" cy="583" r="369.5" fill="#F35077"/>
+          <g class="pressable">
+            <circle class="circle-top" cx="560.016" cy="546" r="369.5" fill="#FF6895"/>
+            <text x="560" y="575" text-anchor="middle" dominant-baseline="middle"
+                  font-family="Zalando Sans Expanded, sans-serif" font-size="320" font-weight="700" fill="white">3</text>
+          </g>
+        </g>
+      </svg>
+    </button>
+    <div class="subject-pill">%</div>
+    <div class="badge-label">Physics <span class="asterisk">*</span></div>
+  </div>
+
+  <div class="practice-card math" data-subject="math" data-level="2" data-progress="0">
+    <button class="subject-button" type="button" aria-label="Math badge">
+      <svg class="subject-svg" viewBox="0 0 1118 1124" aria-hidden="true">
+        <path class="ring-track" d="M740 1044.38C857.125 1007.28 933.53 940.761 999.12 836.873C1064.71 732.985 1091.44 609.243 1074.57 487.545C1057.7 365.847 998.332 254.039 906.96 171.904C815.588 89.7699 698.107 42.605 575.307 38.7557C452.506 34.9063 332.302 74.6207 235.965 150.871C139.628 227.122 73.3699 334.992 48.9144 455.395C24.4589 575.798 43.383 700.97 102.338 808.762C161.293 916.555 256.478 1000.02 371.05 1044.38" />
+        <path class="ring-fill" d="M740 1044.38C857.125 1007.28 933.53 940.761 999.12 836.873C1064.71 732.985 1091.44 609.243 1074.57 487.545C1057.7 365.847 998.332 254.039 906.96 171.904C815.588 89.7699 698.107 42.605 575.307 38.7557C452.506 34.9063 332.302 74.6207 235.965 150.871C139.628 227.122 73.3699 334.992 48.9144 455.395C24.4589 575.798 43.383 700.97 102.338 808.762C161.293 916.555 256.478 1000.02 371.05 1044.38" />
+        <g class="subject-core">
+          <circle class="circle-bottom" cx="560.016" cy="583" r="369.5" fill="#F46D37"/>
+          <g class="pressable">
+            <circle class="circle-top" cx="560.016" cy="546" r="369.5" fill="#FF8A37"/>
+            <text x="560" y="575" text-anchor="middle" dominant-baseline="middle"
+                  font-family="Zalando Sans Expanded, sans-serif" font-size="320" font-weight="700" fill="white">4</text>
+          </g>
+        </g>
+      </svg>
+    </button>
+    <div class="subject-pill">%</div>
+    <div class="badge-label">Math <span class="asterisk">*</span></div>
+  </div>
+
+  <div class="practice-card history" data-subject="history" data-level="2" data-progress="0">
+    <button class="subject-button" type="button" aria-label="History badge">
+      <svg class="subject-svg" viewBox="0 0 1118 1124" aria-hidden="true">
+        <path class="ring-track" d="M740 1044.38C857.125 1007.28 933.53 940.761 999.12 836.873C1064.71 732.985 1091.44 609.243 1074.57 487.545C1057.7 365.847 998.332 254.039 906.96 171.904C815.588 89.7699 698.107 42.605 575.307 38.7557C452.506 34.9063 332.302 74.6207 235.965 150.871C139.628 227.122 73.3699 334.992 48.9144 455.395C24.4589 575.798 43.383 700.97 102.338 808.762C161.293 916.555 256.478 1000.02 371.05 1044.38" />
+        <path class="ring-fill" d="M740 1044.38C857.125 1007.28 933.53 940.761 999.12 836.873C1064.71 732.985 1091.44 609.243 1074.57 487.545C1057.7 365.847 998.332 254.039 906.96 171.904C815.588 89.7699 698.107 42.605 575.307 38.7557C452.506 34.9063 332.302 74.6207 235.965 150.871C139.628 227.122 73.3699 334.992 48.9144 455.395C24.4589 575.798 43.383 700.97 102.338 808.762C161.293 916.555 256.478 1000.02 371.05 1044.38" />
+        <g class="subject-core">
+          <circle class="circle-bottom" cx="560.016" cy="583" r="369.5" fill="#6564FB"/>
+          <g class="pressable">
+            <circle class="circle-top" cx="560.016" cy="546" r="369.5" fill="#7985FF"/>
+            <text x="560" y="575" text-anchor="middle" dominant-baseline="middle"
+                  font-family="Zalando Sans Expanded, sans-serif" font-size="320" font-weight="700" fill="white">5</text>
+          </g>
+        </g>
+      </svg>
+    </button>
+    <div class="subject-pill">%</div>
+    <div class="badge-label">History <span class="asterisk">*</span></div>
+  </div>
+</section>
+
+      <div class="divider2">Badges</div>
+
+    <section class="badge-gallery">
+  <div class="earned-badge" data-tooltip="Awarded for starting your first streak!">
+    <img src="images/streakbadge.png" alt="Badge">
+    <div class="earned-label">Streak Starter</div>
+  </div>
+
+  <div class="earned-badge locked" data-tooltip="Earn this after a 7-day streak.">
+    <img src="images/streakbadge.png" alt="Locked badge">
+    <div class="earned-label">Streak Soldier</div>
+  </div>
+
+  <div class="earned-badge locked" data-tooltip="Earn this after a 30-day streak.">
+    <img src="images/streakbadge.png" alt="Locked badge">
+    <div class="earned-label">Streak Star</div>
+  </div>
+</section>
+
+<!-- Tooltip element -->
+<div id="custom-tooltip"></div>
+
+    </main>
+
+    <!-- RIGHT COLUMN -->
+    <aside class="right">
+
+      <div class="status-bar">
+        <div class="status-item">
+          <img src="images/streak.png" style="position: relative; top: -2px;" alt="Streak icon">
+          <span class="streak-value">1</span>
+        </div>
+        <div class="status-item">
+          <img src="images/xp2.png" style="scale:0.8" alt="Goal icon">
+          <span class="xp-value">1XP</span>
+        </div>
+        <div class="status-item">
+          <img src="images/coin.png" style="scale: 0.9;" alt="Coins">
+          <span class="coin-value">489</span>
+        </div>
+      </div>
+
+      <div class="streak-card">
+        <div class="streak-body">
+          <div class="streak-top">
+            <img class="streak-icon-img" src="images/streak.png" alt="Streak flame icon">
+            <div><span class="streak-count">2-day streak</span></div>
+          </div>
+          <p class="streak-sub">Log today to keep the run alive.</p>
+          <div class="streak-calendar">
+            <div class="streak-day"><span class="day-label">Su</span><span class="dot"></span></div>
+            <div class="streak-day"><span class="day-label">Mo</span><span class="dot"></span></div>
+            <div class="streak-day"><span class="day-label">Tu</span><span class="dot"></span></div>
+            <div class="streak-day"><span class="day-label">We</span><span class="dot"></span></div>
+            <div class="streak-day"><span class="day-label">Th</span><span class="dot"></span></div>
+            <div class="streak-day"><span class="day-label">Fr</span><span class="dot"></span></div>
+            <div class="streak-day"><span class="day-label">Sa</span><span class="dot"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-card quote-hero">
+        <div class="insight-illust"><i class="fa-solid fa-quote-left"></i></div>
+        <div class="insight-body">
+          <div class="insight-title">Quote of the Day</div>
+          <div class="insight-sub quote-hero-text">“Success is built from small efforts, repeated.”</div>
+          <button class="insight-btn quote-hero-btn">
+            Next quote
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+        <div class="dot-row">
+          <span class="active" data-quote="0"></span>
+          <span data-quote="1"></span>
+          <span data-quote="2"></span>
+        </div>
+      </div>
+
+      <div class="poll-card" id="pollCard" data-poll-id="">
+        <div>
+          <div class="poll-title">Poll of the Day</div>
+          <p class="poll-question" id="pollQuestion">Loading poll…</p>
+        </div>
+        <div class="poll-options" id="pollOptions"></div>
+        <div class="poll-footer">
+          <div class="poll-status" id="pollStatus">Choose an option.</div>
+          <button class="poll-btn" id="pollSubmit" disabled>Submit</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+<script>const tooltip = document.getElementById("custom-tooltip");
+const badges = document.querySelectorAll(".earned-badge");
+
+badges.forEach(badge => {
+  badge.addEventListener("mousemove", (e) => {
+    tooltip.style.left = e.clientX + 15 + "px"; // offset from cursor
+    tooltip.style.top = e.clientY + 15 + "px";
+    tooltip.textContent = badge.dataset.tooltip;
+    tooltip.style.display = "block";
+  });
+
+  badge.addEventListener("mouseleave", () => {
+    tooltip.style.display = "none";
+  });
+});</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp, arrayUnion } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+  import UserDataCache from './userDataCache.js';
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCCVCdehMJHuPCN_YblbANoY_wxplCZY6o",
+    authDomain: "memzi-app.firebaseapp.com",
+    projectId: "memzi-app",
+    storageBucket: "memzi-app.firebasestorage.app",
+    messagingSenderId: "349085053833",
+    appId: "1:349085053833:web:453159a83aef206ff02758",
+    measurementId: "G-64N2KVKC42"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const sbMount = document.getElementById('sidebar');
+
+  
+
+  (async function loadSidebar(){
+    try{
+      const html = await (await fetch('sidebar.html')).text();
+      sbMount.innerHTML = html;
+      sbMount.querySelector('[data-route="practice"]')?.classList.add('active');
+    }catch(e){
+      sbMount.innerHTML = '<div style="padding:16px">Sidebar failed to load.</div>';
+    }
+  })();
+
+  // Add this function after firebaseConfig
+async function initializeSubjectProgressForExistingUsers() {
+  const user = auth.currentUser;
+  if (!user) return;
+  
+  const ref = doc(db, "users", user.uid);
+  const snap = await getDoc(ref);
+  
+  if (snap.exists()) {
+    const data = snap.data();
+    
+    // Check if subjectProgress doesn't exist or has wrong structure
+if (
+  !data.subjectProgress ||
+  !data.subjectProgress.subjects ||
+  !data.subjectProgress.subjects.chemistry
+) {
+  await updateDoc(ref, {
+    subjectProgress: defaultSubjectProgress,
+    updatedAt: serverTimestamp()
+  });
+}
+
+if (!data.subjectProgressInitialized) {
+  await updateDoc(ref, {
+    subjectProgress: defaultSubjectProgress,
+    subjectProgressInitialized: true
+  });
+}
+  }
+}
+
+// Call this in onAuthStateChanged after getting the user
+onAuthStateChanged(auth, async (user) => {
+  if (!user) { window.location.href = "sign-in.html"; return; }
+  
+  const ref = doc(db, 'users', user.uid);
+await initializeSubjectProgressForExistingUsers();
+
+const snap = await getDoc(ref);
+const profile = snap.exists() ? snap.data() : {};
+  
+  const cards = document.querySelectorAll('.practice-card');
+
+cards.forEach(card => {
+  const subject = card.dataset.subject;
+
+  const progress =
+    profile.subjectProgress?.subjects?.[subject]?.overall ?? 0;
+
+  updateRing(card, progress);
+});
+});
+
+
+
+  // Add this constant after firebaseConfig in BOTH files:
+// In both home.html and chemistry.html, update the defaultSubjectProgress:
+const defaultSubjectProgress = {
+  subjects: {
+    chemistry: {
+      overall: 0,
+      topics: {
+        C1: 0, C2: 0, C3: 0, C4: 0, C5: 0,
+        C6: 0, C7: 0, C8: 0, C9: 0, C10: 0,
+        C11: 0, C12: 0, C13: 0, C14: 0, C15: 0
+      }
+    }
+  }
+};
+
+function updateRing(card, percent) {
+  const ring = card.querySelector('.ring-fill');
+  const pill = card.querySelector('.subject-pill');
+
+  const length = ring.getTotalLength();
+  ring.style.strokeDasharray = length;
+
+  const clamped = Math.max(0, Math.min(100, percent));
+  ring.style.strokeDashoffset = length * (1 - clamped / 100);
+
+  pill.textContent = `${Math.round(clamped)}%`;
+  pill.classList.toggle('is-filled', clamped > 0);
+}
+
+  const DEBUG_TODAY = null;
+  const todayIso = () => { const d = DEBUG_TODAY ? new Date(DEBUG_TODAY) : new Date(); d.setHours(0,0,0,0); return d.toISOString().slice(0,10); };
+  const isoDaysAgo = (n) => { const d = DEBUG_TODAY ? new Date(DEBUG_TODAY) : new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-n); return d.toISOString().slice(0,10); };
+  const daysBetween = (isoA, isoB) => { if(!isoA||!isoB) return Infinity; const a=new Date(`${isoA}T00:00:00`); const b=new Date(`${isoB}T00:00:00`); return Math.round((b-a)/86400000); };
+  const weekStartSunday = (isoDate) => { const d = new Date(`${isoDate}T00:00:00`); const day=d.getDay(); d.setDate(d.getDate()-day); d.setHours(0,0,0,0); return d.toISOString().slice(0,10); };
+  const isSameWeekSundayStart = (isoA, isoB) => weekStartSunday(isoA) === weekStartSunday(isoB);
+
+export async function saveOnboarding(formData){
+  const user = auth.currentUser;
+  if (!user) return;
+  const ref = doc(db, "users", user.uid);
+  await setDoc(ref, {
+    age: formData.age ?? null,
+    username: formData.username ?? user.displayName ?? "User",
+    subjects: formData.subjects ?? [],
+    avatarUrl: user.photoURL ?? "",
+    stats: { streak: 1, xp: 0, coins: 0, lastActive: todayIso(), completions: [todayIso()], frozen: [] },
+    subjectProgress: defaultSubjectProgress, // ADD THIS LINE
+    completions: [todayIso()],
+    frozen: [],
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp()
+  }, { merge: true });
+}
+
+  async function updateDailyStats(ref){
+    const snap = await getDoc(ref);
+    const data = snap.exists() ? snap.data() : {};
+    const stats = data.stats || {};
+    const last = stats.lastActive || null;
+    const today = todayIso();
+    const gap = daysBetween(last, today);
+
+    const thisWeekStart = weekStartSunday(today);
+    const filterWeek = (arr=[]) => arr.filter(iso => isSameWeekSundayStart(iso, today));
+
+    let completions = Array.isArray(stats.completions) ? stats.completions.slice()
+                    : Array.isArray(data.completions) ? data.completions.slice() : [];
+    let frozen = Array.isArray(stats.frozen) ? stats.frozen.slice()
+                 : Array.isArray(data.frozen) ? data.frozen.slice() : [];
+
+    if (last && !isSameWeekSundayStart(last, today)) { completions = []; frozen = []; }
+
+    if (last === today) {
+      if (!completions.includes(today)) completions.push(today);
+      const newStats = { ...stats, completions };
+      await updateDoc(ref, { stats: newStats, completions, frozen, updatedAt: serverTimestamp() });
+      return { stats: newStats, meta: { isNewDay:false, wasFrozen:false, wasReset:false, frozenDates:frozen, missedDates:[] } };
+    }
+
+    let newStreak = stats.streak ?? 0;
+    let newCompletions = completions.includes(today) ? completions : completions.concat(today);
+    let newFrozen = frozen;
+    let wasFrozen = false;
+    let wasReset = false;
+    let missedDates = [];
+
+    if (gap === 1) {
+      newStreak = newStreak + 1;
+    } else if (gap === 2) {
+      const missed = isoDaysAgo(1);
+      missedDates = [missed];
+      if (!newFrozen.includes(missed)) newFrozen = newFrozen.concat(missed);
+      newStreak = newStreak + 1;
+      wasFrozen = true;
+    } else if (gap > 2 || !isFinite(gap)) {
+      newStreak = 1;
+      newCompletions = [today];
+      newFrozen = [];
+      wasReset = true;
+      missedDates = [];
+    }
+
+    newCompletions = filterWeek(newCompletions);
+    newFrozen = filterWeek(newFrozen);
+
+    const newStats = {
+      streak: newStreak,
+      xp: (stats.xp ?? 0) + 10,
+      coins: (stats.coins ?? 0) + 5,
+      lastActive: today,
+      completions: newCompletions,
+      frozen: newFrozen
+    };
+
+    await updateDoc(ref, { stats: newStats, completions: newCompletions, frozen: newFrozen, updatedAt: serverTimestamp() });
+
+    return { stats: newStats, meta: { isNewDay:true, wasFrozen, wasReset, frozenDates:newFrozen, missedDates } };
+  }
+
+function renderUser(profile, user){
+  const sbNameEl = sbMount.querySelector('#sidebarUsername');
+  const sbBrandImg = sbMount.querySelector('#sidebarUserAvatar');
+  const sbFootImg  = sbMount.querySelector('#sidebarUserAvatarSmall');
+
+  const avatar = profile.avatarUrl || user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(profile.username || 'User')}&length=1`;
+  if (sbNameEl) sbNameEl.textContent = profile.username || user.displayName || 'User';
+  if (sbBrandImg) sbBrandImg.src = avatar;
+  if (sbFootImg)  sbFootImg.src  = avatar;
+
+  const streakVal = document.querySelector('.streak-value');
+  const xpVal     = document.querySelector('.xp-value');
+  const coinVal   = document.querySelector('.coin-value');
+  const streakCount = document.querySelector('.streak-count');
+
+  if (streakVal) streakVal.textContent = profile.stats?.streak ?? 0;
+  if (xpVal) xpVal.textContent = `${profile.stats?.xp ?? 0}XP`;
+  if (coinVal) coinVal.textContent = profile.stats?.coins ?? 0;
+  if (streakCount) streakCount.textContent = `${profile.stats?.streak ?? 0}-day streak`;
+
+  // UPDATE CHEMISTRY PROGRESS RING AND PILL
+  updateChemistryProgress(profile);
+}
+
+// NEW FUNCTION: Update Chemistry progress display
+function updateChemistryProgress(profile) {
+  const chemistryCard = document.querySelector('.practice-card.chemistry');
+  if (!chemistryCard) return;
+  
+  // Get progress from Firestore, default to 0
+  const chemProgress = profile.subjectProgress?.subjects?.chemistry?.overall || 0;
+  const progressPercent = Math.round(chemProgress * 100);
+   
+  // Update data attribute
+  chemistryCard.dataset.progress = progressPercent;
+  
+  // Update progress ring
+  const fill = chemistryCard.querySelector('.ring-fill');
+  const track = chemistryCard.querySelector('.ring-track');
+  const pill = chemistryCard.querySelector('.subject-pill');
+  
+  if (fill && track) {
+    const len = track.getTotalLength();
+    fill.style.strokeDasharray = len;
+    // Start hidden and animate from left to target
+    fill.style.strokeDashoffset = len;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        fill.style.strokeDashoffset = len - (len * progressPercent / 100);
+      });
+    });
+  }
+  
+  if (pill) {
+    if (progressPercent > 0) {
+      pill.textContent = `${progressPercent}%`;
+      pill.classList.add('is-filled');
+    } else {
+      pill.textContent = '0%';
+      pill.classList.remove('is-filled');
+    }
+  }
+}
+
+  function triggerStreakAnimation(isFrozenToday){
+    const todayDot = document.querySelector('.streak-day.today .dot');
+    if (!todayDot) return;
+    todayDot.classList.remove('dot-activate'); void todayDot.offsetWidth;
+    todayDot.classList.add('dot-activate');
+    todayDot.innerHTML = `<i class="fa-solid fa-check check-icon" style="color:#fff"></i>`;
+  }
+
+  function initStreak(stats){
+    const streakCountEl = document.querySelector('.streak-count');
+    const streakSubEl   = document.querySelector('.streak-sub');
+    const streakDaysEl  = document.querySelector('.streak-calendar');
+    if (!streakDaysEl || !streakCountEl || !streakSubEl) return;
+
+    const completionSet = new Set((stats?.completions || []).filter(Boolean));
+    const frozenSet = new Set((stats?.frozen || []).filter(Boolean));
+
+    const today = DEBUG_TODAY ? new Date(DEBUG_TODAY) : new Date();
+    today.setHours(0,0,0,0);
+    const todayIsoStr = today.toISOString().slice(0,10);
+
+    function getWeekDates(date){
+      const start = new Date(date);
+      start.setUTCDate(date.getUTCDate() - date.getUTCDay());
+      return Array.from({length:7}, (_,i)=>{
+        const d = new Date(start);
+        d.setUTCDate(start.getUTCDate()+i);
+        return d;
+      });
+    }
+
+    const week = getWeekDates(today);
+    const streak = Math.max(stats?.streak ?? 1, 1);
+    streakCountEl.textContent = `${streak}-day streak`;
+    streakSubEl.textContent = "Log today to keep the run alive.";
+
+    streakDaysEl.innerHTML = week.map(d=>{
+      const iso = d.toISOString().slice(0,10);
+      const dayLabel = d.toLocaleDateString(undefined,{weekday:'short'});
+      const isToday = iso === todayIsoStr;
+      const isFrozen = frozenSet.has(iso);
+      const done = completionSet.has(iso) || isFrozen;
+      const classes = ['streak-day'];
+      if (done) classes.push('completed');
+      if (isFrozen) classes.push('frozen');
+      if (isToday) classes.push('today');
+      const icon = done ? `<i class="fa-solid fa-check" style="color:#fff"></i>` : '';
+      return `
+  <div class="${classes.join(' ')}">
+    <span class="day-label">${dayLabel}</span>
+    <span class="dot">${icon}</span>
+  </div>`;
+    }).join('');
+  }
+
+  onAuthStateChanged(auth, async (user)=>{
+    if (!user) { window.location.href = "sign-in.html"; return; }
+
+    const ref = doc(db, 'users', user.uid);
+    const snap = await getDoc(ref);
+    let profile = snap.exists() ? snap.data() : {};
+
+    // Ensure stats object exists (handle legacy data)
+    if (!snap.exists() || !profile.stats) {
+      const today = todayIso();
+      const initialStats = {
+        streak: 1,
+        xp: 0,
+        coins: 0,
+        lastActive: today,
+        completions: [today],
+        frozen: []
+      };
+      
+      if (!snap.exists()) {
+        // Brand new user
+        await setDoc(ref, {
+          username: user.displayName || 'User',
+          subjects: [],
+          age: null,
+          stats: initialStats,
+          subjectProgress: defaultSubjectProgress,
+          completions: [today],
+          frozen: [],
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+      } else {
+        // Existing user but missing stats - add it
+        await updateDoc(ref, {
+          stats: initialStats,
+          updatedAt: serverTimestamp()
+        });
+      }
+      
+      profile = (await getDoc(ref)).data();
+    }
+
+    const { stats, meta } = await updateDailyStats(ref);
+    profile = { ...profile, stats };
+
+    // Cache user data for instant access on other pages
+    UserDataCache.setUserData({ ...profile, uid: user.uid, email: user.email });
+    console.log('User data cached:', profile.username);
+
+    renderUser(profile, user);
+    initStreak(profile.stats);
+
+    // Hide loading overlay
+    const loadingOverlay = document.getElementById('loading-overlay');
+    if (loadingOverlay) {
+      loadingOverlay.classList.add('hidden');
+    }
+
+    if (meta.isNewDay) {
+      setTimeout(()=>{
+        const isFrozenToday = meta.wasFrozen && meta.missedDates.includes(isoDaysAgo(1));
+        triggerStreakAnimation(isFrozenToday);
+      }, 400);
+    }
+  });
+</script>
+
+<script>
+  const track = document.querySelector('.carousel-track');
+  if (track) {
+    const items = Array.from(track.children);
+    const dots = document.querySelectorAll('.carousel-dots .dot');
+    let index = 0;
+    function goToSlide(i) {
+      track.style.transform = `translateX(-${i * 100}%)`;
+      dots.forEach(dot => dot.classList.remove('active'));
+      dots[i].classList.add('active');
+      index = i;
+    }
+    setInterval(() => {
+      let nextIndex = (index + 1) % items.length;
+      goToSlide(nextIndex);
+    }, 10000);
+    dots.forEach((dot, i) => dot.addEventListener('click', () => goToSlide(i)));
+  }
+
+  const heroQuotes = [
+    "“Success is built from small efforts, repeated.”",
+    "“Don’t watch the clock; do what it does. Keep going.”",
+    "“Little by little, a little becomes a lot.”"
+  ];
+  const heroText = document.querySelector('.quote-hero-text');
+  const heroDots = document.querySelectorAll('.dot-row span');
+  const heroBtn  = document.querySelector('.quote-hero-btn');
+  let heroIndex = 0;
+  function setHeroQuote(i){
+    if (!heroText || !heroDots.length) return;
+    heroText.textContent = heroQuotes[i];
+    heroDots.forEach(d=>d.classList.remove('active'));
+    heroDots[i].classList.add('active');
+    heroIndex = i;
+  }
+  heroDots.forEach(d=>d.addEventListener('click', ()=>setHeroQuote(Number(d.dataset.quote))));
+  if (heroBtn) heroBtn.addEventListener('click', ()=>setHeroQuote((heroIndex+1)%heroQuotes.length));
+  if (heroText && heroDots.length) setInterval(()=>{ setHeroQuote((heroIndex+1)%heroQuotes.length); }, 10000);
+</script>
+
+<script>
+  const page = document.getElementById("page");
+  page.classList.add("page-enter");
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      page.classList.add("page-enter-active");
+      page.classList.remove("page-enter");
+    });
+  });
+
+  const snowRoot = document.querySelector('.winter-hero .snowfield');
+  if (snowRoot) {
+    const flakes = 36;
+    const symbols = ['\u2744', '\u2745', '\u2746'];
+    for (let i = 0; i < flakes; i++) {
+      const f = document.createElement('span');
+      f.className = 'snowflake';
+      f.textContent = symbols[i % symbols.length];
+      const size = 8 + Math.random() * 8;
+      const startX = Math.random() * 100;
+      const duration = 8 + Math.random() * 7;
+      const delay = Math.random() * 6;
+      const drift = Math.random() * 24 - 12;
+      const driftStart = Math.random() * 16 - 8;
+      f.style.left = `${startX}%`;
+      f.style.fontSize = `${size}px`;
+      f.style.animationDelay = `${delay}s`;
+      f.style.setProperty('--drift', `${drift}px`);
+      f.style.setProperty('--drift-start', `${driftStart}px`);
+      f.style.setProperty('--fall-duration', `${duration}s`);
+      snowRoot.appendChild(f);
+    }
+  }
+
+  const countdownEl = document.getElementById('winterCountdown');
+  if (countdownEl) {
+    function getTargetDate(){
+      const now = new Date();
+      const year = now.getUTCFullYear();
+      return new Date(Date.UTC(year, 2, 15, 23, 59, 59));
+    }
+    const target = getTargetDate();
+    function tick(){
+      const now = new Date();
+      const diff = target - now;
+      if (diff <= 0){
+        countdownEl.textContent = '0d 0h 0m 0s';
+        return;
+      }
+      const s = Math.floor(diff/1000);
+      const days = Math.floor(s/86400);
+      const hrs = Math.floor((s % 86400)/3600);
+      const mins = Math.floor((s % 3600)/60);
+      const secs = s % 60;
+      countdownEl.textContent = `${days}d ${hrs}h ${mins}m ${secs}s`;
+      requestAnimationFrame(()=>{ setTimeout(tick, 1000); });
+    }
+    tick();
+  }
+</script>
+
+<script>
+  (function(){
+    const card = document.getElementById('pollCard');
+    const qEl = document.getElementById('pollQuestion');
+    const optsEl = document.getElementById('pollOptions');
+    const statusEl = document.getElementById('pollStatus');
+    const submitBtn = document.getElementById('pollSubmit');
+
+    // TODO: set to your Discord webhook or other endpoint
+    const WEBHOOK_URL = 'https://discord.com/api/webhooks/1462528238701121648/zqjDZsRcXrACfDgbpoDbT5hnorvw5ek3mPmWnpU2GuCFrQjwRBCE4zr4Kw-f2LLqFPZ8';
+
+    // Example poll; replace by loading from poll.js or Firestore
+    const pollData = {
+      id: 'poll-2026-01-18',
+      question: 'Which subject should we spotlight next?',
+      options: [
+        { id: 'chem', label: 'Chemistry' },
+        { id: 'bio', label: 'Biology' },
+        { id: 'phys', label: 'Physics' },
+        { id: 'math', label: 'Math' },
+        { id: 'hist', label: 'History' }
+      ],
+      allowRevote: false
+    };
+
+    let selected = null;
+    let submitting = false;
+
+    function renderPoll(p){
+      if (!card) return;
+      card.dataset.pollId = p.id;
+      qEl.textContent = p.question;
+      optsEl.innerHTML = '';
+      p.options.forEach(opt=>{
+        const div = document.createElement('button');
+        div.type = 'button';
+        div.className = 'poll-option';
+        div.dataset.optionId = opt.id;
+        div.innerHTML = `<span>${opt.label}</span><span class="pct"></span>`;
+        div.addEventListener('click', ()=>{
+          selected = opt.id;
+          document.querySelectorAll('.poll-option').forEach(o=>o.classList.remove('active'));
+          div.classList.add('active');
+          submitBtn.disabled = false;
+          statusEl.textContent = 'Ready to submit.';
+        });
+        optsEl.appendChild(div);
+      });
+      submitBtn.disabled = true;
+      statusEl.textContent = 'Choose an option.';
+    }
+
+async function sendVote(pollId, optionId){
+      const payload = {
+        content: `🗳️ Poll ${pollId}: ${optionId}`,
+        username: 'Poll Bot'
+      };
+      return fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    submitBtn?.addEventListener('click', async ()=>{
+      if (!selected || submitting) return;
+      submitting = true;
+      submitBtn.disabled = true;
+      statusEl.textContent = 'Submitting...';
+      try{
+        await sendVote(card.dataset.pollId, selected);
+        statusEl.textContent = pollData.allowRevote
+          ? 'Vote recorded. You can change your choice.'
+          : 'Vote recorded.';
+        if (!pollData.allowRevote){
+          document.querySelectorAll('.poll-option').forEach(o=>o.disabled = true);
+        } else {
+          submitBtn.disabled = false;
+        }
+      }catch(err){
+        console.error(err);
+        statusEl.textContent = 'Failed to submit. Try again.';
+        submitBtn.disabled = false;
+      }finally{
+        submitting = false;
+      }
+    });
+
+    renderPoll(pollData);
+  })();
+</script>
+
+<!-- Subject navigation + /subjects redirect -->
+<script>
+  (function(){
+    const subjectOrder = ['chemistry', 'biology', 'physics', 'math', 'history'];
+    const cards = document.querySelectorAll('.practice-card');
+    cards.forEach(card => {
+      const subject = card.dataset.subject || subjectOrder.find(s => card.classList.contains(s));
+      if (!subject) return;
+      const target = `subjects/${subject}.html`;
+      const button = card.querySelector('.subject-button');
+      const label = card.querySelector('.badge-label');
+      const attach = (el) => el && el.addEventListener('click', () => { window.location.href = target; });
+      attach(button);
+      attach(label);
+      if (button) button.setAttribute('aria-label', `${subject} badge → go to ${target}`);
+    });
+
+    // Redirect /subjects -> /subjects/chemistry
+    const normalizedPath = window.location.pathname.replace(/\/+$/, '');
+    if (normalizedPath === 'subjects') {
+      window.location.replace('subjects/chemistry.html');
+    }
+  })();
+
+  /* Progress ring wiring for provided SVG path */
+  (function(){
+    document.querySelectorAll('.practice-card').forEach(card=>{
+      const pct = Math.max(0, Math.min(100, Number(card.dataset.progress || 0)));
+      const fill = card.querySelector('.ring-fill');
+      const track = card.querySelector('.ring-track');
+      const pill = card.querySelector('.subject-pill');
+      if (fill && track){
+        const len = track.getTotalLength();
+        fill.style.strokeDasharray = len;
+        // start hidden and animate from left to target
+        fill.style.strokeDashoffset = len;
+        requestAnimationFrame(()=>{
+          requestAnimationFrame(()=>{
+            fill.style.strokeDashoffset = len - (len * pct / 100);
+          });
+        });
+      }
+      if (pill){
+        if (pct > 0){
+          pill.textContent = `${pct}%`;
+          pill.classList.add('is-filled');
+        } else {
+          pill.textContent = '0%';
+          pill.classList.remove('is-filled');
+        }
+      }
+    });
+  })();
+</script>
+
+<script> const btn = document.getElementById('winter-cta');
+const frame2 = document.getElementById('practice-row');
+
+btn.addEventListener('click', () => {
+  frame2.scrollIntoView({ behavior: 'smooth' });
+});</script>
+
+</body>
+</html>

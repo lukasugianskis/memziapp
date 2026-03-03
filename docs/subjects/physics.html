@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Memzi | Subject</title>
+  <link rel="icon" href="../images/favicon.ico" type="image/ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../loading.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  </style>
+  <style>
+    :root{
+      --bg:#ffffff; --text:#242424; --muted:#6b6b6b; --border:#e2ddd9;
+      --radius:10px; --sidebar:260px;
+      --accent:#f7c667; --accent-strong:#e5b14e; --accent-soft:#f9f5f0; --freeze:#3b82f6;
+      --pill:#f5f2ef; --icon:#a98ff7; --icon-ink:#fff;
+    }
+    *{box-sizing:border-box; user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none;}
+    html,body{height:100%;}
+    body{
+      margin:0; background:var(--bg); color:var(--text);
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      overflow:hidden;
+    }
+    .sidebar-shell{position:fixed; left:0; top:0; width:var(--sidebar); height:100vh; border-right:0px solid var(--border); background:#fff; z-index:50;}
+    .layout{
+  height:100vh; overflow-y:auto;
+  display:grid;
+  grid-template-columns: var(--sidebar) 1fr 320px;
+  gap:20px;
+  padding:28px 28px 28px 0; /* match home */
+}
+    .main{
+  grid-column:2;
+  max-width:900px;
+  width:80%;
+  margin:0 auto;
+}
+    .right{
+  transform: translateX(-40px);
+  grid-column:3;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  padding-right:0; /* remove the 6px padding */
+}
+
+    /* Subject page */
+    .subject-header{margin-bottom:16px;}
+    .subject-back{
+      display:inline-flex; align-items:center; gap:8px; color:#7a7a7a;
+      text-decoration:none; font-weight:600; margin-bottom:20px; font-size:15px;
+    }
+    .subject-back:hover{color:#454545;}
+    .subject-title{color:#262525; font-size:24px; margin:6px 0 15px; font-weight:600; letter-spacing:0.5px;}
+    .subject-subtitle{color:#5e5d5b; font-size:16px; line-height:1.55; margin:0 0 26px; font-weight:400;}
+
+    .subject-controls{
+      display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:14px;
+    }
+    .subject-search{
+      flex:1 1 240px; display:flex; align-items:center; gap:10px;
+      background:var(--bg); border:1.5px solid #e8e8e8; border-radius:10px;
+      padding:10px 12px; box-shadow:none;
+      color:#b5b5b5; font-size:14px;
+    }
+    .subject-search input{
+      border:none; outline:none; flex:1; font-size:14px; color:#909090; background:transparent;
+    }
+    .subject-search input::placeholder{
+      color:#909090;
+      font-weight: 800;
+
+    }
+    .subject-sort{
+      display:flex; align-items:center; gap:8px;
+      border:1.5px solid #e8e8e8; border-radius:10px; padding:10px 12px;
+      background:var(--bg); font-weight:600; color:#444; cursor:pointer;
+      box-shadow:none; font-size:14px;
+    }
+    .subject-sort i{color:#6b6b6b;}
+    .topic-list{display:flex; flex-direction:column; gap:10px; margin-bottom:36px;}
+.boxed-list {
+  border: 1px solid #e8e8e8;
+  border-radius: 18px;
+  overflow: hidden;          /* keeps the dividers flush with the edges */
+  padding: 0;                /* let items control their own padding */
+  background: #fff;
+}
+
+/* Box the entire list */
+.topic-list {
+  border: 1.5px solid #e8e8e8;
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 0;
+  background: #fff;
+}
+
+/* Row styling */
+.topic-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  background: #fff;
+  border: 0;
+  border-bottom: 1px solid #e2e2e2;
+  box-shadow: none;
+  border-radius: 0;
+
+  /* entrance animation for the whole card */
+  opacity: 0;
+  transform: translateX(var(--slide-offset, -8px));
+  transform-origin: left center;
+  animation: topic-slide-in 340ms ease-out forwards;
+  animation-delay: calc(28ms * var(--slide-idx, 0));
+  will-change: transform, opacity;
+}
+.topic-card:last-child { border-bottom: none; }
+
+@keyframes topic-slide-in {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .topic-card {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+/* Icon circle */
+.topic-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #b487ff;   /* adjust per subject if you like */
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+/* Text + progress */
+.topic-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.topic-title {
+  font-size: 16px;
+  font-weight: 400;
+  margin: 0;
+  color: #262525;
+}
+
+/* Progress rail */
+.topic-progress {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.bar-rail {
+  flex: 1;
+  height: 12px;
+  border-radius: 999px;
+  background: #f1eeea;
+  position: relative;
+  overflow: hidden;
+}
+.bar-fill {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f8d95a, #f5c842);
+  width: var(--pct, 0%);
+}
+.topic-pct {
+  font-weight: 700;
+  color: #6b6b6b;
+  font-size: 14px;
+  min-width: 44px;
+  text-align: right;
+}
+
+/* “Start” button pill */
+.topic-cta {
+  border: 1px solid #cfcac5;
+  background: #f7f6f4;
+  color: #6a6a6a;
+  padding: 7px 18px;
+  border-radius: 13px;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #c9c4bf;
+  transition: transform 80ms ease, box-shadow 80ms ease, background 120ms ease;
+}
+.topic-cta:hover { background: #f0eeeb; }
+.topic-cta:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #c9c4bf;
+}
+
+    /* Right column — match home page */
+    .right{transform: translateX(-40px); grid-column:3; display:flex; flex-direction:column; gap:14px;}
+    .right .card{padding:18px; border-radius:18px; border:1.2px solid #e4e7ec; box-shadow:0 10px 30px rgba(15,17,19,0.04);}
+    .right .mini-title{font-size:16px; letter-spacing:-0.1px;}
+    .right .bars{height:90px;}
+    .right .bar{background:#eef2ff;}
+    .right .bar>span{background:#6ea8ff;}
+
+    .status-bar{
+      display:grid; grid-template-columns:repeat(3,1fr);
+      align-items:center; width:100%; background:transparent;
+      border:1.2px solid transparent; border-radius:18px;
+      padding:14px 16px; font-weight:700; gap:0;
+    }
+    .status-item{
+      display:flex; align-items:center; gap:6px; color:#7b2e00; font-size:16px;
+      white-space:nowrap; justify-content:center; font-variant-numeric:tabular-nums;
+    }
+    .status-item:nth-child(1){justify-content:flex-start;}
+    .status-item:nth-child(2){justify-content:center; transform:translateX(-10px);}
+    .status-item:nth-child(3){justify-content:flex-end;}
+    .status-item span{overflow:visible; text-overflow:clip; position:relative; top:0;}
+    .status-item img{width:28px; height:28px; object-fit:contain; display:block; position: static;}
+    .streak-value{color:#b96423; font-weight:700;}
+    .xp-value{color:#b757fb; font-weight:700;}
+    .coin-value{color:#f1ad0f; font-weight:700;}
+
+    .streak-card{
+      background:#fff7e6; border:1px solid #ffe4c2; color:#7b2e00;
+      padding:18px; border-radius:20px; position:relative; overflow:hidden;
+      box-shadow:0 14px 36px rgba(0,0,0,0.06); isolation:isolate;
+    }
+    .streak-card::after{
+      content:""; position:absolute; inset:0;
+      background:radial-gradient(circle at 80% 70%, rgba(255,189,89,0.18), transparent 45%),
+                 radial-gradient(circle at 20% 20%, rgba(255,231,194,0.8), transparent 40%);
+      z-index:0;
+    }
+    .streak-body{position:relative; z-index:1;}
+    .streak-top{display:flex; align-items:center; gap:5px; margin-bottom:6px;}
+    .streak-icon-img{width:44px; height:44px; object-fit:contain; position: relative; top:-4px;}
+    .streak-count{display:block; font-weight:800; font-size:24px; letter-spacing:-0.2px; color:#7b2e00; margin:0;}
+    .streak-sub{margin:4px 7px 14px; font-size:15px; color:#9b4c12; line-height:1.4;}
+
+    .streak-calendar{
+      background:rgba(255,255,255,0.82);
+      border:1px solid rgba(255,255,255,0.55);
+      border-radius:14px; padding:10px 12px;
+      display:grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap:8px; box-shadow:0 10px 24px rgba(255,126,43,0.08);
+    }
+    .streak-day{
+      text-align:center; display:flex; flex-direction:column; gap:6px;
+      color:#a86a30; font-weight:700; font-size:12px; min-width:0;
+    }
+    .streak-day .day-label{color:#b97436; letter-spacing:-0.05px; white-space:nowrap;}
+    .streak-day .dot{
+      width:30px; height:30px; margin:0 auto; border-radius:50%;
+      border:2px dashed #ffcb9d; display:inline-flex; align-items:center; justify-content:center;
+      color:#ff8a1a; background:rgba(255,255,255,0.65); box-shadow:inset 0 0 0 1px rgba(255,255,255,0.25);
+      font-size:14px; transition:transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .streak-day.completed .dot{
+  background:linear-gradient(145deg, #ffb564, #ff9c38); color:#fff; border:2px solid #ffe6c7;
+    }
+    .streak-day.frozen .dot{
+      background:var(--freeze); color:#fff; border:none; box-shadow:0 6px 12px rgba(59,130,246,0.28);
+    }
+    .streak-day.today .dot{background:var(--accent); color:#fff; border:none; box-shadow:0 6px 12px rgba(255,126,43,0.22);}
+    .streak-day.today.completed .dot{
+  background:linear-gradient(145deg, #ffb564, #ff9c38); color:#fff; border:2px solid #ffe6c7;
+    }
+    @keyframes dot-pop{
+      0% { transform: scale(0.85); box-shadow: 0 0 0 0 rgba(255,138,26,0.3); }
+      60%{ transform: scale(1.12); box-shadow: 0 10px 24px rgba(255,138,26,0.35); }
+      100%{ transform: scale(1); box-shadow: 0 6px 14px rgba(255,138,26,0.22); }
+    }
+    @keyframes check-pop{
+      0% { transform: scale(0) translateY(-4px); opacity: 0; }
+      55%{ transform: scale(1.18) translateY(1px); opacity: 1; }
+      100%{ transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .dot.dot-activate { animation: dot-pop 0.45s ease-out; }
+    .check-icon { display:inline-block; animation: check-pop 0.45s ease-out forwards; color:#fff; }
+
+    .insight-card{
+      position:relative; overflow:hidden; background:#ffe2e3; color:#c10008;
+      border-radius:22px; padding:22px 22px 70px 22px;
+      box-shadow:0 18px 48px rgba(0,0,0,0.08); border:1px solid #fad1d2; isolation:isolate;
+    }
+    .insight-card::after{
+      content:""; position:absolute; inset:0;
+      background: radial-gradient(circle at 80% 70%, rgba(255,182,190,0.25), transparent 45%),
+                  radial-gradient(circle at 20% 20%, rgba(255,231,238,0.8), transparent 40%);
+      z-index:0;
+    }
+    .insight-illust{
+      position:absolute; bottom:-6px; right:20px;
+      font-size:120px; color:rgba(191, 32, 32, 0.08);
+      z-index:0; transform:rotate(-8deg);
+    }
+    .insight-body{position:relative; z-index:1; max-width:80%;}
+    .insight-title{font-size:26px; font-weight:800; line-height:1.18; margin:0 0 10px 0; letter-spacing:-0.3px;}
+    .insight-sub{font-size:17px; color:#ef3942; line-height:1.5; margin:0 0 18px 0;}
+    .insight-btn{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:12px 18px; background:#ff4a53; color:#fff; font-weight:700;
+      border-radius:17px; border:none; cursor:pointer;
+      box-shadow:0 10px 30px rgba(184, 0, 61, 0.25);
+      transition:transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .insight-btn:hover{box-shadow:0 12px 36px rgba(184, 0, 43, 0.3);}
+    .dot-row{
+      position:absolute; left:50%; bottom:18px; transform:translateX(-50%);
+      display:flex; gap:8px; z-index:1;
+    }
+    .dot-row span{
+      width:12px; height:12px; border-radius:50%;
+      background:#ffd0d2; cursor:pointer; transition:background 0.2s, box-shadow 0.2s;
+    }
+    .dot-row span.active{
+      background:#fb2c37; box-shadow:0 0 0 5px rgba(214, 0, 50, 0.18);
+    }
+
+    .poll-card{
+      position:relative; overflow:hidden; background:#e9f5ff; color:#0b3b70;
+      border-radius:22px; padding:20px 20px 26px; border:1px solid #c7e4ff;
+      box-shadow:0 14px 32px rgba(0,0,0,0.06); isolation:isolate;
+      display:flex; flex-direction:column; gap:14px;
+      visibility: visible;
+      display: none !important;
+    }
+    .poll-title{font-size:26px; font-weight:800; margin-bottom:10px;}
+    .poll-question{font-size:17px; max-width: 200px; margin:0; color:#0f2f54;}
+    .poll-options{display:flex; flex-direction:column; gap:10px; margin:6px 0 4px;}
+    .poll-option{
+      border:1px solid #cfe6ff; border-radius:14px; padding:12px 14px; background:#fff;
+      display:flex; justify-content:space-between; align-items:center; cursor:pointer;
+      transition:transform 0.08s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+      font-weight:600; color:#0f2f54;
+    }
+    .poll-option:hover{background-color: #f8f8f8;}
+    .poll-option.active{
+      background: #eeeeee;
+    }
+    .poll-option .pct{font-weight:700; color:#1f4b89; font-variant-numeric:tabular-nums;}
+    .poll-footer{
+      display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+      font-size:13px; color:#315a96; font-weight:600;
+    }
+    .poll-status{display:flex; align-items:center; gap:6px;}
+    .poll-btn{
+      border:none; background:#0f70ff; color:#fff; padding:10px 14px; border-radius:12px;
+      font-weight:700; cursor:pointer;
+      transition:transform 0.08s ease, box-shadow 0.12s ease;
+    }
+    .poll-btn:disabled{opacity:0.6; cursor:not-allowed; box-shadow:none;}
+
+    @media (max-width:1100px){
+      .layout{grid-template-columns: var(--sidebar) 1fr;}
+      .right{grid-column:2; flex-direction:row; flex-wrap:wrap;}
+      .right .card,.right .streak-card,.right .insight-card{flex:1 1 240px;}
+    }
+    @media (max-width:860px){
+      body{overflow-y:auto;}
+      .sidebar-shell{position:fixed; width:210px;}
+      .layout{grid-template-columns:1fr; padding:22px 16px 32px; margin-left:210px;}
+      .main,.right{grid-column:auto;}
+    }
+    @media (max-width:640px){
+      .sidebar-shell{display:none;}
+      .layout{grid-template-columns:1fr; margin-left:0; padding:20px 14px 28px;}
+      .right{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading Overlay -->
+  <div id="loading-overlay">
+    <div class="loading-container">
+      <img class="loading-icon" src="../images/loadingicon.svg" alt="Loading">
+    </div>
+  </div>
+
+  <div id="page">
+    <aside class="sidebar-shell" id="sidebar"></aside>
+
+    <div class="layout">
+      <!-- MAIN -->
+      <main class="main">
+        <div class="subject-header">
+          <a class="subject-back" href="../home.html"><i class="fa-solid fa-arrow-left"></i> Back</a>
+          <h1 class="subject-title" id="subjectTitle">Topic</h1>
+          <p class="subject-subtitle" id="subjectSubtitle">Subtitle</p>
+        </div>
+
+        <div class="subject-controls">
+          <label class="subject-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="topicSearch" type="search" placeholder="Search topics">
+          </label>
+          <button class="subject-sort" id="topicSort">
+            Subtopic ID: A–Z
+            <i class="fa-solid fa-chevron-down" style="font-size:13px;"></i>
+          </button>
+        </div>
+
+        <section class="topic-list boxed-list" id="topicList"></section>
+      </main>
+
+      <!-- RIGHT (mirrors home) -->
+      <aside class="right">
+        <div class="status-bar">
+          <div class="status-item">
+            <img src="../images/streak.png" style="position: relative; top: -2px;" alt="Streak icon">
+            <span class="streak-value">1</span>
+          </div>
+          <div class="status-item">
+            <img src="../images/xp2.png" style="scale:0.8" alt="Goal icon">
+            <span class="xp-value">1XP</span>
+          </div>
+          <div class="status-item">
+            <img src="../images/coin.png" style="scale: 0.9;" alt="Coins">
+            <span class="coin-value">489</span>
+          </div>
+        </div>
+
+        <div class="streak-card">
+          <div class="streak-body">
+            <div class="streak-top">
+              <img class="streak-icon-img" src="../images/streak.png" alt="Streak flame icon">
+              <div><span class="streak-count">2-day streak</span></div>
+            </div>
+            <p class="streak-sub">Log today to keep the run alive.</p>
+            <div class="streak-calendar"></div>
+          </div>
+        </div>
+
+        <div class="insight-card quote-hero">
+          <div class="insight-illust"><i class="fa-solid fa-quote-left"></i></div>
+          <div class="insight-body">
+            <div class="insight-title">Quote of the Day</div>
+            <div class="insight-sub quote-hero-text">“Success is built from small efforts, repeated.”</div>
+            <button class="insight-btn quote-hero-btn">
+              Next quote
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+          <div class="dot-row">
+            <span class="active" data-quote="0"></span>
+            <span data-quote="1"></span>
+            <span data-quote="2"></span>
+          </div>
+        </div>
+
+        <div class="poll-card" id="pollCard" data-poll-id="">
+          <div>
+            <div class="poll-title">Poll of the Day</div>
+            <p class="poll-question" id="pollQuestion">Loading poll…</p>
+          </div>
+          <div class="poll-options" id="pollOptions"></div>
+          <div class="poll-footer">
+            <div class="poll-status" id="pollStatus">Choose an option.</div>
+            <button class="poll-btn" id="pollSubmit" disabled>Submit</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+<!-- Firebase + user data -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp, arrayUnion } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+  import UserDataCache from '../userDataCache.js';
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCCVCdehMJHuPCN_YblbANoY_wxplCZY6o",
+    authDomain: "memzi-app.firebaseapp.com",
+    projectId: "memzi-app",
+    storageBucket: "memzi-app.firebasestorage.app",
+    messagingSenderId: "349085053833",
+    appId: "1:349085053833:web:453159a83aef206ff02758",
+    measurementId: "G-64N2KVKC42"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const sbMount = document.getElementById('sidebar');
+
+  // All paths now relative to /docs/subjects/
+  const ROOT_PATH = '..';
+
+  const DEBUG_TODAY = null;
+  const todayIso = () => { const d = DEBUG_TODAY ? new Date(DEBUG_TODAY) : new Date(); d.setHours(0,0,0,0); return d.toISOString().slice(0,10); };
+  const isoDaysAgo = (n) => { const d = DEBUG_TODAY ? new Date(DEBUG_TODAY) : new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-n); return d.toISOString().slice(0,10); };
+  const daysBetween = (isoA, isoB) => { if(!isoA||!isoB) return Infinity; const a=new Date(`${isoA}T00:00:00`); const b=new Date(`${isoB}T00:00:00`); return Math.round((b-a)/86400000); };
+  const weekStartSunday = (isoDate) => { const d = new Date(`${isoDate}T00:00:00`); const day=d.getDay(); d.setDate(d.getDate()-day); d.setHours(0,0,0,0); return d.toISOString().slice(0,10); };
+  const isSameWeekSundayStart = (isoA, isoB) => weekStartSunday(isoA) === weekStartSunday(isoB);
+
+  (async function loadSidebar(){
+    try{
+      const html = await (await fetch(`${ROOT_PATH}/sidebar.html`)).text();
+      sbMount.innerHTML = html;
+      sbMount.querySelector('[data-route="practice"]')?.classList.add('active');
+    }catch(e){
+      sbMount.innerHTML = '<div style="padding:16px">Sidebar failed to load.</div>';
+    }
+  })();
+
+  function renderUser(profile, user){
+    const sbNameEl = sbMount.querySelector('#sidebarUsername');
+    const sbBrandImg = sbMount.querySelector('#sidebarUserAvatar');
+    const sbFootImg  = sbMount.querySelector('#sidebarUserAvatarSmall');
+
+    const username = profile.username || user.displayName || 'User';
+    const avatar = profile.avatarUrl || user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(username)}&length=1`;
+    if (sbNameEl) sbNameEl.textContent = username;
+    if (sbBrandImg) sbBrandImg.src = avatar;
+    if (sbFootImg)  sbFootImg.src  = avatar;
+
+    const streakVal = document.querySelector('.streak-value');
+    const xpVal     = document.querySelector('.xp-value');
+    const coinVal   = document.querySelector('.coin-value');
+    const streakCount = document.querySelector('.streak-count');
+
+    if (streakVal) streakVal.textContent = profile.stats?.streak ?? 0;
+    if (xpVal) xpVal.textContent = `${profile.stats?.xp ?? 0}XP`;
+    if (coinVal) coinVal.textContent = profile.stats?.coins ?? 0;
+    if (streakCount) streakCount.textContent = `${profile.stats?.streak ?? 0}-day streak`;
+  }
+
+  function triggerStreakAnimation(isFrozenToday){
+    const todayDot = document.querySelector('.streak-day.today .dot');
+    if (!todayDot) return;
+    todayDot.classList.remove('dot-activate'); void todayDot.offsetWidth;
+    todayDot.classList.add('dot-activate');
+    todayDot.innerHTML = `<i class="fa-solid fa-check check-icon" style="color:#fff"></i>`;
+  }
+
+  function initStreak(stats){
+    const streakCountEl = document.querySelector('.streak-count');
+    const streakSubEl   = document.querySelector('.streak-sub');
+    const streakDaysEl  = document.querySelector('.streak-calendar');
+    
+    console.log('initStreak called with stats:', stats);
+    console.log('Elements found:', { streakCountEl, streakSubEl, streakDaysEl });
+    
+    if (!streakDaysEl || !streakCountEl || !streakSubEl) {
+      console.warn('Missing streak elements', { streakCountEl, streakSubEl, streakDaysEl });
+      return;
+    }
+
+    const completionSet = new Set((stats?.completions || []).filter(Boolean));
+    const frozenSet = new Set((stats?.frozen || []).filter(Boolean));
+
+    const today = DEBUG_TODAY ? new Date(DEBUG_TODAY) : new Date();
+    today.setHours(0,0,0,0);
+    const todayIsoStr = today.toISOString().slice(0,10);
+
+    function getWeekDates(date){
+      const start = new Date(date);
+      start.setUTCDate(date.getUTCDate() - date.getUTCDay());
+      return Array.from({length:7}, (_,i)=>{
+        const d = new Date(start);
+        d.setUTCDate(start.getUTCDate()+i);
+        return d;
+      });
+    }
+
+    const week = getWeekDates(today);
+    const streak = Math.max(stats?.streak ?? 1, 1);
+    streakCountEl.textContent = `${streak}-day streak`;
+    streakSubEl.textContent = "Log today to keep the run alive.";
+
+    streakDaysEl.innerHTML = week.map(d=>{
+      const iso = d.toISOString().slice(0,10);
+      const dayLabel = d.toLocaleDateString(undefined,{weekday:'short'});
+      const isToday = iso === todayIsoStr;
+      const isFrozen = frozenSet.has(iso);
+      const done = completionSet.has(iso) || isFrozen;
+      const classes = ['streak-day'];
+      if (done) classes.push('completed');
+      if (isFrozen) classes.push('frozen');
+      if (isToday) classes.push('today');
+      const icon = done ? `<i class="fa-solid fa-check" style="color:#fff"></i>` : '';
+      return `
+  <div class="${classes.join(' ')}">
+    <span class="day-label">${dayLabel}</span>
+    <span class="dot">${icon}</span>
+  </div>`;
+    }).join('');
+  }
+
+  async function updateDailyStats(ref){
+    const snap = await getDoc(ref);
+    const data = snap.exists() ? snap.data() : {};
+    const stats = data.stats || {};
+    const last = stats.lastActive || null;
+    const today = todayIso();
+    const gap = daysBetween(last, today);
+
+    const filterWeek = (arr=[]) => arr.filter(iso => isSameWeekSundayStart(iso, today));
+
+    let completions = Array.isArray(stats.completions) ? stats.completions.slice()
+                    : Array.isArray(data.completions) ? data.completions.slice() : [];
+    let frozen = Array.isArray(stats.frozen) ? stats.frozen.slice()
+                 : Array.isArray(data.frozen) ? data.frozen.slice() : [];
+
+    if (last && !isSameWeekSundayStart(last, today)) { completions = []; frozen = []; }
+
+    if (last === today) {
+      if (!completions.includes(today)) completions.push(today);
+      const newStats = { ...stats, completions };
+      await updateDoc(ref, { stats: newStats, completions, frozen, updatedAt: serverTimestamp() });
+      return { stats: newStats, meta: { isNewDay:false, wasFrozen:false, wasReset:false, frozenDates:frozen, missedDates:[] } };
+    }
+
+    let newStreak = stats.streak ?? 0;
+    let newCompletions = completions.includes(today) ? completions : completions.concat(today);
+    let newFrozen = frozen;
+    let wasFrozen = false;
+    let wasReset = false;
+    let missedDates = [];
+
+    if (gap === 1) {
+      newStreak = newStreak + 1;
+    } else if (gap === 2) {
+      const missed = isoDaysAgo(1);
+      missedDates = [missed];
+      if (!newFrozen.includes(missed)) newFrozen = newFrozen.concat(missed);
+      newStreak = newStreak + 1;
+      wasFrozen = true;
+    } else if (gap > 2 || !isFinite(gap)) {
+      newStreak = 1;
+      newCompletions = [today];
+      newFrozen = [];
+      wasReset = true;
+      missedDates = [];
+    }
+
+    newCompletions = filterWeek(newCompletions);
+    newFrozen = filterWeek(newFrozen);
+
+    const newStats = {
+      streak: newStreak,
+      xp: (stats.xp ?? 0) + 10,
+      coins: (stats.coins ?? 0) + 5,
+      lastActive: today,
+      completions: newCompletions,
+      frozen: newFrozen
+    };
+
+    await updateDoc(ref, { stats: newStats, completions: newCompletions, frozen: newFrozen, updatedAt: serverTimestamp() });
+
+    return { stats: newStats, meta: { isNewDay:true, wasFrozen, wasReset, frozenDates:newFrozen, missedDates } };
+  }
+
+  onAuthStateChanged(auth, async (user)=>{
+    if (!user) { window.location.href = `${ROOT_PATH}/sign-in.html`; return; }
+
+    const ref = doc(db, 'users', user.uid);
+    const snap = await getDoc(ref);
+    let profile = snap.exists() ? snap.data() : {};
+
+    // Ensure stats object exists (handle legacy data)
+    if (!snap.exists() || !profile.stats) {
+      const today = todayIso();
+      const initialStats = {
+        streak: 1,
+        xp: 0,
+        coins: 0,
+        lastActive: today,
+        completions: [today],
+        frozen: []
+      };
+      
+      if (!snap.exists()) {
+        // Brand new user
+        await setDoc(ref, {
+          username: user.displayName || 'User',
+          subjects: [],
+          age: null,
+          stats: initialStats,
+          completions: [today],
+          frozen: [],
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+      } else {
+        // Existing user but missing stats - add it
+        await updateDoc(ref, {
+          stats: initialStats,
+          updatedAt: serverTimestamp()
+        });
+      }
+      
+      profile = (await getDoc(ref)).data();
+    }
+
+    const { stats, meta } = await updateDailyStats(ref);
+    profile = { ...profile, stats };
+
+    // Cache user data for instant access
+    UserDataCache.setUserData({ ...profile, uid: user.uid, email: user.email });
+
+    renderUser(profile, user);
+    
+    // Hide loading overlay
+    const loadingOverlay = document.getElementById('loading-overlay');
+    if (loadingOverlay) {
+      loadingOverlay.classList.add('hidden');
+    }
+    
+    // Ensure DOM is ready before initializing streak
+    setTimeout(() => {
+      console.log('Calling initStreak after timeout with stats:', profile.stats);
+      initStreak(profile.stats);
+    }, 100);
+
+    if (meta.isNewDay) {
+      setTimeout(()=>{
+        const isFrozenToday = meta.wasFrozen && meta.missedDates.includes(isoDaysAgo(1));
+        triggerStreakAnimation(isFrozenToday);
+      }, 400);
+    }
+  });
+</script>
+
+<script>
+  // Subject/topic rendering
+  // Subject/topic rendering for Physics
+(function(){
+  const subjectData = {
+    physics: {
+      title: "Physics: Understanding the Physical World",
+      subtitle: "Physics explores the laws of nature, motion, energy, and the universe. You will study forces, energy, waves, electricity, magnetism, and modern physics, linking concepts to experiments and real-life applications.",
+      iconColor: "#FF6895",
+      topics: [
+        { id: "P1", title: "Measurements and Units", progress: null, icon: "fa-solid fa-ruler" },
+        { id: "P2", title: "Motion", progress: null, icon: "fa-solid fa-shoe-prints" },
+        { id: "P3", title: "Forces", progress: null, icon: "fa-solid fa-hand-rock" },
+        { id: "P4", title: "Energy", progress: null, icon: "fa-solid fa-bolt" },
+        { id: "P5", title: "Work, Power and Efficiency", progress: null, icon: "fa-solid fa-cogs" },
+        { id: "P6", title: "Thermal Physics", progress: null, icon: "fa-solid fa-temperature-half" },
+        { id: "P7", title: "Waves", progress: null, icon: "fa-solid fa-water" },
+        { id: "P8", title: "Light", progress: null, icon: "fa-solid fa-lightbulb" },
+        { id: "P9", title: "Electricity", progress: null, icon: "fa-solid fa-plug" },
+        { id: "P10", title: "Magnetism and Electromagnetism", progress: null, icon: "fa-solid fa-magnet" },
+        { id: "P11", title: "Atomic Physics", progress: null, icon: "fa-solid fa-atom" },
+        { id: "P12", title: "Space Physics", progress: null, icon: "fa-solid fa-star" }
+      ]
+    }
+  };
+
+  // Prefer query param ?subject=physics; fallback to path slug; default to 'physics'
+  const params = new URLSearchParams(window.location.search);
+  const slugParam = params.get('subject');
+  const path = window.location.pathname.replace(/\/+$/,'');
+  const pathSlug = path.split('/').filter(Boolean).pop();
+  const slug = slugParam || (subjectData[pathSlug] ? pathSlug : 'physics');
+  const data = subjectData[slug] || subjectData.physics;
+
+  // Populate header
+  document.getElementById('subjectTitle').textContent = data.title;
+  document.getElementById('subjectSubtitle').textContent = data.subtitle;
+
+  const listEl = document.getElementById('topicList');
+  const searchEl = document.getElementById('topicSearch');
+  const sortBtn = document.getElementById('topicSort');
+
+  let sortAsc = true;
+  let filtered = data.topics.slice();
+
+  function pctText(val){
+    if (val === null || val === undefined || isNaN(val)) return '–%';
+    const pct = Math.round((val||0)*100);
+    return `${pct}%`;
+  }
+  function pctWidth(val){
+    if (val === null || val === undefined || isNaN(val)) return 0;
+    return Math.round((val||0)*100);
+  }
+
+  function sortTopicsByIdAsc(topics) {
+    return topics.sort((a, b) => {
+      const numA = parseInt(a.id.replace(/\D/g,''), 10);
+      const numB = parseInt(b.id.replace(/\D/g,''), 10);
+      return numA - numB;
+    });
+  }
+
+  function sortTopicsByIdDesc(topics) {
+    return topics.sort((a, b) => {
+      const numA = parseInt(a.id.replace(/\D/g,''), 10);
+      const numB = parseInt(b.id.replace(/\D/g,''), 10);
+      return numB - numA;
+    });
+  }
+
+  function render(items){
+    listEl.innerHTML = '';
+    items.forEach((topic, idx)=>{
+      const pct = pctWidth(topic.progress);
+      const pctLabel = pctText(topic.progress);
+      const card = document.createElement('article');
+      card.className = 'topic-card';
+      card.style.setProperty('--slide-offset', `${-6 - idx}px`);
+      card.style.setProperty('--slide-i', idx);
+
+      const icon = document.createElement('span');
+      icon.className = 'topic-icon';
+      icon.style.background = data.iconColor || 'var(--icon)';
+      icon.innerHTML = `<i class="fa-solid ${topic.icon}"></i>`;
+
+      const body = document.createElement('div');
+      body.className = 'topic-body';
+      body.innerHTML = `
+        <div class="topic-title">${topic.id} - ${topic.title}</div>
+        <div class="topic-progress">
+          <div class="bar-rail"><div class="bar-fill" style="width:${pct}%;"></div></div>
+          <div class="topic-pct">${pctLabel}</div>
+        </div>
+      `;
+
+      const cta = document.createElement('button');
+      cta.className = 'topic-cta';
+      cta.textContent = 'Start';
+      cta.addEventListener('click', ()=>{ console.log(`Start ${topic.id}`); });
+
+      card.appendChild(icon);
+      card.appendChild(body);
+      card.appendChild(cta);
+      listEl.appendChild(card);
+    });
+  }
+
+  // Initial render sorted
+  filtered = sortTopicsByIdAsc(filtered);
+  render(filtered);
+
+  sortBtn.addEventListener('click', ()=>{
+    sortAsc = !sortAsc;
+    if (sortAsc) {
+      filtered = sortTopicsByIdAsc(filtered);
+      sortBtn.innerHTML = `Subtopic ID: A–Z <i class="fa-solid fa-chevron-down" style="font-size:13px;"></i>`;
+    } else {
+      filtered = sortTopicsByIdDesc(filtered);
+      sortBtn.innerHTML = `Subtopic ID: Z–A <i class="fa-solid fa-chevron-down" style="font-size:13px;"></i>`;
+    }
+    render(filtered);
+  });
+
+  searchEl.addEventListener('input', (e)=>{
+    const q = e.target.value.toLowerCase();
+    filtered = data.topics.filter(t => t.title.toLowerCase().includes(q) || t.id.toLowerCase().includes(q));
+    render(filtered);
+  });
+})();
+</script>
+
+<script>
+  // Lightweight quote rotator (reuse)
+  (function(){
+    const heroQuotes = [
+      "“Success is built from small efforts, repeated.”",
+      "“Don’t watch the clock; do what it does. Keep going.”",
+      "“Little by little, a little becomes a lot.”"
+    ];
+    const heroText = document.querySelector('.quote-hero-text');
+    const heroDots = document.querySelectorAll('.dot-row span');
+    const heroBtn  = document.querySelector('.quote-hero-btn');
+    let heroIndex = 0;
+    function setHeroQuote(i){
+      if (!heroText || !heroDots.length) return;
+      heroText.textContent = heroQuotes[i];
+      heroDots.forEach(d=>d.classList.remove('active'));
+      heroDots[i].classList.add('active');
+      heroIndex = i;
+    }
+    heroDots.forEach(d=>d.addEventListener('click', ()=>setHeroQuote(Number(d.dataset.quote))));
+    heroBtn?.addEventListener('click', ()=>setHeroQuote((heroIndex+1)%heroQuotes.length));
+    if (heroText && heroDots.length) setInterval(()=>{ setHeroQuote((heroIndex+1)%heroQuotes.length); }, 10000);
+  })();
+</script>
+
+<script>
+  // Poll (same as home)
+  (function(){
+    const card = document.getElementById('pollCard');
+    const qEl = document.getElementById('pollQuestion');
+    const optsEl = document.getElementById('pollOptions');
+    const statusEl = document.getElementById('pollStatus');
+    const submitBtn = document.getElementById('pollSubmit');
+
+    const WEBHOOK_URL = 'https://discord.com/api/webhooks/1462528238701121648/zqjDZsRcXrACfDgbpoDbT5hnorvw5ek3mPmWnpU2GuCFrQjwRBCE4zr4Kw-f2LLqFPZ8';
+
+    const pollData = {
+      id: 'poll-2026-01-18',
+      question: 'Which topic should we spotlight next?',
+      options: [
+        { id: 't1', label: 'Finish current topic' },
+        { id: 't2', label: 'Jump to applications' },
+        { id: 't3', label: 'More practice sets' }
+      ],
+      allowRevote: false
+    };
+
+    let selected = null;
+    let submitting = false;
+
+    function renderPoll(p){
+      if (!card) return;
+      card.dataset.pollId = p.id;
+      qEl.textContent = p.question;
+      optsEl.innerHTML = '';
+      p.options.forEach(opt=>{
+        const div = document.createElement('button');
+        div.type = 'button';
+        div.className = 'poll-option';
+        div.dataset.optionId = opt.id;
+        div.innerHTML = `<span>${opt.label}</span><span class="pct"></span>`;
+        div.addEventListener('click', ()=>{
+          selected = opt.id;
+          document.querySelectorAll('.poll-option').forEach(o=>o.classList.remove('active'));
+          div.classList.add('active');
+          submitBtn.disabled = false;
+          statusEl.textContent = 'Ready to submit.';
+        });
+        optsEl.appendChild(div);
+      });
+      submitBtn.disabled = true;
+      statusEl.textContent = 'Choose an option.';
+    }
+
+    async function sendVote(pollId, optionId){
+      const payload = {
+        content: `🗳️ Poll ${pollId}: ${optionId}`,
+        username: 'Poll Bot'
+      };
+      return fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    submitBtn?.addEventListener('click', async ()=>{
+      if (!selected || submitting) return;
+      submitting = true;
+      submitBtn.disabled = true;
+      statusEl.textContent = 'Submitting...';
+      try{
+        await sendVote(card.dataset.pollId, selected);
+        statusEl.textContent = pollData.allowRevote
+          ? 'Vote recorded. You can change your choice.'
+          : 'Vote recorded.';
+        if (!pollData.allowRevote){
+          document.querySelectorAll('.poll-option').forEach(o=>o.disabled = true);
+        } else {
+          submitBtn.disabled = false;
+        }
+      }catch(err){
+        console.error(err);
+        statusEl.textContent = 'Failed to submit. Try again.';
+        submitBtn.disabled = false;
+      }finally{
+        submitting = false;
+      }
+    });
+
+    renderPoll(pollData);
+  })();
+</script>
+</body>
+</html>

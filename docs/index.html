@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memzi | IGCSE Revision That Actually Works</title>
+  <meta name="description" content="Memzi helps IGCSE students revise smarter with exam-style practice, instant feedback, and progress tracking." />
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    :root{
+      --bg: #f5f2eb;
+      --surface: #fffdf9;
+      --surface-2: #fdf8f1;
+      --text: #1f1d1a;
+      --muted: #5c5650;
+      --line: #e9e1d6;
+      --accent: #c8742a;
+      --accent-strong: #a65f1f;
+      --accent-soft: #f6e5d3;
+      --radius-lg: 28px;
+      --shadow-1: 0 8px 20px rgba(29, 23, 16, 0.06);
+      --shadow-2: 0 16px 40px rgba(29, 23, 16, 0.12);
+      --container: min(1180px, 92vw);
+      --nav-h: 78px;
+      --ease: cubic-bezier(.22,.61,.36,1);
+    }
+
+    *{ box-sizing: border-box; margin: 0; padding: 0; }
+    html{ scroll-behavior: smooth; }
+    body{
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at 20% -10%, #fff8ee 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    img{ max-width: 100%; display: block; }
+    a{ color: inherit; text-decoration: none; }
+    .container{ width: var(--container); margin-inline: auto; }
+    .section{ padding: 96px 0; }
+
+    .eyebrow{
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .82rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+      color: var(--accent-strong); background: var(--accent-soft);
+      border: 1px solid #efcfac; padding: .46rem .72rem; border-radius: 999px; margin-bottom: 18px;
+    }
+
+    h1,h2,h3{
+      font-family: Manrope, Inter, sans-serif;
+      letter-spacing: -.02em;
+      color: #191714;
+    }
+
+    .reveal{
+      opacity: 0;
+      transform: translateY(24px) scale(.99);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+    .reveal.show{
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* NAV */
+    .header{
+      position: sticky; top: 0; z-index: 60;
+      backdrop-filter: blur(8px);
+      background: color-mix(in srgb, var(--bg) 88%, white 12%);
+      border-bottom: 1px solid transparent;
+      transition: border-color .25s ease, background .25s ease;
+    }
+    .header.scrolled{
+      border-color: var(--line);
+      background: color-mix(in srgb, var(--bg) 80%, white 20%);
+    }
+    .nav{
+      height: var(--nav-h);
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand{
+      display: flex; align-items: center; gap: 11px;
+      font-weight: 800; font-size: 1.08rem;
+    }
+    .brand img{
+      width: 34px; height: 34px; border-radius: 8px;
+      border: 1px solid #e4dbcf;
+    }
+    .nav-links{
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-links a{
+      padding: .56rem .85rem; border-radius: 10px;
+      color: #3d372f; font-weight: 600; font-size: .96rem;
+      transition: background .2s ease, color .2s ease;
+    }
+    .nav-links a:hover{
+      background: #ede4d7;
+      color: #1e1b17;
+    }
+
+    .btn{
+      border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+      border-radius: 12px; font-weight: 700;
+      transition: transform .16s var(--ease), box-shadow .2s ease, background .2s ease, color .2s ease;
+      padding: .8rem 1rem;
+    }
+    .btn:active{ transform: translateY(1px); }
+    .btn-primary{
+      background: var(--accent); color: white;
+      box-shadow: 0 10px 24px rgba(166,95,31,.22);
+    }
+    .btn-primary:hover{
+      background: var(--accent-strong);
+      transform: translateY(-1px);
+    }
+    .btn-ghost{
+      background: transparent;
+      border: 1px solid #d8cabc;
+      color: #3b342d;
+    }
+    .btn-ghost:hover{
+      background: #f1e8dd;
+      border-color: #cdb8a1;
+    }
+
+    .mobile-toggle{
+      display: none;
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      border: 1px solid #d8cabc;
+      background: #f8f2ea;
+      align-items: center; justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero{
+      padding: 74px 0 58px;
+      position: relative;
+      isolation: isolate;
+    }
+    .hero::before{
+      content: "";
+      position: absolute;
+      inset: 8% -20% auto -20%;
+      height: 540px;
+      z-index: -1;
+      background: radial-gradient(60% 50% at 50% 40%, rgba(200,116,42,.12), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid{
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .hero h1{
+      font-size: clamp(2rem, 4.2vw, 4rem);
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+    .hero .highlight{
+      color: var(--accent-strong);
+      position: relative;
+      white-space: nowrap;
+    }
+    .hero .highlight::after{
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: .08em;
+      height: .24em;
+      z-index: -1;
+      background: linear-gradient(90deg, #f8dbbf, #f3c99c);
+      border-radius: 999px;
+      transform: rotate(-1deg);
+    }
+
+    .hero p{
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 62ch;
+      margin-bottom: 26px;
+    }
+
+    .hero-cta{
+      display: flex; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .hero-meta{
+      display: flex; flex-wrap: wrap; gap: 14px;
+      color: #4c463f; font-size: .94rem; font-weight: 600;
+    }
+    .hero-meta span{
+      display: inline-flex; align-items: center; gap: .46rem;
+      background: #f4eadf;
+      border: 1px solid #e8d7c3;
+      border-radius: 999px;
+      padding: .46rem .7rem;
+    }
+
+    .hero-card{
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-2);
+      overflow: hidden;
+      transform: perspective(900px) rotateY(-4deg) rotateX(2deg);
+      transform-origin: 50% 50%;
+      transition: transform .45s var(--ease), box-shadow .3s ease;
+    }
+    .hero-card:hover{
+      transform: perspective(900px) rotateY(0deg) rotateX(0deg);
+      box-shadow: 0 20px 44px rgba(24,19,14,.15);
+    }
+    .hero-card-top{
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #fff7ed;
+      font-size: .9rem;
+      color: #4f463b;
+      font-weight: 700;
+    }
+    .hero-card-body{ padding: 18px; display: grid; gap: 12px; }
+    .q{
+      border: 1px solid #ecd8c2;
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .q small{
+      font-weight: 700;
+      font-size: .74rem;
+      color: #7e6f60;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .q p{ margin-top: 6px; color: #2b2722; font-weight: 600; font-size: .96rem; }
+    .answers{ margin-top: 10px; display: grid; gap: 8px; }
+    .ans{
+      font-size: .9rem;
+      border-radius: 10px;
+      border: 1px solid #eadccf;
+      padding: .48rem .58rem;
+      color: #4d463e;
+      background: #fefcf9;
+    }
+    .ans.ok{
+      border-color: #b9dfc4;
+      background: #ecf8f0;
+      color: #1f6b3a;
+      font-weight: 700;
+    }
+
+    /* ===== SUBJECT & DOWN (NEW) ===== */
+    .compact-section{ padding-top:72px; padding-bottom:72px; }
+
+    .subject-cards{
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 14px;
+    }
+    .subject-card{
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      transition: transform .2s var(--ease), border-color .2s ease, box-shadow .2s ease;
+    }
+    .subject-card:hover{
+      transform: translateY(-3px);
+      border-color: #d7bb9f;
+      box-shadow: var(--shadow-1);
+    }
+    .subject-top{
+      display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;
+    }
+    .subject-icon{
+      width:38px; height:38px; border-radius:10px;
+      display:grid; place-items:center;
+      background: var(--accent-soft); color: var(--accent-strong);
+      border: 1px solid #e7c8a8;
+    }
+    .subject-tag{
+      font-size:.75rem; font-weight:800; letter-spacing:.08em;
+      color:#7c6854; background:#f5ece2; border:1px solid #e7d7c8;
+      border-radius:999px; padding:.3rem .55rem;
+    }
+    .subject-card h3{ font-size:1.05rem; margin-bottom:6px; }
+    .subject-card p{ color:var(--muted); font-size:.94rem; margin-bottom:12px; }
+    .subject-link{
+      font-weight:700; color:var(--accent-strong);
+      display:inline-flex; align-items:center; gap:.5rem;
+    }
+    .subject-link i{ transition: transform .2s ease; }
+    .subject-link:hover i{ transform: translateX(3px); }
+
+    .workflow-grid{
+      display:grid;
+      grid-template-columns: repeat(4,minmax(0,1fr));
+      gap: 14px;
+    }
+    .workflow-card{
+      background: var(--surface);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:18px;
+    }
+    .workflow-card h3{ font-size:1.08rem; margin-bottom:6px; }
+    .workflow-card p{ color:var(--muted); font-size:.93rem; }
+    .workflow-step{
+      width:34px; height:34px; border-radius:999px;
+      display:grid; place-items:center;
+      margin-bottom:10px; font-weight:800; font-size:.78rem;
+      background: var(--accent-soft); color: var(--accent-strong); border:1px solid #e7c8a8;
+    }
+    .workflow-card.highlight{
+      background: linear-gradient(140deg,#fff7ee,#fbe9d8);
+      border-color:#e8ccaf;
+    }
+
+    .review-grid{
+      display:grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap:14px;
+    }
+    .review-tile{
+      background:#fffaf3;
+      border:1px solid #eedecb;
+      border-radius:14px;
+      padding:16px;
+      transition: transform .2s var(--ease), box-shadow .2s ease;
+    }
+    .review-tile:hover{
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-1);
+    }
+    .review-tile p{ color:#352f29; font-weight:500; margin-bottom:8px; }
+    .review-tile span{ color:#71685f; font-size:.88rem; font-weight:700; }
+
+    .faq-modern{
+      display:grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .faq-list{
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .faq-item + .faq-item{ border-top: 1px solid var(--line); }
+
+    .faq-q{
+      width: 100%;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      padding: 17px 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 700;
+      color: #2f2a24;
+      transition: background .2s ease;
+    }
+    .faq-q:hover{ background: #f9f1e7; }
+    .faq-q i{
+      transition: transform .25s ease;
+      color: #7b6f62;
+    }
+    .faq-item.open .faq-q i{
+      transform: rotate(45deg);
+      color: var(--accent-strong);
+    }
+
+    .faq-a{
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .32s var(--ease);
+      background: #fffaf3;
+    }
+    .faq-item.open .faq-a{ grid-template-rows: 1fr; }
+    .faq-a > div{
+      overflow: hidden;
+      padding: 0 18px;
+    }
+    .faq-a p{
+      color: #4f473f;
+      padding: 0 0 16px;
+    }
+
+    .cta-band{
+      background: linear-gradient(140deg, #23180f, #3a2718);
+      color: #fef8ef;
+      border-radius: 28px;
+      padding: 44px;
+      border: 1px solid #4f3421;
+      box-shadow: 0 18px 36px rgba(18, 12, 8, 0.25);
+      display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    }
+    .cta-band h2{
+      color: #fff8f0;
+      font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+      margin-bottom: 6px;
+    }
+    .cta-band p{ color: #e9d8c8; }
+
+    .btn-light{
+      background: #f4ddc6;
+      color: #402713;
+      padding: .95rem 1.1rem;
+      font-weight: 800;
+      border-radius: 12px;
+      border: 0;
+      cursor: pointer;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .btn-light:hover{ background: #efd2b5; }
+
+    /* FOOTER */
+    footer{
+      padding: 66px 0 42px;
+      margin-top: 90px;
+      border-top: 1px solid var(--line);
+      background: #f7f0e7;
+    }
+    .foot-grid{
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 32px;
+    }
+    .foot-grid p{ color: #595047; max-width: 58ch; }
+
+    .social{
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+    }
+    .social a{
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      border: 1px solid #d8c7b4;
+      display: grid; place-items: center;
+      color: #5f5348;
+      background: #fcf8f2;
+      transition: transform .2s var(--ease), border-color .2s ease;
+    }
+    .social a:hover{
+      transform: translateY(-2px);
+      border-color: #b99978;
+      color: #34281d;
+    }
+
+    .foot-links{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 18px;
+      align-content: start;
+    }
+    .foot-links a{
+      color: #534b43;
+      font-weight: 600;
+      width: fit-content;
+      border-bottom: 1px solid transparent;
+    }
+    .foot-links a:hover{ border-color: #6b5a49; }
+
+    .copyright{
+      margin-top: 28px;
+      color: #6e645b;
+      font-size: .9rem;
+      border-top: 1px solid #e5d9cb;
+      padding-top: 16px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px){
+      .hero-grid,
+      .subject-cards,
+      .workflow-grid,
+      .review-grid,
+      .faq-modern,
+      .foot-grid{
+        grid-template-columns:1fr;
+      }
+      .hero-card{ max-width: 680px; }
+    }
+
+    @media (max-width: 820px){
+      .nav-links{
+        position: absolute;
+        top: calc(var(--nav-h) + 8px);
+        left: 4vw; right: 4vw;
+        background: #fff8ef;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow-2);
+        padding: 12px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-links.open{ display: flex; }
+      .mobile-toggle{ display: inline-flex; }
+      .nav .btn-primary{ display: none; }
+
+      .cta-band{
+        padding: 28px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .section{ padding: 78px 0; }
+      .hero{ padding-top: 52px; }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      *{
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal{ opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a class="brand" href="#">
+        <img src="webicon.svg" alt="Memzi logo" />
+        <span>memzi.app</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#subjects">Subjects</a>
+        <a href="#features">Features</a>
+        <a href="#students">Students</a>
+        <a href="#faq">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:8px;">
+        <a class="btn btn-primary" href="https://lukasugianskis.github.io/knowji-web/sign-in">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i> Login
+        </a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- FRONT PAGE / HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow"><i class="fa-solid fa-bolt"></i> Built for IGCSE</span>
+          <h1>
+            Revision that feels
+            <span class="highlight">clear, focused, and fast</span>.
+          </h1>
+          <p>
+            Memzi helps you practice smarter with exam-style questions, instant feedback,
+            and progress insights that show exactly what to revise next.
+          </p>
+          <div class="hero-cta">
+            <a href="https://lukasugianskis.github.io/knowji-web/sign-in" class="btn btn-primary">
+              Start Free <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#features" class="btn btn-ghost">
+              See how it works
+            </a>
+          </div>
+          <div class="hero-meta">
+            <span><i class="fa-solid fa-circle-check"></i> Free to start</span>
+            <span><i class="fa-solid fa-circle-check"></i> IGCSE-focused content</span>
+            <span><i class="fa-solid fa-circle-check"></i> Mobile-friendly</span>
+          </div>
+        </div>
+
+        <div class="hero-card reveal">
+          <div class="hero-card-top">
+            <span>Live practice preview</span>
+            <span>Biology · 0610</span>
+          </div>
+          <div class="hero-card-body">
+            <article class="q">
+              <small>Question</small>
+              <p>Which structure controls substances entering and leaving the cell?</p>
+              <div class="answers">
+                <div class="ans">A) Nucleus</div>
+                <div class="ans ok">B) Cell membrane ✓</div>
+                <div class="ans">C) Cytoplasm</div>
+                <div class="ans">D) Cell wall</div>
+              </div>
+            </article>
+
+            <article class="q">
+              <small>Feedback</small>
+              <p>
+                Correct. The membrane is selectively permeable, so it regulates movement in and out.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBJECT AREA + BELOW (FULL REPLACEMENT) -->
+    <section class="section" id="subjects">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow"><i class="fa-solid fa-book-open"></i> Subject Area</span>
+          <h2 style="font-size: clamp(1.7rem, 3.2vw, 2.7rem);">Everything you need. Nothing you don’t.</h2>
+          <p style="margin-top:10px; color:var(--muted); max-width:65ch;">
+            Pick a subject and jump straight into exam-style practice, targeted revision, and progress that actually makes sense.
+          </p>
+        </div>
+
+        <div class="subject-cards reveal">
+          <article class="subject-card">
+            <div class="subject-top">
+              <span class="subject-icon"><i class="fa-solid fa-dna"></i></span>
+              <span class="subject-tag">0610</span>
+            </div>
+            <h3>IGCSE Biology</h3>
+            <p>Topic-by-topic questions, definitions, and mark-scheme aligned feedback.</p>
+            <a href="#" class="subject-link">Start Biology <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+          <article class="subject-card">
+            <div class="subject-top">
+              <span class="subject-icon"><i class="fa-solid fa-square-root-variable"></i></span>
+              <span class="subject-tag">0580</span>
+            </div>
+            <h3>IGCSE Mathematics</h3>
+            <p>Step checks, method guidance, and focused drills for weak areas.</p>
+            <a href="#" class="subject-link">Start Maths <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+          <article class="subject-card">
+            <div class="subject-top">
+              <span class="subject-icon"><i class="fa-solid fa-flask"></i></span>
+              <span class="subject-tag">0620</span>
+            </div>
+            <h3>IGCSE Chemistry</h3>
+            <p>Master formulas, equations, and core concepts with spaced repetition.</p>
+            <a href="#" class="subject-link">Start Chemistry <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section compact-section" id="features">
+      <div class="container">
+        <div class="reveal" style="margin-bottom: 22px;">
+          <span class="eyebrow"><i class="fa-solid fa-sliders"></i> How Memzi Works</span>
+          <h2 style="font-size: clamp(1.7rem, 3.1vw, 2.5rem);">Simple workflow. Big improvement.</h2>
+        </div>
+
+        <div class="workflow-grid">
+          <article class="workflow-card reveal">
+            <div class="workflow-step">01</div>
+            <h3>Practice</h3>
+            <p>Answer short, exam-style sets built around your syllabus.</p>
+          </article>
+          <article class="workflow-card reveal">
+            <div class="workflow-step">02</div>
+            <h3>Get Feedback</h3>
+            <p>See what was wrong, why it was wrong, and how to fix it quickly.</p>
+          </article>
+          <article class="workflow-card reveal">
+            <div class="workflow-step">03</div>
+            <h3>Review Smarter</h3>
+            <p>Weak topics return at the right time using spaced repetition.</p>
+          </article>
+          <article class="workflow-card highlight reveal">
+            <h3>92% of users felt more ready before mocks</h3>
+            <p>Consistent short sessions beat last-minute cramming every time.</p>
+            <a href="https://lukasugianskis.github.io/knowji-web/sign-in" class="btn btn-primary" style="margin-top:10px; width:fit-content;">
+              Try it free <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section compact-section" id="students">
+      <div class="container">
+        <div class="reveal" style="margin-bottom:18px;">
+          <span class="eyebrow"><i class="fa-solid fa-users"></i> Student Reviews</span>
+          <h2 style="font-size: clamp(1.7rem, 3.1vw, 2.5rem);">Real feedback from real students</h2>
+        </div>
+
+        <div class="review-grid">
+          <article class="review-tile reveal">
+            <p>“I stopped panic revising. Now I do 15 minutes daily and feel way more prepared.”</p>
+            <span>— Year 11, Biology</span>
+          </article>
+          <article class="review-tile reveal">
+            <p>“The feedback is actually useful. It tells me exactly what to improve next.”</p>
+            <span>— Year 10, Maths</span>
+          </article>
+          <article class="review-tile reveal">
+            <p>“Feels clean and focused. No distractions, just proper revision.”</p>
+            <span>— IGCSE student</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section compact-section" id="faq">
+      <div class="container faq-modern">
+        <div class="faq-left reveal">
+          <span class="eyebrow"><i class="fa-regular fa-circle-question"></i> FAQ</span>
+          <h2 style="font-size: clamp(1.6rem, 3vw, 2.4rem);">Questions, answered quickly.</h2>
+          <p style="color:var(--muted); margin-top:8px;">Everything students ask before joining Memzi.</p>
+        </div>
+
+        <div class="faq-list reveal">
+          <article class="faq-item open">
+            <button class="faq-q">
+              <span>Is Memzi free?</span>
+              <i class="fa-solid fa-plus"></i>
+            </button>
+            <div class="faq-a"><div><p>Yes — you can start for free and use core revision features immediately.</p></div></div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-q">
+              <span>Do I need an account?</span>
+              <i class="fa-solid fa-plus"></i>
+            </button>
+            <div class="faq-a"><div><p>An account saves your progress, tracks weak topics, and syncs across devices.</p></div></div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-q">
+              <span>Can I use it on mobile?</span>
+              <i class="fa-solid fa-plus"></i>
+            </button>
+            <div class="faq-a"><div><p>Yes. Memzi is designed to work smoothly on phone, tablet, and desktop.</p></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 18px;">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <h2>Ready to make revision finally click?</h2>
+            <p>Join Memzi and turn your weak topics into strengths.</p>
+          </div>
+          <a class="btn-light" href="https://lukasugianskis.github.io/knowji-web/sign-in">Get started free</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <h3 style="font-size:1.35rem; margin-bottom:8px;">memzi.app</h3>
+          <p>Built for IGCSE students who want focused revision and better exam confidence — without burnout.</p>
+          <div class="social">
+            <a href="https://tiktok.com" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="https://discord.com" target="_blank" aria-label="Discord"><i class="fab fa-discord"></i></a>
+            <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://twitter.com" target="_blank" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="foot-links">
+          <a href="#">Download app</a>
+          <a href="#">Explore resources</a>
+          <a href="#">IGCSE subjects</a>
+          <a href="#">Study guides</a>
+          <a href="#">Blog</a>
+          <a href="contact.html">Contact support</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="#">Terms of service</a>
+        </div>
+      </div>
+
+      <div class="copyright">
+        © 2026 Memzi.app — Made for students who are serious about progress.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    const onScroll = () => {
+      if (window.scrollY > 6) header.classList.add('scrolled');
+      else header.classList.remove('scrolled');
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const toggle = document.getElementById('mobileToggle');
+    const nav = document.getElementById('navLinks');
+    toggle?.addEventListener('click', () => nav.classList.toggle('open'));
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.nav') && nav.classList.contains('open')) nav.classList.remove('open');
+    });
+
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      const btn = item.querySelector('.faq-q');
+      btn.addEventListener('click', () => {
+        const open = item.classList.contains('open');
+        faqItems.forEach(i => i.classList.remove('open'));
+        if (!open) item.classList.add('open');
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
