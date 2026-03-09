@@ -13,8 +13,4 @@
       "permanent": true
     }
   ]
-  ,
-  "error": {
-    "notFound": "/error.html"
-  }
 }
