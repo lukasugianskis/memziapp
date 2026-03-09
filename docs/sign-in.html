@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Account / Login</title>
 <link rel="icon" href="images/favicon.ico" type="image/ico">
 
@@ -18,25 +19,136 @@
 
 <style>
 * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
-body { margin: 0; height: 100vh; background: #f6f7f9; display: flex; align-items: center; justify-content: center; }
-.card { width: 420px; background: #fff; border-radius: 28px; padding: 40px 36px; box-shadow: 0 0 0 1px #e5e9f0; text-align: center; overflow: hidden; position: relative; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f6f7f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  border-radius: 28px;
+  padding: 40px 36px;
+  box-shadow: 0 0 0 1px #e5e9f0;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+}
+
 .brand { display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; font-size: 22px; margin-bottom: 18px; }
 .brand img { width: 28px; height: 28px; }
-h1 { margin: 0 0 24px; font-size: 36px; font-weight: 800; color: #0f172a; }
-.toggle { display: flex; background: #f1f4f9; border-radius: 999px; padding: 6px; margin: 0 auto 26px; width: fit-content; }
-.toggle button { border: none; background: transparent; padding: 10px 22px; border-radius: 999px; font-weight: 600; cursor: pointer; color: #64748b; transition: 0.3s; }
+
+h1 {
+  margin: 0 0 24px;
+  font-size: clamp(28px, 6vw, 36px);
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.15;
+}
+
+.toggle {
+  display: flex;
+  background: #f1f4f9;
+  border-radius: 999px;
+  padding: 6px;
+  margin: 0 auto 26px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.toggle button {
+  border: none;
+  background: transparent;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #64748b;
+  transition: 0.3s;
+  white-space: nowrap;
+}
+
 .toggle .active { background: #fff; color: #0f172a; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
-.auth-btn { width: 100%; padding: 14px; border-radius: 999px; border: 2px solid #e5e9f0; background: #fff; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer; color: #0f172a; margin-bottom: 14px; }
+
+.auth-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 999px;
+  border: 2px solid #e5e9f0;
+  background: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  color: #0f172a;
+  margin-bottom: 14px;
+}
+
 .auth-btn:hover { background: #f1f4f9; }
+
 .divider { display: flex; align-items: center; gap: 12px; margin: 26px 0; color: #64748b; font-weight: 600; }
 .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: #e5e9f0; }
-input { width: 100%; padding: 14px; border-radius: 999px; border: 2px solid #e5e9f0; font-size: 15px; margin-bottom: 12px; }
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 999px;
+  border: 2px solid #e5e9f0;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
 .slide-down { max-height: 0; overflow: hidden; transition: max-height 0.6s ease, opacity 0.8s ease; opacity: 0; }
 .slide-down.active { max-height: 500px; opacity: 1; transition: max-height 0.6s ease, opacity 0.8s ease 0s; }
+
 .microsoft-btn { background: #fff; border: 2px solid #e5e9f0; color: #0f172a; }
 .microsoft-btn:hover { background: #f3f4f6; }
 .microsoft-icon { color: #00a4ef; font-weight: bold; }
-.note { font-size: 13px; color:#64748b; margin-top:8px;}
+.note { font-size: 13px; color:#64748b; margin-top:8px; }
+
+/* Responsive tweaks while keeping same look */
+@media (max-width: 480px) {
+  body { align-items: flex-start; padding: 12px; }
+
+  .card {
+    border-radius: 22px;
+    padding: 26px 18px;
+    margin: 10px 0;
+  }
+
+  .brand { font-size: 20px; margin-bottom: 14px; }
+  .brand img { width: 24px; height: 24px; }
+
+  h1 { margin-bottom: 18px; }
+
+  .toggle {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .toggle button {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .auth-btn { font-size: 15px; padding: 13px; gap: 10px; margin-bottom: 12px; }
+
+  .divider { margin: 20px 0; font-size: 14px; }
+
+  input { font-size: 16px; } /* prevents iOS zoom */
+}
 </style>
 </head>
 

@@ -40,6 +40,27 @@
       line-height: 1.55;
       overflow-x: hidden;
     }
+
+    #page-loading-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: #000;
+      z-index: 999999;
+      transform-origin: left;
+      animation: loadingProgress 0.25s ease-out forwards;
+    }
+
+    @keyframes loadingProgress {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+
+    body.loaded #page-loading-bar {
+      display: none;
+    }
     img{ max-width: 100%; display: block; }
     a{ color: inherit; text-decoration: none; }
     .container{ width: var(--container); margin-inline: auto; }
@@ -845,6 +866,38 @@
     }, { threshold: 0.15 });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+  <div id="page-loading-bar"></div>
+  <script>
+    window.addEventListener('load', () => {
+      requestAnimationFrame(() => {
+        document.body.classList.add('loaded');
+      });
+    });
+
+    // Smooth navigation with loading bar
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href]');
+      if (!link) return;
+      
+      const href = link.getAttribute('href');
+      // Only intercept internal links (relative URLs)
+      if (!href || href.startsWith('#') || href.startsWith('http://') || href.startsWith('https://') || href.startsWith('mailto:')) return;
+      
+      e.preventDefault();
+      
+      // Show loading bar immediately
+      const loadingBar = document.getElementById('page-loading-bar');
+      if (loadingBar) {
+        document.body.classList.remove('loaded');
+        loadingBar.style.display = 'block';
+      }
+      
+      // Small delay to ensure bar is visible, then navigate
+      setTimeout(() => {
+        window.location.href = href;
+      }, 50);
+    });
   </script>
 </body>
 </html>

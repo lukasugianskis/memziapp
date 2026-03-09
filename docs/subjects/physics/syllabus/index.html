@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Memzi | Chemistry Syllabus</title>
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css" />
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&family=Zalando+Sans+Expanded:ital,wght@0,200..900;1,200..900&display=swap');
+</style>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#101114;
+      --muted:#6c6f76;
+      --muted-2:#8a8d94;
+      --card-border:#e8e8ec;
+      --radius:24px;
+      --rail-width:72px;
+      --left-stack-gap:8px;
+      --sidebar-width:280px;
+      --frame-top-height:52px;
+      --outer-gap:10px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background-color: #ffffff;
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+    }
+
+    /* OUTER FRAME */
+    .outermargins {
+      position: fixed;
+      top: 62.5px;
+      right: 10px;
+      left: calc(var(--rail-width) + var(--left-stack-gap) + var(--sidebar-width) + 5px);
+      height: calc(100vh - 72px);
+      border: 2px solid #e6e6e6;
+      border-radius: 20px;
+      background-color: #f7f7f7;
+      box-sizing: border-box;
+      display: flex;
+      overflow: hidden;
+    }
+
+    html, body {
+      overscroll-behavior: none;
+    }
+
+    /* === NEW: chemistry animated background layer === */
+    .chem-bg{
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+      background: #ffff;
+      animation: bgPulse 14s ease-in-out infinite alternate;
+    }
+
+    
+    @keyframes floatMolecule {
+      0%   { transform: translateY(0px) translateX(0px) rotate(0deg) scale(1); }
+      25%  { transform: translateY(-16px) translateX(10px) rotate(6deg) scale(1.02); }
+      50%  { transform: translateY(-4px) translateX(-8px) rotate(-4deg) scale(.98); }
+      75%  { transform: translateY(14px) translateX(6px) rotate(3deg) scale(1.01); }
+      100% { transform: translateY(0px) translateX(0px) rotate(0deg) scale(1); }
+    }
+
+    @keyframes bgPulse{
+      0%   { filter: saturate(100%) brightness(100%); }
+      100% { filter: saturate(116%) brightness(103%); }
+    }
+
+    /* Skeleton Loading Styles */
+    @keyframes skeletonPulse {
+      0%, 100% {
+        background-color: #e0e0e0;
+      }
+      50% {
+        background-color: #ececec;
+      }
+    }
+
+    .skeleton-loader {
+      width: 95%;
+      height: 45px;
+      background-color: #e0e0e0;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      margin-top: 0px;
+      animation: skeletonPulse 1.5s ease-in-out infinite;
+    }
+
+    .skeleton-loader.short {
+      width: 320px;
+      height: 45px;
+    }
+
+    .sidebar{
+      position: fixed;
+      left: calc(var(--rail-width) + var(--left-stack-gap));
+      top: 0px;
+      width: var(--sidebar-width);
+      height: calc(100vh - 0px);
+      background: #ffffff;
+      border-radius: 20px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 24px 16px 24px 20px;
+      scrollbar-width: thin;
+      scrollbar-color: #d4d8de transparent;
+      z-index: 10;
+      transition: transform 220ms ease, opacity 180ms ease;
+    }
+
+    .sidebar-toggle-btn {
+      position: fixed;
+      top: 74px;
+      left: calc(var(--rail-width) + var(--left-stack-gap) + var(--sidebar-width) + 16px);
+      width: auto;
+      height: auto;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: #5f6368;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 1200;
+      padding: 6px;
+      line-height: 1;
+      transition: left 220ms ease, color 160ms ease, background 200ms ease;
+    }
+
+    .sidebar-toggle-btn::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      left: calc(100% + 8px);
+      top: 50%;
+      transform: translateY(-50%);
+      background: #ffffff;
+      color: #1f2937;
+      border: 1.5px solid #e5e7eb;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .sidebar-toggle-btn:hover::after {
+      opacity: 1;
+    }
+
+    .sidebar-toggle-btn:hover {
+      color: #2f3338;
+      background: rgba(0, 0, 0, 0.04);
+      border-radius: 12px;
+    }
+
+    .sidebar-toggle-btn i {
+      font-size: 26px;
+      font-weight: 600;
+      transition: transform 220ms ease;
+    }
+
+    #collapsed-sidebar-mount {
+      position: fixed;
+      left: 2.5px;
+      top: 0;
+      width: var(--rail-width);
+      height: 100vh;
+      z-index: 11;
+    }
+
+    #collapsed-sidebar-mount iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+
+    .sidebar::after {
+      display: none;
+    }
+
+    .sidebar::-webkit-scrollbar{
+      width:6px;
+      position: absolute;
+      left: 2.5px;
+    }
+
+    .sidebar::-webkit-scrollbar-track{
+      background:transparent;
+      margin:8px 0;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb{
+      background:#d4d8de;
+      border-radius:999px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb:hover{
+      background:#bcc2cb;
+    }
+
+    #topbar-mount {
+      position: fixed;
+      top: 2px;
+      right: 10px;
+      left: calc(var(--rail-width) + var(--left-stack-gap) + var(--sidebar-width));
+      height: 62.5px;
+      z-index: 1000;
+      transition: height 180ms ease, left 220ms ease;
+    }
+
+    #topbar-mount:hover,
+    #topbar-mount:focus-within {
+      height: 360px;
+    }
+
+    #topbar-mount iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .search-box{
+      width:100%;
+      height: 47px;
+      background:#f5f5f5;
+      border:0px solid #e5e7eb;
+      border-radius:16px;
+      padding:10px 16px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:15px;
+      margin-top: -5px;
+    }
+
+    .search-box input{
+      border:none;
+      outline:none;
+      flex:1;
+      font-size:14px;
+      font-family:inherit;
+      color:#7f7f7f;
+      font-weight: 600;
+      background:transparent;
+    }
+
+    .search-box input::placeholder{
+      color:#7f7f7f;
+    }
+
+    .outermargins {
+      transition: left 220ms ease;
+    }
+
+    body.sidebar-collapsed .sidebar {
+      transform: translateX(calc(-1 * (var(--sidebar-width) + 24px)));
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    body.sidebar-collapsed #topbar-mount {
+      left: calc(var(--rail-width) + var(--left-stack-gap) + 4px);
+    }
+
+    body.sidebar-collapsed .outermargins {
+      left: calc(var(--rail-width) + var(--left-stack-gap) + 5px);
+    }
+
+    body.sidebar-collapsed .sidebar-toggle-btn {
+      left: calc(var(--rail-width) + var(--left-stack-gap) + 18px);
+    }
+
+    body.sidebar-collapsed .sidebar-toggle-btn i {
+      transform: scaleX(-1);
+    }
+
+    .topic-item{
+      background:#fff;
+      border-radius:18px;
+      padding:12px;
+      margin-bottom:0px;
+      cursor:pointer;
+      transition:all .2s ease;
+      border:2px solid transparent;
+      overflow:hidden;
+    }
+
+    .topic-item:hover{
+      border-color:transparent;
+      background:transparent;
+    }
+
+    .topic-item.active{
+      background:#e2f4fe;
+      border-color:transparent;
+      text-decoration: none;
+    }
+
+    .topic-row{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      min-width:0;
+    }
+
+    .progress-dot{
+      width:22px;
+      height:22px;
+      border-radius:50%;
+      border:4px solid #f2f2f2;
+      background:#fff;
+      flex-shrink:0;
+    }
+
+    .topic-item.active .progress-dot{
+      border-color:#0584c5;
+      background:transparent;
+    }
+
+    .topic-content{
+      flex:1;
+      min-width:0;
+      max-width:100%;
+    }
+
+    .topic-title{
+      font-size:15px;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-decoration-color: #a9cee9;
+      text-underline-offset: 2px;
+      font-weight:700;
+      color:#1f2937;
+      line-height:1.3;
+      margin:0 0 4px;
+      overflow-wrap:anywhere;
+      word-break:break-word;
+      word-spacing: -2%;
+      transition: color 0.2s ease, text-decoration-color 0.2s ease;
+    }
+
+    .topic-item.active .topic-title{
+      text-decoration: none;
+      color:#0584c5;
+    }
+
+    .topic-item:hover .topic-title{
+      text-decoration-color: #0584c5;
+    }
+
+    .subtopic-count{
+      font-size:13px;
+      color:#9ca3af;
+      font-weight:600;
+      overflow-wrap:anywhere;
+    }
+
+    .expand-icon{
+      color:#9ca3af;
+      font-size:20px;
+      font-weight: 500;
+      border-radius: 999px;
+      flex-shrink:0;
+      transition:transform .2s ease;
+    }
+
+    .topic-item.expanded .expand-icon{
+      transform:rotate(180deg);
+    }
+
+    .page{
+      flex: 1;
+      width: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .background-image{
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 530px;
+      background-image: url('../backgroundimage.jpg');
+      background-size: cover;
+      background-position: center 65%;
+      background-repeat: no-repeat;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 50%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 50%);
+      filter: blur(10px);
+      opacity: 0.5;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .page-content-wrapper {
+      max-width: 950px;
+      margin: 0 auto;
+      padding: 48px 64px 40px;
+      width: 100%;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:28px;
+    }
+
+    .left-top{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    .back-btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      color:#737373;
+      text-decoration:none;
+      font-weight:600;
+      font-size:18px;
+      width:fit-content;
+      margin-top: 20px;
+    }
+
+    .lead{
+      margin:25px 0 0px;
+      font-size:18px;
+      font-weight:650;
+      color:#737373;
+      letter-spacing:0;
+    }
+
+    .lead topic-name{
+      color:#0a0a0a;
+    }
+
+    .topic-name{
+      margin:30px 0 5px;
+      font-size: 36px;
+      line-height:1.04;
+      font-weight:600;
+      letter-spacing:-0.02em;
+      color:#0a0a0a;
+    }
+
+    .section-title{
+      margin:26px 0 20px;
+      font-size:24px;
+      line-height:1.1;
+      font-weight:700;
+      letter-spacing:-0.02em;
+      color:#5a5a5a;
+    }
+
+    .syllabus-content{
+      background: none;
+      backdrop-filter: none;
+      border: none;
+      border-radius: 0;
+      padding: 16px 0;
+      margin-bottom: 40px;
+    }
+
+    .syllabus-content h2{
+      margin-top: 0;
+      font-size: 0px;
+      color: #0a0a0a;
+      margin-bottom: 0px;
+      font-weight: 600;
+    }
+
+    .syllabus-topics{
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .topic-item-syllabus{
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0;
+      background: none;
+      border: none;
+      border-left: none;
+      border-radius: 0;
+      font-size: 17px;
+      color: #2c3e50;
+      line-height: 1.7;
+      cursor: pointer;
+      position: relative;
+    }
+
+.topic-item-syllabus input[type="checkbox"]{
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    margin-top: 2px;
+    cursor: pointer;
+    border: 1.5px solid #cfd4dc;
+    border-radius: 6px;
+    background: #fff;
+    flex-shrink: 0;
+    position: relative;
+    transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+  }
+
+  .topic-item-syllabus input[type="checkbox"]:hover{
+    border-color: #9aa4b2;
+    box-shadow: 0 0 0 3px rgba(112, 112, 112, 0.08);
+  }
+
+  .topic-item-syllabus input[type="checkbox"]:checked{
+    border-color: #8e959e;
+    background: #ffffff;
+  }
+
+  .topic-item-syllabus input[type="checkbox"]:checked::after{
+    content: '\f00c'; /* fa-check */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -52%);
+    color: #818181;
+    font-size: 11px;
+    font-weight: 900;
+    font-family: 'Font Awesome 6 Free';
+    line-height: 1;
+  }
+
+  .topic-item-syllabus input[type="checkbox"]:active{
+    transform: scale(0.96);
+  }
+
+  .topic-item-syllabus input[type="checkbox"]:focus-visible{
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(5,132,197,.16);
+    border-color: #9e9e9e;
+  }
+
+  /* Keep completed text readable but clearly done */
+  .topic-item-syllabus input[type="checkbox"]:checked + .text-content{
+    color: #8c939c;
+    text-decoration: line-through;
+    text-decoration-color: #aab2bc;
+    text-decoration-thickness: 1.5px;
+    animation: strikethroughGamified 0.25s ease-out forwards;
+  }
+
+    @keyframes strikethroughGamified {
+      0% {
+        text-decoration-color: transparent;
+      }
+      100% {
+        text-decoration-color: #aab2bc;
+      }
+    }
+
+    @media (max-width: 800px){
+      #collapsed-sidebar-mount,
+      .sidebar{
+        display:none;
+      }
+
+      .outermargins {
+        left: 10px;
+        right: 10px;
+      }
+
+      #topbar-mount {
+        left: 10px;
+        right: 10px;
+      }
+
+      .page{
+        padding:28px 18px;
+      }
+
+      .topbar{
+        align-items:flex-start;
+      }
+
+      .syllabus-content{
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 430px){
+      .page{ padding:18px 14px 28px; }
+      .topic-name{ font-size:2.2rem; }
+      .syllabus-content{ padding: 16px; }
+    }
+
+    /* Accessibility: reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .chem-bg, .molecule{
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="topbar-mount">
+    <iframe src="../../../topbar.html?hideQuicksearch=1" title="Topbar" scrolling="no"></iframe>
+  </div>
+  <div id="collapsed-sidebar-mount">
+    <iframe src="../../../collapsed-sidebar.html?active=practice" title="Collapsed Sidebar" scrolling="no"></iframe>
+  </div>
+  <button id="sidebarToggleBtn" class="sidebar-toggle-btn" type="button" aria-label="Collapse topic sidebar">
+    <i class="hgi hgi-stroke hgi-sidebar-left"></i>
+  </button>
+  
+  <!-- NEW animated chemistry background -->
+  <div class="chem-bg" aria-hidden="true">
+    <div class="molecule m1">
+      <span class="bond b1"></span><span class="bond b2"></span><span class="bond b3"></span>
+      <span class="bond b4"></span><span class="bond b5"></span><span class="bond b6"></span>
+      <span class="atom a1"></span><span class="atom a2"></span><span class="atom a3"></span><span class="atom a4"></span>
+    </div>
+    <div class="molecule m2">
+      <span class="bond b1"></span><span class="bond b2"></span><span class="bond b3"></span>
+      <span class="bond b4"></span><span class="bond b5"></span><span class="bond b6"></span>
+      <span class="atom a1"></span><span class="atom a2"></span><span class="atom a3"></span><span class="atom a4"></span>
+    </div>
+    <div class="molecule m3">
+      <span class="bond b1"></span><span class="bond b2"></span><span class="bond b3"></span>
+      <span class="bond b4"></span><span class="bond b5"></span><span class="bond b6"></span>
+      <span class="atom a1"></span><span class="atom a2"></span><span class="atom a3"></span><span class="atom a4"></span>
+    </div>
+    <div class="molecule m4">
+      <span class="bond b1"></span><span class="bond b2"></span><span class="bond b3"></span>
+      <span class="bond b4"></span><span class="bond b5"></span><span class="bond b6"></span>
+      <span class="atom a1"></span><span class="atom a2"></span><span class="atom a3"></span><span class="atom a4"></span>
+    </div>
+  </div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass" style="color:#9ca3af;font-size:20px;"></i>
+      <input type="text" placeholder="Search topics..." id="topicSearch">
+    </div>
+    <div id="topicList"></div>
+  </aside>
+
+  <div class="outermargins">
+    <main class="page">
+      <div class="background-image"></div>
+      <div class="page-content-wrapper">
+        <header class="topbar">
+          <div class="left-top">
+            <a class="back-btn" href="../?topic=" id="backLink">← Back</a>
+            <h2 class="lead">IGCSE > Chemistry > <topic-name></topic-name> > Syllabus</h2>
+            <h1 class="topic-name" id="topicName">Chemistry Syllabus</h1>
+          </div>
+        </header>
+
+        <div id="syllabusContainer"></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const TOPIC_VALUES = {
+      'states-of-matter': {
+        name: 'States of Matter',
+        subtopics: 4,
+        syllabus: [
+          'State the distinguishing properties of solids, liquids and gases, including shape, volume, compressibility and density',
+          'Describe the structure of solids, liquids and gases in terms of particle separation, arrangement and motion',
+          'Use kinetic particle theory to explain why solids have fixed shape, liquids flow and gases fill containers',
+          'Describe changes of state: melting, boiling, evaporation, freezing and condensation',
+          'Explain changes of state in terms of kinetic particle theory, including energy transfer and particle motion',
+          'Interpret and explain heating and cooling curves, including latent heat and constant-temperature plateaus during state change',
+          'Describe diffusion as the net movement of particles from higher to lower concentration',
+          'Explain diffusion in gases and liquids using kinetic particle theory',
+          'Describe and explain the effect of relative molecular mass on the rate of diffusion of gases',
+          'Describe and explain the effects of temperature and pressure on gas volume using particle ideas',
+          'Relate increased temperature to increased particle kinetic energy and greater gas pressure at constant volume',
+          'Relate increased pressure to decreased gas volume at constant temperature and particle spacing'
+        ]
+      },
+      'atomic-structure': {
+        name: 'Atomic Structure',
+        subtopics: 4,
+        syllabus: [
+          'Describe the atom as a central nucleus containing protons and neutrons, surrounded by electrons in shells',
+          'State relative charges and relative masses of proton, neutron and electron',
+          'Define proton number (atomic number) as the number of protons in the nucleus',
+          'Define mass number (nucleon number) as total number of protons and neutrons',
+          'Determine electronic configurations for atoms and ions with proton numbers 1–20 (for example 2,8,3)',
+          'State that Group VIII/0 noble gases have full outer electron shells',
+          'State that in Groups I–VII the number of outer-shell electrons equals the group number',
+          'State that the number of occupied electron shells equals the period number',
+          'Define isotopes as atoms of the same element with the same proton number but different neutron numbers',
+          'Interpret and use nuclide notation for atoms and ions, for example ¹²₆C and ³⁵₁₇Cl⁻',
+          'State that isotopes of the same element have the same chemical properties due to the same electronic configuration',
+          'Calculate relative atomic mass from isotopic abundances and isotopic masses'
+        ]
+      },
+      'the-periodic-table': {
+        name: 'The Periodic Table',
+        subtopics: 4,
+        syllabus: [
+          'Describe the Periodic Table as an arrangement of elements in order of increasing atomic number',
+          'Identify periods and groups and relate position to electronic configuration',
+          'Describe the change from metallic to non-metallic character across a period',
+          'Describe Group I alkali metals (Li, Na, K) as relatively soft metals',
+          'Recall Group I trends down the group: decreasing melting point, increasing density, increasing reactivity',
+          'Predict properties of other Group I elements from trends',
+          'Describe Group VII halogens (Cl₂, Br₂, I₂) as diatomic non-metals',
+          'Recall Group VII trends down the group: increasing density and decreasing reactivity',
+          'State halogen physical states at r.t.p.: chlorine gas, bromine liquid, iodine solid',
+          'Describe and explain displacement reactions of halogens with halide ions',
+          'Describe transition elements as metals with high densities, high melting points, coloured compounds and catalytic activity',
+          'Describe noble gases as unreactive monatomic gases due to stable full outer electron shells'
+        ]
+      },
+      'chemical-bonding': {
+        name: 'Chemical Bonding',
+        subtopics: 4,
+        syllabus: [
+          'Describe ion formation: cations form by electron loss, anions form by electron gain',
+          'State that ionic bonding is strong electrostatic attraction between oppositely charged ions',
+          'Describe ionic bond formation between Group I and Group VII elements using dot-and-cross diagrams',
+          'Describe giant ionic lattice structure as a regular arrangement of alternating positive and negative ions',
+          'Explain ionic compound properties: high melting/boiling points and electrical conductivity when molten or aqueous',
+          'State that covalent bonding is sharing of a pair of electrons between atoms',
+          'Describe covalent bond formation in H₂, Cl₂, H₂O, CH₄, NH₃, HCl (and similar molecules) using dot-and-cross diagrams',
+          'Explain properties of simple molecular substances: low melting/boiling points and poor conductivity',
+          'Describe giant covalent structures of diamond and graphite and relate structure to properties and uses',
+          'Describe giant covalent SiO₂ and relate similarity of properties with diamond',
+          'Describe metallic bonding as attraction between positive ions and delocalised electrons',
+          'Explain metal properties in terms of bonding: good electrical conductivity, malleability and ductility'
+        ]
+      },
+      'chemical-formulae-and-equations': {
+        name: 'Chemical Formulae and Equations',
+        subtopics: 4,
+        syllabus: [
+          'State formulae of common elements and compounds named in the syllabus',
+          'Define molecular formula as the number and type of atoms in one molecule',
+          'Define empirical formula as the simplest whole-number ratio of atoms or ions in a compound',
+          'Deduce formulae of simple compounds from models, diagrams or ionic charges',
+          'Construct word equations and balanced symbol equations for chemical reactions',
+          'Include and interpret state symbols: (s), (l), (g), (aq)',
+          'Construct ionic equations for suitable reactions and remove spectator ions',
+          'Deduce balanced symbol equations from experimental and descriptive information',
+          'Use relative atomic mass (Aᵣ) as weighted isotopic average compared with 1/12 of ¹²C',
+          'Define relative molecular/formula mass (Mᵣ) as sum of relative atomic masses',
+          'Calculate reacting masses in simple proportion problems',
+          'Use chemical equations to predict products and quantitative mole ratios'
+        ]
+      },
+      'stoichiometry': {
+        name: 'Stoichiometry',
+        subtopics: 4,
+        syllabus: [
+          'Use the mole as the unit of amount of substance and recall Avogadro constant (6.02 × 10²³ mol⁻¹)',
+          'Use n = m / M to calculate amount (n), mass (m) and molar mass (M)',
+          'Convert between moles and number of particles (atoms, ions, molecules)',
+          'Use molar gas volume at r.t.p. (24 dm³ mol⁻¹) in gas calculations',
+          'Calculate stoichiometric reacting masses from balanced equations',
+          'Identify limiting reactant and calculate theoretical yield',
+          'Calculate percentage yield and percentage purity from experimental data',
+          'Calculate percentage composition by mass of compounds',
+          'Calculate empirical formula and molecular formula from composition data',
+          'Use concentration units g dm⁻³ and mol dm⁻³',
+          'Perform solution calculations, including conversions between cm³ and dm³',
+          'Use titration data to determine moles, concentration or unknown solution volume'
+        ]
+      },
+      'acids-bases-and-ph': {
+        name: 'Acids, Bases and pH',
+        subtopics: 4,
+        syllabus: [
+          'Describe acids reacting with metals, bases and carbonates',
+          'Describe base reactions with acids and ammonium salts',
+          'State that bases are metal oxides/hydroxides and alkalis are soluble bases',
+          'State that acidic solutions contain H⁺(aq) and alkaline solutions contain OH⁻(aq)',
+          'Use indicators (litmus, thymolphthalein, methyl orange, universal indicator) to identify acidity/alkalinity',
+          'Interpret pH scale for acidity, neutrality and alkalinity',
+          'Describe neutralisation and write ionic equation: H⁺(aq) + OH⁻(aq) → H₂O(l)',
+          'Define acids as proton donors and bases as proton acceptors',
+          'Distinguish strong acids (complete dissociation) from weak acids (partial dissociation)',
+          'State and interpret equations for hydrochloric acid and ethanoic acid ionisation',
+          'Classify oxides as acidic, basic or amphoteric (for example CO₂, CaO, Al₂O₃, ZnO)',
+          'Describe preparation, purification and crystallisation of salts including titration and precipitation methods'
+        ]
+      },
+      'energetics': {
+        name: 'Energetics',
+        subtopics: 4,
+        syllabus: [
+          'Define exothermic reactions as transferring thermal energy to surroundings',
+          'Define endothermic reactions as taking in thermal energy from surroundings',
+          'Interpret reaction pathway diagrams for exothermic and endothermic changes',
+          'Define enthalpy change (ΔH) and sign convention: ΔH negative exothermic, positive endothermic',
+          'Define activation energy (Eₐ) as minimum energy needed for successful collisions',
+          'Draw and label reaction profile diagrams with reactants, products, ΔH and Eₐ',
+          'State that bond breaking is endothermic and bond making is exothermic',
+          'Explain reaction enthalpy changes in terms of bonds broken and bonds formed',
+          'Calculate enthalpy change using bond energy values',
+          'Describe practical calorimetry measurements and key error sources',
+          'Interpret energy-level data from experiments and diagrams',
+          'Relate fuel combustion and neutralisation to exothermic processes in real applications'
+        ]
+      },
+      'kinetics': {
+        name: 'Kinetics',
+        subtopics: 4,
+        syllabus: [
+          'Define rate of reaction and identify suitable measurable quantities (mass loss, gas volume, concentration change)',
+          'Describe effects of concentration, pressure, surface area and temperature on reaction rate',
+          'State that catalysts increase reaction rate and are chemically unchanged overall',
+          'Describe and compare practical methods for rate experiments',
+          'Interpret rate graphs, including gradient as rate and changes over time',
+          'Describe collision theory: collision frequency, particle energy and activation energy',
+          'Explain concentration and pressure effects using collision frequency per unit volume',
+          'Explain surface area effects in terms of exposed particles and collision frequency',
+          'Explain temperature effects in terms of kinetic energy and fraction above Eₐ',
+          'State that catalysts lower activation energy',
+          'Evaluate reliability, precision and limitations of rate experiment methods',
+          'Apply kinetics ideas to industrial process optimization and safety control'
+        ]
+      },
+      'chemical-equilibria': {
+        name: 'Chemical Equilibria',
+        subtopics: 4,
+        syllabus: [
+          'State that some reactions are reversible and represented by ⇌',
+          'Define dynamic equilibrium in a closed system',
+          'State equilibrium condition: forward rate equals reverse rate',
+          'State that at equilibrium concentrations are constant (not necessarily equal)',
+          'Predict shifts in equilibrium position due to temperature, pressure and concentration changes',
+          'State that catalysts do not change equilibrium position but speed attainment of equilibrium',
+          'Describe hydration/dehydration equilibrium changes for hydrated and anhydrous salts',
+          'State Haber process equation: N₂(g) + 3H₂(g) ⇌ 2NH₃(g)',
+          'State Haber sources: nitrogen from air, hydrogen from methane; and typical conditions 450°C, 200 atm, iron catalyst',
+          'State Contact process equation: 2SO₂(g) + O₂(g) ⇌ 2SO₃(g)',
+          'State Contact sources and typical conditions 450°C, 2 atm, vanadium(V) oxide catalyst',
+          'Explain chosen industrial conditions using rate, equilibrium yield, economics and safety'
+        ]
+      },
+      'redox-reactions': {
+        name: 'Redox Reactions',
+        subtopics: 4,
+        syllabus: [
+          'Use Roman numerals to indicate oxidation state in compound names',
+          'Define oxidation as gain of oxygen and reduction as loss of oxygen',
+          'Define oxidation as electron loss and reduction as electron gain',
+          'Define oxidation as increase in oxidation number and reduction as decrease in oxidation number',
+          'Identify redox reactions through oxygen transfer, electron transfer and oxidation-number change',
+          'Apply oxidation-number rules for elements, monatomic ions, compounds and polyatomic ions',
+          'Identify oxidising agents as species that are reduced',
+          'Identify reducing agents as species that are oxidised',
+          'Analyse redox reactions using half-equations for oxidation and reduction',
+          'Balance simple redox equations using ionic/half-equation methods where appropriate',
+          'Recognise redox via colour changes with acidified potassium manganate(VII) and potassium iodide systems',
+          'Relate redox concepts to extraction, corrosion prevention, electrolysis and energy systems'
+        ]
+      },
+      'electrochemistry': {
+        name: 'Electrochemistry',
+        subtopics: 4,
+        syllabus: [
+          'Define electrolysis as decomposition of molten or aqueous ionic compounds by electric current',
+          'Identify anode (+), cathode (–) and electrolyte in electrolytic cells',
+          'State that reduction occurs at cathode and oxidation occurs at anode',
+          'Predict electrode products for molten binary ionic compounds',
+          'Describe observations and products for molten lead(II) bromide electrolysis',
+          'Describe observations and products for concentrated aqueous sodium chloride and dilute sulfuric acid electrolysis',
+          'Describe electron flow in external circuit and ion movement in electrolyte',
+          'Construct ionic half-equations for anode and cathode reactions',
+          'Describe electrolysis of aqueous copper(II) sulfate with inert electrodes and with copper electrodes',
+          'Describe electroplating purpose and method, including improvement of appearance and corrosion resistance',
+          'Predict products for halide electrolysis in dilute vs concentrated aqueous solutions',
+          'Describe hydrogen–oxygen fuel cells and evaluate advantages/disadvantages versus petrol engines'
+        ]
+      },
+      'organic-chemistry': {
+        name: 'Organic Chemistry',
+        subtopics: 4,
+        syllabus: [
+          'Define hydrocarbons as compounds containing hydrogen and carbon only',
+          'Draw and interpret displayed and structural formulae for simple organic molecules',
+          'Use general formulae of homologous series: alkanes, alkenes, alcohols, carboxylic acids',
+          'Define functional group, homologous series, saturation and unsaturation',
+          'Name and draw unbranched alkanes, alkenes, alcohols and carboxylic acids up to C₄',
+          'Describe fractional distillation of petroleum and trends in fraction properties',
+          'Describe cracking of long-chain alkanes and reasons for cracking',
+          'Describe alkane combustion and substitution by chlorine under UV light',
+          'Describe alkene addition reactions with bromine, hydrogen and steam; use bromine water test for unsaturation',
+          'Describe ethanol manufacture by fermentation and by hydration of ethene, with conditions',
+          'Describe reactions of ethanoic acid with metals, bases and carbonates; and esterification with alcohols',
+          'Define polymers/monomers and describe addition polymerisation (poly(ethene)) plus environmental issues of plastics'
+        ]
+      },
+      'industrial-chemistry': {
+        name: 'Industrial Chemistry',
+        subtopics: 4,
+        syllabus: [
+          'Describe the Haber process for ammonia manufacture and its industrial importance',
+          'State Haber equation, feedstock sources and operating conditions',
+          'Explain Haber compromises between reaction rate, yield, cost and safety',
+          'Describe the Contact process for sulfuric acid manufacture',
+          'State Contact equation, feedstock sources and catalyst/conditions',
+          'Explain Contact process condition choices in terms of kinetics and equilibrium',
+          'Describe extraction of iron from hematite in the blast furnace',
+          'Outline blast furnace stages: coke combustion, CO formation, iron oxide reduction, slag formation',
+          'State key blast furnace equations including Fe₂O₃ reduction and slag production',
+          'State aluminium extraction from bauxite by electrolysis and role of cryolite',
+          'Explain why carbon anodes are replaced in aluminium extraction',
+          'Relate industrial chemistry to sustainability, energy demand and emission control methods'
+        ]
+      },
+      'environmental-chemistry': {
+        name: 'Environmental Chemistry',
+        subtopics: 4,
+        syllabus: [
+          'State composition of clean dry air: ~78% N₂, ~21% O₂, remainder noble gases and CO₂',
+          'Identify major air pollutants and sources: CO₂, CO, particulates, CH₄, NOₓ, SO₂',
+          'State adverse effects of pollutants, including toxicity, respiratory disease, acid rain and climate change',
+          'Describe greenhouse effect of CO₂ and CH₄ via absorption/re-emission of thermal radiation',
+          'State and explain strategies to reduce emissions: renewables, catalytic converters, low-sulfur fuels, flue-gas desulfurisation',
+          'Describe photosynthesis in words and symbols: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂',
+          'Describe water tests using anhydrous cobalt(II) chloride and anhydrous copper(II) sulfate',
+          'Describe treatment of domestic water supply: sedimentation, filtration, activated carbon and chlorination',
+          'Identify potential contaminants in natural water and classify beneficial vs harmful effects',
+          'State use of ammonium salts and nitrates as fertilisers',
+          'Describe NPK fertilisers and roles of nitrogen, phosphorus and potassium in plant growth',
+          'Describe environmental challenges from plastics: landfill persistence, ocean accumulation and toxic gases on burning'
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const topicSlug = params.get('topic') || '';
+    const topicData = TOPIC_VALUES[topicSlug] || { name: 'Chemistry', syllabus: [] };
+    const SIDEBAR_STATE_KEY = 'memzi_topic_sidebar_collapsed';
+    
+    // Update page title and breadcrumb
+    document.getElementById('topicName').textContent = topicData.name + ' Syllabus';
+    const topicNameElement = document.querySelector('topic-name');
+    if (topicNameElement) {
+      topicNameElement.textContent = topicData.name;
+    }
+
+    // Update back button link
+    document.getElementById('backLink').href = `../?topic=${topicSlug}`;
+
+    function applySidebarState(collapsed) {
+      document.body.classList.toggle('sidebar-collapsed', collapsed);
+      const toggleBtn = document.getElementById('sidebarToggleBtn');
+      if (!toggleBtn) return;
+      toggleBtn.setAttribute('aria-label', collapsed ? 'Expand topic sidebar' : 'Collapse topic sidebar');
+    }
+
+    function syncCollapsedRailDivider(collapsed) {
+      const railFrame = document.querySelector('#collapsed-sidebar-mount iframe');
+      railFrame?.contentWindow?.postMessage({
+        type: 'memzi-collapsed-sidebar-border',
+        hide: collapsed
+      }, '*');
+    }
+
+    const savedSidebarState = false;
+    localStorage.setItem(SIDEBAR_STATE_KEY, '0');
+    applySidebarState(savedSidebarState);
+    syncCollapsedRailDivider(savedSidebarState);
+
+    const collapsedRailFrame = document.querySelector('#collapsed-sidebar-mount iframe');
+    if (collapsedRailFrame) {
+      collapsedRailFrame.addEventListener('load', () => {
+        syncCollapsedRailDivider(document.body.classList.contains('sidebar-collapsed'));
+      });
+    }
+
+    const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
+    if (sidebarToggleBtn) {
+      // Set tooltip text based on OS
+      const isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
+      const shortcut = isMac ? '\u2318U' : 'Ctrl+U';
+      sidebarToggleBtn.setAttribute('data-tooltip', `Toggle Sidebar ${shortcut}`);
+
+      const toggleSidebar = () => {
+        const isCollapsed = !document.body.classList.contains('sidebar-collapsed');
+        localStorage.setItem(SIDEBAR_STATE_KEY, isCollapsed ? '1' : '0');
+        applySidebarState(isCollapsed);
+        syncCollapsedRailDivider(isCollapsed);
+      };
+
+      sidebarToggleBtn.addEventListener('click', toggleSidebar);
+
+      document.addEventListener('keydown', (event) => {
+        const isShortcut = (isMac ? event.metaKey : event.ctrlKey)
+          && !event.shiftKey
+          && !event.altKey
+          && event.key.toLowerCase() === 'u';
+        if (!isShortcut) return;
+
+        const target = event.target;
+        const isTyping = target && (
+          target.tagName === 'INPUT'
+          || target.tagName === 'TEXTAREA'
+          || target.isContentEditable
+        );
+        if (isTyping) return;
+
+        event.preventDefault();
+        toggleSidebar();
+      });
+    }
+
+    // Render syllabus content
+    function showSkeletonLoader() {
+      const container = document.getElementById('syllabusContainer');
+      let skeletonHTML = '<div class="syllabus-content">';
+      
+      // First shorter skeleton
+      skeletonHTML += '<div class="skeleton-loader short"></div>';
+      
+      // Then 4 full-width skeletons
+      for (let i = 0; i < 4; i++) {
+        skeletonHTML += '<div class="skeleton-loader"></div>';
+      }
+      
+      skeletonHTML += '</div>';
+      container.innerHTML = skeletonHTML;
+    }
+
+    function renderSyllabus() {
+      const container = document.getElementById('syllabusContainer');
+      
+      // Show skeleton loader while fetching data
+      showSkeletonLoader();
+      
+      // Start timer to ensure minimum 1 second display
+      const startTime = Date.now();
+      
+      if (!topicData.syllabus || topicData.syllabus.length === 0) {
+        container.innerHTML = '<div class="syllabus-content"><p>No syllabus content available for this topic yet.</p></div>';
+        return;
+      }
+
+      const syllabusHTML = `
+        <div class="syllabus-content">
+          <h2>${topicData.name}</h2>
+          <div class="syllabus-topics">
+            ${topicData.syllabus.map((item, index) => `
+              <label class="topic-item-syllabus">
+                <input type="checkbox" data-index="${index}">
+                <span class="text-content"><strong>${index + 1}.</strong> ${item}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      
+      // Calculate elapsed time and ensure minimum 1 second display
+      const elapsedTime = Date.now() - startTime;
+      const remainingTime = Math.max(0, 1000 - elapsedTime);
+      setTimeout(() => { container.innerHTML = syllabusHTML; }, remainingTime);
+    }
+
+    if (topicSlug) {
+      renderSyllabus();
+      
+      // Add checkbox functionality after rendering
+      setTimeout(() => {
+        const checkboxes = document.querySelectorAll('.topic-item-syllabus input[type="checkbox"]');
+        const storageKey = `syllabus-${topicSlug}`;
+        
+        // Load saved state
+        const savedState = localStorage.getItem(storageKey);
+        if (savedState) {
+          const checkedIndices = JSON.parse(savedState);
+          checkboxes.forEach((checkbox, index) => {
+            if (checkedIndices.includes(index)) {
+              checkbox.checked = true;
+            }
+          });
+        }
+        
+        // Set strikethrough width based on text content
+        checkboxes.forEach((checkbox, index) => {
+          const textContent = checkbox.nextElementSibling;
+          if (textContent) {
+            const span = document.createElement('span');
+            span.style.visibility = 'hidden';
+            span.style.whiteSpace = 'nowrap';
+            span.textContent = textContent.textContent;
+            document.body.appendChild(span);
+            const textWidth = span.offsetWidth;
+            document.body.removeChild(span);
+            
+            // Store the width as a CSS variable
+            textContent.style.setProperty('--text-width', textWidth + 'px');
+          }
+        });
+        
+        // Save state on change
+        checkboxes.forEach((checkbox, index) => {
+          checkbox.addEventListener('change', () => {
+            const checkedIndices = Array.from(checkboxes)
+              .map((cb, i) => cb.checked ? i : null)
+              .filter(i => i !== null);
+            localStorage.setItem(storageKey, JSON.stringify(checkedIndices));
+            
+            // Update sidebar count for current topic
+            const activeTopicItem = document.querySelector('.topic-item.active .subtopic-count');
+            if (activeTopicItem) {
+              const totalItems = topicData.syllabus.length;
+              const completedItems = checkedIndices.length;
+              activeTopicItem.textContent = `${completedItems}/${totalItems}`;
+            }
+          });
+        });
+      }, 0);
+    }
+
+    // Sidebar topic list
+    const topicList = document.getElementById('topicList');
+    Object.entries(TOPIC_VALUES).forEach(([id, data]) => {
+      const isActive = topicSlug === id;
+      
+      // Calculate completed vs total syllabus items
+      const totalItems = data.syllabus ? data.syllabus.length : 0;
+      const storageKey = `syllabus-${id}`;
+      const savedState = localStorage.getItem(storageKey);
+      const completedItems = savedState ? JSON.parse(savedState).length : 0;
+      
+      const item = document.createElement('div');
+      item.className = `topic-item ${isActive ? 'active' : ''}`;
+      item.innerHTML = `
+        <div class="topic-row">
+          <div class="progress-dot"></div>
+          <div class="topic-content">
+            <div class="topic-title">${data.name}</div>
+            <div class="subtopic-count">${completedItems}/${totalItems}</div>
+          </div>
+          <div class="expand-icon">›</div>
+        </div>
+      `;
+      item.addEventListener('click', () => {
+        window.location.href = `?topic=${id}`;
+      });
+      topicList.appendChild(item);
+    });
+
+    // Search functionality
+    const searchInput = document.getElementById('topicSearch');
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase();
+      document.querySelectorAll('.topic-item').forEach(item => {
+        const title = item.querySelector('.topic-title').textContent.toLowerCase();
+        item.style.display = title.includes(query) ? 'block' : 'none';
+      });
+    });
+  </script>
+
+</body>
+</html>

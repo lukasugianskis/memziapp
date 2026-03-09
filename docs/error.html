@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page Not Found | Memzi</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css" />
+  <link rel="stylesheet" href="loading.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&family=Zalando+Sans+Expanded:ital,wght@0,200..900;1,200..900&display=swap');
+
+    :root{
+      --bg:#ffffff;
+      --text:#101114;
+      --muted:#6c6f76;
+      --muted-2:#8a8d94;
+      --card-border:#e8e8ec;
+      --radius:24px;
+      --rail-width:72px;
+      --left-stack-gap:8px;
+      --sidebar-width:280px;
+      --frame-top-height:52px;
+      --outer-gap:10px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background-color: #ffffff;
+      user-select: none;
+      -webkit-user-select: none;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Animated background */
+    .error-bg{
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+      background: #ffff;
+    }
+    .molecule .a4{ top: 50%; left: 16%; transform: translateY(-50%); }
+
+    .molecule .b1{ top: 16%; left: 49%; width: 38%; transform: rotate(58deg); }
+    .molecule .b2{ top: 16%; left: 49%; width: 38%; transform: rotate(122deg); }
+    .molecule .b3{ top: 50%; left: 16%; width: 34%; transform: rotate(0deg); }
+    .molecule .b4{ top: 50%; left: 50%; width: 34%; transform: rotate(0deg); }
+    .molecule .b5{ top: 84%; left: 49%; width: 38%; transform: rotate(238deg); }
+    .molecule .b6{ top: 84%; left: 49%; width: 38%; transform: rotate(302deg); }
+
+    .m1{ top: 8%; left: 26%; --size: 140px; --dur: 24s; --delay: -3s; }
+    .m2{ top: 62%; left: 72%; --size: 170px; --dur: 30s; --delay: -9s; }
+    .m3{ top: 36%; left: 86%; --size: 110px; --dur: 20s; --delay: -6s; }
+    .m4{ top: 78%; left: 16%; --size: 150px; --dur: 28s; --delay: -12s; }
+
+    @keyframes floatMolecule {
+      0%   { transform: translateY(0px) translateX(0px) rotate(0deg) scale(1); }
+      25%  { transform: translateY(-16px) translateX(10px) rotate(6deg) scale(1.02); }
+      50%  { transform: translateY(-4px) translateX(-8px) rotate(-4deg) scale(.98); }
+      75%  { transform: translateY(14px) translateX(6px) rotate(3deg) scale(1.01); }
+      100% { transform: translateY(0px) translateX(0px) rotate(0deg) scale(1); }
+    }
+
+    @keyframes bgPulse{
+      0%   { filter: saturate(100%) brightness(100%); }
+      100% { filter: saturate(110%) brightness(102%); }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    #collapsed-sidebar-mount {
+      position: fixed;
+      left: 2.5px;
+      top: 0;
+      width: var(--rail-width);
+      height: 100vh;
+      z-index: 11;
+    }
+
+    #collapsed-sidebar-mount iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    #topbar-mount {
+      position: fixed;
+      top: 2px;
+      right: 10px;
+      left: calc(var(--rail-width) + var(--left-stack-gap));
+      height: 62.5px;
+      z-index: 1000;
+      transition: height 180ms ease;
+    }
+
+    #topbar-mount:hover,
+    #topbar-mount:focus-within {
+      height: 360px;
+    }
+
+    #topbar-mount iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .outermargins {
+      position: fixed;
+      top: 62.5px;
+      right: 10px;
+      left: calc(var(--rail-width) + var(--left-stack-gap));
+      height: calc(100vh - 72px);
+      border: 2px solid #e6e6e6;
+      border-radius: 20px;
+      background-color: transparent;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .error-container {
+      text-align: center;
+      padding: 40px;
+      max-width: 600px;
+      animation: fadeInUp 0.8s ease both;
+    }
+
+    .error-icon {
+      font-size: 120px;
+      margin-bottom: 30px;
+      animation: float 3s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    .error-code {
+      font-size: 72px;
+      font-weight: 800;
+      color: #ef4444;
+      margin: 0 0 16px;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .error-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1f2937;
+      margin: 0 0 20px;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .error-description {
+      font-size: 18px;
+      font-weight: 600;
+      color: #6b7280;
+      margin: 0 0 40px;
+      line-height: 1.5;
+    }
+
+    .error-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 16px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: #374151;
+      border: 2px solid #e5e7eb;
+    }
+
+    .btn-secondary:hover {
+      background: #e5e7eb;
+      border-color: #d1d5db;
+      transform: translateY(-2px);
+    }
+
+    .error-suggestions {
+      margin-top: 50px;
+      padding-top: 40px;
+      border-top: 2px solid #e5e7eb;
+    }
+
+    .suggestions-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #4b5563;
+      margin: 0 0 20px;
+    }
+
+    .suggestions-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      text-align: left;
+    }
+
+    .suggestions-list li {
+      padding: 12px 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: #6b7280;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .suggestions-list li i {
+      color: #9ca3af;
+      font-size: 18px;
+      width: 20px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 800px) {
+      #collapsed-sidebar-mount,
+      #topbar-mount {
+        display: none;
+      }
+
+      .outermargins {
+        top: 0;
+        right: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        border: none;
+        border-radius: 0;
+      }
+
+      .error-container {
+        padding: 20px;
+      }
+
+      .error-icon {
+        font-size: 80px;
+        margin-bottom: 20px;
+      }
+
+      .error-code {
+        font-size: 56px;
+      }
+
+      .error-title {
+        font-size: 26px;
+      }
+
+      .error-description {
+        font-size: 16px;
+        margin-bottom: 30px;
+      }
+
+      .error-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .error-bg, .molecule, .error-icon {
+        animation: none !important;
+      }
+    }
+
+    body.loaded #page-loading-bar {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="loading-overlay">
+    <div class="loading-spinner"></div>
+  </div>
+
+
+
+  <div class="error-bg" aria-hidden="true">
+    <div class="molecule m1">
+      <span class="bond b1"></span><span class="bond b2"></span><span class="bond b3"></span>
+      <span class="bond b4"></span><span class="bond b5"></span><span class="bond b6"></span>
+      <span class="atom a1"></span><span class="atom a2"></span><span class="atom a3"></span><span class="atom a4"></span>
+    </div>
+    <div class="molecule m2">
+      <span class="bond b1"></span><span class="bond b2"></span><span class="bond b3"></span>
+      <span class="bond b4"></span><span class="bond b5"></span><span class="bond b6"></span>
+      <span class="atom a1"></span><span class="atom a2"></span><span class="atom a3"></span><span class="atom a4"></span>
+    </div>
+    <div class="molecule m3">
+      <span class="bond b1"></span><span class="bond b2"></span><span class="bond b3"></span>
+      <span class="bond b4"></span><span class="bond b5"></span><span class="bond b6"></span>
+      <span class="atom a1"></span><span class="atom a2"></span><span class="atom a3"></span><span class="atom a4"></span>
+    </div>
+    <div class="molecule m4">
+      <span class="bond b1"></span><span class="bond b2"></span><span class="bond b3"></span>
+      <span class="bond b4"></span><span class="bond b5"></span><span class="bond b6"></span>
+      <span class="atom a1"></span><span class="atom a2"></span><span class="atom a3"></span><span class="atom a4"></span>
+    </div>
+  </div>
+
+  <div class="error-container">
+    <div class="error-icon">🔍</div>
+    <h1 class="error-code">404</h1>
+    <h2 class="error-title">Page Not Found</h2>
+    <p class="error-description">
+      Oops! The page you're looking for doesn't exist. It might have been moved or deleted.
+    </p>
+    <div class="error-suggestions">
+      <h3 class="suggestions-title">You might want to try:</h3>
+      <ul class="suggestions-list">
+        <li>
+          <i class="fa-solid fa-magnifying-glass"></i>
+          Using the search bar to find what you're looking for
+        </li>
+        <li>
+          <i class="fa-solid fa-house"></i>
+          Going back to the homepage
+        </li>
+        <li>
+          <i class="fa-solid fa-book"></i>
+          Checking out our available subjects
+        </li>
+        <li>
+          <i class="fa-solid fa-life-ring"></i>
+          Contacting support if you believe this is an error
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="page-loading-bar"></div>
+
+  <script>
+    window.addEventListener('load', () => {
+      const loadingOverlay = document.getElementById('loading-overlay');
+      if (loadingOverlay) {
+        setTimeout(() => {
+          loadingOverlay.classList.add('hidden');
+        }, 100);
+      }
+      document.body.classList.add('loaded');
+    });
+  </script>
+</body>
+</html>

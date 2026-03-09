@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Memzi | Sidebar</title>
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  <script src="https://kit.fontawesome.com/8b63999897.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css" />
 
+ <style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&family=Zalando+Sans+Expanded:ital,wght@0,200..900;1,200..900&display=swap');
     :root{
       --bg:#ffffff; --text:#0f1113; --muted:#6b7178; --border:#e7ebf2;
       --radius:18px; --sidebar:260px;
@@ -19,68 +20,294 @@
     body { background: #ffffff; color: var(--text); overflow:hidden; }
 
     .sb {
-      width: 95%;
+      width: 100%;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding: 22px 10px;
-      background: #ffffff;
-      border-right: 1.5px solid #e5e5e5;
+      padding: 22px 0px;
+      background: transparent;
+      border-right: 0px solid #e5e5e5;
     }
 
     /* Brand logo */
     .sb-brand {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 0px;
+      padding-bottom: 10px;
+      margin-left: 0px;
+      margin-top: -10px;
+      white-space: nowrap;
+    }
+    .sb-brand .brand-icon {
+      height: 40px;
+      width: 40px;
+      display: block;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+    .sb-brand .brand-text {
+      font-size: 19px;
+      font-weight: 700;
+      color: #0a0a0a;
+      line-height: 1;
+      font-family: Zalando Sans Expanded, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* User profile chip */
+    .user-profile-chip {
       display: flex;
       align-items: center;
-      padding-bottom: 10px;
+      justify-content: space-between;
+      padding: 5px 15px 5px 5px;
+      margin-left: -2px;
+      margin-right: 4px;
+      margin-bottom: 2px;
+      border-radius: 16px;
+      background: #f5f5f5;
+      text-decoration: none;
+      transition: background 180ms ease;
+      border: none;
+      width: calc(100% - 2px);
+      cursor: pointer;
+      font: inherit;
+      text-align: left;
     }
-    .sb-brand .brand-logo {
+    .user-profile-chip:hover {
+      background: #ebebeb;
+    }
+    .profile-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .profile-avatar2 {
+      width: 30px;
       height: 30px;
-      width: auto;
-      object-fit: contain;
-      margin-left: 10px;
-      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: #737373;
+      font-size: 19px;
+    }
+    .profile-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0a0a0a;
+      cursor: pointer;
+      font-family: Manrope, system-ui, sans-serif;
+    }
+    .profile-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+    .profile-badge {
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: transparent;
+      color: transparent;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .profile-right i {
+      font-size: 15px;
+      color: #737373;
+      transition: transform 160ms ease;
+    }
+
+    .profile-chip-wrap {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      list-style: none;
+      position: relative;
+      z-index: 20;
+      margin-bottom: 6px;
+    }
+
+    .profile-chip-wrap > summary {
+      list-style: none;
+    }
+
+    .profile-chip-wrap > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .profile-chip-wrap[open] .profile-right i {
+      transform: rotate(180deg);
+    }
+
+    .profile-chip-wrap.animating .profile-dropdown {
+      animation: dropdownSlide 280ms ease forwards;
+    }
+
+    @keyframes dropdownSlide {
+      from {
+        max-height: 0;
+        opacity: 0;
+        transform: translateY(-3px);
+      }
+      to {
+        max-height: 200px;
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .profile-dropdown {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: calc(100% + 2px);
+      left: -2px;
+      width: calc(100% - 2px);
+      border-radius: 18px;
+      background: #ffffff;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(15, 17, 19, 0.12);
+      border: 2px solid #dedede;
+       padding: 5px;
+       gap: 4px;
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-3px);
+      transition: max-height 280ms ease, opacity 280ms ease, transform 280ms ease;
+      pointer-events: none;
+    }
+
+    .profile-chip-wrap[open] .profile-dropdown {
+      max-height: 200px;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .profile-dropdown-item {
+      display: flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 5px 15px 5px 10px;
+      font-size: 16px;
+      font-weight: 650;
+      color: #0a0a0a;
+      text-decoration: none;
+      font-family: Manrope, system-ui, sans-serif;
+      transition: background 140ms ease, color 140ms ease;
+      border-radius: 12px;
+      background: #f5f5f5;
+    }
+
+    .profile-dropdown-item:hover {
+       background: #f5f5f5;
+      color: #1f1f1f;
+    }
+
+    .profile-dropdown-item.active {
+      background: #f5f5f5;
+      color: #0a0a0a;
+    }
+
+    .profile-dropdown-item:not(.active) {
+      background: transparent;
+      color:#737373;
+    }
+
+    .coming-soon-tag {
+      margin-left: auto;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: #f0f0f0;
+      color: #999999;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+      margin-right: -12px;
     }
 
     /* Navigation links */
     .sb-nav {
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      margin-top: 20px;
+      gap: 2px;
+      margin-top: 0px;
     }
     .sb-link {
+      margin-left: -2px;
+      margin-right: 4px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 7px 10px;
-      border-radius: 15px;
+      gap: 5px;
+      padding: 2px 10px 2px 2px;
+      border-radius: 16px;
       text-decoration: none;
-      color: #64748b;
-      font-weight: 600;
-      font-size: 16px;
+      color: #5d5d5d;
+      font-weight: 650;
+      letter-spacing: -2%;
+      font-size: 15px;
       transition: background 180ms ease, transform 180ms ease, color 180ms ease;
+      font-family: Manrope, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif
     }
     .sb-link .sb-arrow {
       margin-left: auto;
       color: inherit;
       font-size: 13px;
-      font-weight: 900;
+      font-weight: 600;
+      color: #ababab;
     }
-    .sb-link:hover { color: #202020; background-color: #f7f7f7; }
-    .sb-link.active { background: transparent; color: #202020; border: solid 2px #e8e8e8;}
-    .sb-link .nav-img { width: 30px; height: 30px; border-radius: 0px; object-fit: fill; }
+    .sb-link .sb-badge {
+      margin-left: auto;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #0584c5;
+      color: #ffffff;
+      font-size: 10px;
+      box-shadow: #046a9d 0px 1px 0px 0px;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: 0;
+    }
+    .sb-link:hover { color: #2f2f2f; background-color: transparent; }
+    .sb-link.active { background: transparent; color: #0a0a0a; border: solid 2px #e8e8e8;}
+    .sb-link .nav-icon { width: 30px; height: 30px; font-size: 19px; display: flex; align-items: center; justify-content: center; color: #0584c5; transition: color 180ms ease; }
+    .sb-link:hover .nav-icon { color: #046a9d; }
 
     /* Footer user chip at bottom */
     .sb-footer {
       margin-top: auto; /* sticks to bottom */
+      margin-bottom: -15px;
       padding: 6px 10px 8px 10px;
+    }
+
+    .sb-footer-link {
+      margin-bottom: 2px;
+    }
+
+    .upgrade-link {
+      color: #c026d3;
+    }
+
+    .upgrade-link .nav-icon {
+      color: #c026d3;
+    }
+
+    .upgrade-link:hover {
+      color: #a21caf;
+    }
+
+    .upgrade-link:hover .nav-icon {
+      color: #a21caf;
     }
 
     .username-row-link {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 7px;
       margin: 0 -10px;
       padding: 8px 10px;
       border-radius: 15px;
@@ -95,8 +322,8 @@
     }
 
     .sidebar-settings {
-      width: 34px;
-      height: 34px;
+      width: 30px;
+      height: 30px;
       object-fit: contain;
       transition: transform 0.2s ease, filter 0.2s ease;
       filter: grayscale(1) brightness(1.2);
@@ -104,8 +331,8 @@
     .sidebar-settings:hover { transform: scale(1); }
 
     .sb-footer .avatar {
-      width: 36px;
-      height: 36px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       object-fit: cover;
       background: #ff9d2e;
@@ -115,7 +342,7 @@
     .sb-footer .name {
       font-weight: 600;
       font-size: 16px;
-      color: #5a5e64;
+      color: #0a0a0a;
       display: inline-block;
       max-width: 140px;
       white-space: nowrap;
@@ -129,9 +356,11 @@
       align-items: center;
       justify-content: space-between;
       flex: 1;
-      gap: 8px;
+      gap: 14px;
       min-width: 0;
     }
+
+    
   </style>
 </head>
 <body>
@@ -140,35 +369,85 @@
 
     <!-- Brand logo -->
     <div class="sb-brand">
-      <img class="brand-logo" src="images/logo.png" alt="Memzi">
+      <img class="brand-icon" src="images/memzilogo.png" alt="Memzi logo">
+      <span class="brand-text">emzi</span>
     </div>
 
+    <!-- User profile chip -->
+    <details class="profile-chip-wrap" id="profileChipWrap">
+      <summary class="user-profile-chip" aria-controls="profileDropdown">
+        <div class="profile-left">
+          <div class="profile-avatar2">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <span class="profile-name" id="sidebarUserInitials">IGCSE</span>
+        </div>
+        <div class="profile-right">
+          <span class="profile-badge">FREE</span>
+         <i class="fa-solid fa-angle-down"></i>
+        </div>
+      </summary>
+      <div class="profile-dropdown" id="profileDropdown">
+        <a class="profile-dropdown-item active" href="#">IGCSE</a>
+        <a class="profile-dropdown-item" href="#">
+          <span>GCSE</span>
+          <span class="coming-soon-tag">Coming Soon</span>
+        </a>
+      </div>
+    </details>
+
     <!-- Navigation -->
-    <nav class="sb-nav">
-      <a class="sb-link" data-route="practice" href="home.html">
-        <img class="nav-img" src="images/house.png" alt="">
-        <span>Home</span>
-        <i class="fa-solid fa-chevron-right sb-arrow" aria-hidden="true"></i>
-      </a>
-      <a class="sb-link" data-route="learn" href="/docs/subjects.html">
-        <img class="nav-img" src="images/Target.png" style="scale: 1;">
-        <span>Practice Zone</span>
-        <i class="fa-solid fa-chevron-right sb-arrow" aria-hidden="true"></i>
-      </a>
-      <a class="sb-link" data-route="assessments" href="/docs/topics.html?subject=Biology">
-        <img class="nav-img" src="images/pencil.png" style="object-fit: contain;" alt="">
-        <span>Assessments</span>
-        <i class="fa-solid fa-chevron-right sb-arrow" aria-hidden="true"></i>
-      </a>
-       <a class="sb-link" data-route="assessments" href="/docs/topics.html?subject=Biology">
-        <img class="nav-img" src="images/graph.png" style="object-fit: contain;" alt="">
-        <span>Progress</span>
-        <i class="fa-solid fa-chevron-right sb-arrow" aria-hidden="true"></i>
-      </a>
-    </nav>
+<nav class="sb-nav">
+  <a class="sb-link" data-route="home" href="/docs/home.html">
+    <i class="hgi hgi-stroke hgi-dashboard-square-02 nav-icon" aria-hidden="true"></i>
+    <span>Home</span>
+  </a>
+
+  <a class="sb-link" data-route="practice" href="/docs/subjects.html">
+    <i class="hgi hgi-stroke hgi-library nav-icon" aria-hidden="true"></i>
+    <span>Practice Zone</span>
+  </a>
+
+  <a class="sb-link" data-route="calendar" href="/calendar.html">
+    <i class="hgi hgi-stroke hgi-calendar-01 nav-icon" aria-hidden="true"></i>
+    <span>Calendar</span>
+    <span class="sb-badge">New</span>
+  </a>
+
+  <a class="sb-link" data-route="notes" href="/docs/notes.html">
+    <i class="hgi hgi-stroke hgi-sticky-note-02 nav-icon" aria-hidden="true"></i>
+    <span>Notes</span>
+    <span class="sb-badge">New</span>
+  </a>
+
+  <a class="sb-link" data-route="assessments" href="/docs/topics.html?subject=Biology">
+    <i class="hgi hgi-stroke hgi-document-validation nav-icon" aria-hidden="true"></i>
+    <span>Assessments</span>
+  </a>
+
+  <a class="sb-link" data-route="Plagarism & AI" href="/progress.html">
+    <i class="hgi hgi-stroke hgi-ai-search nav-icon" aria-hidden="true"></i>
+    <span>Plagarism & AI</span>
+    <i class="fa-solid fa-chevron-right sb-arrow" aria-hidden="true"></i>
+  </a>
+
+   <a class="sb-link" data-route="progress" href="/progress.html">
+    <i class="hgi hgi-stroke hgi-chart-average nav-icon" aria-hidden="true"></i>
+    <span>Progress</span>
+    <i class="fa-solid fa-chevron-right sb-arrow" aria-hidden="true"></i>
+  </a>
+</nav>
 
     <!-- Footer: User info dynamically loaded from Firebase -->
     <div class="sb-footer">
+      <a class="sb-link sb-footer-link upgrade-link" data-route="settings" href="settings.html">
+        <i class="fa-solid fa-circle-up nav-icon" aria-hidden="true"></i>
+        <span>Upgrade</span>
+      </a>
+      <a class="sb-link sb-footer-link" data-route="settings" href="settings.html">
+        <i class="hgi hgi-stroke hgi-settings-05 nav-icon" aria-hidden="true"></i>
+        <span>More</span>
+      </a>
       <a class="username-row-link" href="settings.html">
         <img class="avatar" id="sidebarUserAvatarSmall" alt="Profile">
         <span class="user-text-and-icon">
@@ -180,7 +459,7 @@
 
   </div>
 
-  <script>
+<script>
   const BASE = location.pathname.includes('/subjects/')
     ? '../'
     : '';
@@ -196,6 +475,32 @@
     const src = img.getAttribute('src');
     if (src && !src.startsWith('http')) {
       img.setAttribute('src', BASE + src);
+    }
+  });
+
+  // Handle profile dropdown animation
+  const profileChip = document.getElementById('profileChipWrap');
+  if (profileChip) {
+    profileChip.addEventListener('click', (e) => {
+      e.preventDefault();
+    });
+  }
+
+  // Highlight active nav link based on current pathname
+  const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+
+  document.querySelectorAll('.sb-link[data-route]').forEach(link => {
+    const rawHref = link.getAttribute('href');
+    if (!rawHref) return;
+
+    // Build absolute URL from href so relative links work correctly
+    const linkUrl = new URL(rawHref, window.location.origin);
+    const linkPath = linkUrl.pathname.replace(/\/+$/, '') || '/';
+
+    if (currentPath === linkPath) {
+      link.classList.add('active');
+    } else {
+      link.classList.remove('active');
     }
   });
 </script>
@@ -220,20 +525,69 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
+    const CACHE_KEY = 'memzi_user_profile_cache';
+    const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
+
+    function getCachedProfile() {
+      try {
+        const cached = sessionStorage.getItem(CACHE_KEY);
+        if (!cached) return null;
+        const { data, timestamp } = JSON.parse(cached);
+        if (Date.now() - timestamp > CACHE_DURATION) {
+          sessionStorage.removeItem(CACHE_KEY);
+          return null;
+        }
+        return data;
+      } catch {
+        return null;
+      }
+    }
+
+    function setCachedProfile(profile) {
+      try {
+        sessionStorage.setItem(CACHE_KEY, JSON.stringify({
+          data: profile,
+          timestamp: Date.now()
+        }));
+      } catch {}
+    }
+
     onAuthStateChanged(auth, async (user) => {
       if (!user) {
         window.location.href = "sign-in.html";
         return;
       }
 
+      const nameEl = document.getElementById('sidebarUsername');
+      const avatarEl = document.getElementById('sidebarUserAvatarSmall');
+      const initialsEl = document.getElementById('sidebarUserInitials');
+
+      // Check cache first
+      const cached = getCachedProfile();
+      if (cached && cached.uid === user.uid) {
+        if (nameEl) {
+          nameEl.textContent = cached.displayName;
+          nameEl.title = cached.displayName;
+        }
+        if (avatarEl) {
+          avatarEl.src = cached.avatar;
+          avatarEl.alt = `${cached.displayName} avatar`;
+        }
+        if (initialsEl) {
+          initialsEl.textContent = cached.initials;
+        }
+        return;
+      }
+
+      // Fetch from Firebase only if not cached
       const snap = await getDoc(doc(db, 'users', user.uid));
       const profile = snap.exists() ? snap.data() : {};
 
-      const nameEl = document.getElementById('sidebarUsername');
-      const avatarEl = document.getElementById('sidebarUserAvatarSmall');
-
       const displayName = profile.username || user.displayName || 'User';
       const avatar = profile.avatarUrl || user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&length=1`;
+      
+      // Get initials (first 2 letters of username)
+      const initials = displayName.substring(0, 2).toUpperCase();
 
       if (nameEl) {
         nameEl.textContent = displayName;
@@ -243,6 +597,17 @@
         avatarEl.src = avatar;
         avatarEl.alt = `${displayName} avatar`;
       }
+      if (initialsEl) {
+        initialsEl.textContent = initials;
+      }
+
+      // Cache the result
+      setCachedProfile({
+        uid: user.uid,
+        displayName,
+        avatar,
+        initials
+      });
     });
   </script>
 

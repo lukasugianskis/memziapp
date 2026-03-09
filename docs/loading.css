@@ -14,12 +14,19 @@
   justify-content: center;
   z-index: 9999;
   opacity: 1;
-  transition: opacity 0.4s ease;
+  pointer-events: auto;
+  transition: opacity 0.6s ease;
+}
+
+#loading-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 #loading-overlay.hidden {
   opacity: 0;
   pointer-events: none;
+  transition: opacity 0.8s ease;
 }
 
 .loading-container {
@@ -55,9 +62,39 @@
 }
 
 .loading-logo {
-  font-size: 28px;
-  font-weight: 800;
-  color: #ff8c33;
-  margin-bottom: 8px;
-  letter-spacing: -0.5px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  height: 40px;
+}
+
+.loading-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #c0c0c0;
+  animation: bounce 1.4s ease-in-out infinite;
+}
+
+.loading-dot:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.loading-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loading-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-20px);
+    opacity: 0.8;
+  }
 }

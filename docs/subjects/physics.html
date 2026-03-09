@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    params.set('subject', 'physics');
+    window.location.replace(`./chemistry.html?${params.toString()}`);
+  </script>
   <title>Memzi | Subject</title>
   <link rel="icon" href="../images/favicon.ico" type="image/ico">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -23,6 +28,16 @@
       margin:0; background:var(--bg); color:var(--text);
       font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       overflow:hidden;
+    }
+
+    /* Page fade-in effect */
+    #page {
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    body.loaded #page {
+      opacity: 1;
     }
     .sidebar-shell{position:fixed; left:0; top:0; width:var(--sidebar); height:100vh; border-right:0px solid var(--border); background:#fff; z-index:50;}
     .layout{
@@ -394,7 +409,11 @@
   <!-- Loading Overlay -->
   <div id="loading-overlay">
     <div class="loading-container">
-      <img class="loading-icon" src="../images/loadingicon.svg" alt="Loading">
+      <div class="loading-logo">
+        <div class="loading-dot"></div>
+        <div class="loading-dot"></div>
+        <div class="loading-dot"></div>
+      </div>
     </div>
   </div>
 
@@ -724,11 +743,20 @@
 
     renderUser(profile, user);
     
-    // Hide loading overlay
+    // Hide loading overlay with smooth fade
     const loadingOverlay = document.getElementById('loading-overlay');
     if (loadingOverlay) {
-      loadingOverlay.classList.add('hidden');
+      setTimeout(() => {
+        loadingOverlay.classList.add('hidden');
+      }, 300);
     }
+    
+    // Smooth fade-in for the page content
+    window.addEventListener('load', () => {
+      requestAnimationFrame(() => {
+        document.body.classList.add('loaded');
+      });
+    });
     
     // Ensure DOM is ready before initializing streak
     setTimeout(() => {
@@ -844,7 +872,21 @@
       const cta = document.createElement('button');
       cta.className = 'topic-cta';
       cta.textContent = 'Start';
-      cta.addEventListener('click', ()=>{ console.log(`Start ${topic.id}`); });
+      cta.addEventListener('click', ()=>{
+        const loadingOverlay = document.getElementById('loading-overlay');
+        if (loadingOverlay) {
+          loadingOverlay.classList.remove('hidden');
+          loadingOverlay.classList.add('show');
+        }
+        const topicSlug = topic.title
+          .toLowerCase()
+          .replace(/&/g, 'and')
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+        setTimeout(() => {
+          window.location.href = `${ROOT_PATH}/subjects/physics?topic=${encodeURIComponent(topicSlug)}`;
+        }, 800);
+      });
 
       card.appendChild(icon);
       card.appendChild(body);

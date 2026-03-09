@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Memzi | Collapsed Sidebar</title>
+  <base target="_top">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .collapsed-rail {
+      width: 100%;
+      height: 100vh;
+      background: #ffffff;
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 8px 14px;
+      position: relative;
+      z-index: 9999;
+    }
+
+    .collapsed-rail::after {
+      content: '';
+      position: absolute;
+      right: 0px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #e6e6e6;
+    }
+
+    .collapsed-rail.no-divider::after {
+      display: none;
+    }
+
+    .rail-brand {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .rail-brand-icon {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      width: 100%;
+      height: 100%;
+    }
+
+    .rail-link {
+      width: 46px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #0584c5;
+      background: transparent;
+      transition: color 180ms ease;
+      font-size: 21px;
+    }
+
+    .rail-link i {
+      font-size: 22px;
+      -webkit-text-stroke: 0.28px currentColor;
+      text-shadow: 0 0 0 currentColor;
+    }
+
+    .rail-link:hover {
+      color: #046a9d;
+    }
+
+    .rail-link.active {
+      background: transparent;
+      color: #046a9d;
+      border: solid 2.5px #e7e7e7;
+    }
+
+    .rail-spacer {
+      flex: 1;
+    }
+
+    .rail-user-avatar-link {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      display: block;
+      overflow: hidden;
+      border: 2px solid #f0f0f0;
+      background: #e5e7eb;
+      margin-top: 6px;
+      text-decoration: none;
+    }
+
+    .rail-user-avatar {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <aside class="collapsed-rail" aria-label="Collapsed navigation">
+    <div class="rail-brand">
+      <img class="rail-brand-icon" src="/docs/images/memzilogo.png" alt="Memzi">
+    </div>
+
+    <nav class="rail-nav">
+      <a class="rail-link" data-route="home" href="/docs/home.html" title="Home" aria-label="Home"><i class="hgi hgi-stroke hgi-dashboard-square-02"></i></a>
+      <a class="rail-link" data-route="practice" href="/docs/subjects.html" title="Practice Zone" aria-label="Practice Zone"><i class="hgi hgi-stroke hgi-library"></i></a>
+      <a class="rail-link" data-route="calendar" href="/calendar.html" title="Calendar" aria-label="Calendar"><i class="hgi hgi-stroke hgi-calendar-01"></i></a>
+      <a class="rail-link" data-route="notes" href="/docs/notes.html" title="Notes" aria-label="Notes"><i class="hgi hgi-stroke hgi-sticky-note-02"></i></a>
+      <a class="rail-link" data-route="assessments" href="/docs/topics.html?subject=Biology" title="Assessments" aria-label="Assessments"><i class="hgi hgi-stroke hgi-document-validation"></i></a>
+      <a class="rail-link" data-route="ai" href="/progress.html" title="Plagiarism & AI" aria-label="Plagiarism & AI"><i class="hgi hgi-stroke hgi-ai-search"></i></a>
+      <a class="rail-link" data-route="progress" href="/progress.html" title="Progress" aria-label="Progress"><i class="hgi hgi-stroke hgi-chart-average"></i></a>
+      <div class="rail-spacer"></div>
+      <a class="rail-link" data-route="upgrade" href="/docs/settings.html" title="Upgrade" aria-label="Upgrade"><i class="fa-solid fa-circle-up" style="color: #cc38df;"></i></a>
+      <a class="rail-link" data-route="more" href="/docs/settings.html" title="More" aria-label="More"><i class="hgi hgi-stroke hgi-settings-05"></i></a>
+      <a class="rail-user-avatar-link" href="/docs/settings.html" title="Profile" aria-label="Profile">
+        <img class="rail-user-avatar" id="railUserAvatar" src="https://ui-avatars.com/api/?name=U&length=1" alt="Profile">
+      </a>
+    </nav>
+  </aside>
+
+  <script>
+    const active = new URLSearchParams(location.search).get('active') || 'practice';
+    document.querySelectorAll('.rail-link[data-route]').forEach(link => {
+      link.classList.toggle('active', link.dataset.route === active);
+    });
+
+    const rail = document.querySelector('.collapsed-rail');
+
+    window.addEventListener('message', (event) => {
+      const data = event.data || {};
+      if (data.type !== 'memzi-collapsed-sidebar-border') return;
+      rail?.classList.toggle('no-divider', !!data.hide);
+    });
+
+    document.querySelectorAll('a[href]').forEach(link => {
+      link.setAttribute('target', '_top');
+    });
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCCVCdehMJHuPCN_YblbANoY_wxplCZY6o",
+      authDomain: "memzi-app.firebaseapp.com",
+      projectId: "memzi-app",
+      storageBucket: "memzi-app.firebasestorage.app",
+      messagingSenderId: "349085053833",
+      appId: "1:349085053833:web:453159a83aef206ff02758",
+      measurementId: "G-64N2KVKC42"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const avatarEl = document.getElementById('railUserAvatar');
+    const CACHE_KEY = 'memzi_user_profile_cache';
+    const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
+
+    function getCachedProfile() {
+      try {
+        const cached = sessionStorage.getItem(CACHE_KEY);
+        if (!cached) return null;
+        const { data, timestamp } = JSON.parse(cached);
+        if (Date.now() - timestamp > CACHE_DURATION) {
+          sessionStorage.removeItem(CACHE_KEY);
+          return null;
+        }
+        return data;
+      } catch {
+        return null;
+      }
+    }
+
+    function setCachedProfile(profile) {
+      try {
+        sessionStorage.setItem(CACHE_KEY, JSON.stringify({
+          data: profile,
+          timestamp: Date.now()
+        }));
+      } catch {}
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!avatarEl) return;
+      if (!user) {
+        avatarEl.src = 'https://ui-avatars.com/api/?name=U&length=1';
+        sessionStorage.removeItem(CACHE_KEY);
+        return;
+      }
+
+      // Check cache first
+      const cached = getCachedProfile();
+      if (cached && cached.uid === user.uid) {
+        avatarEl.src = cached.avatar;
+        avatarEl.alt = `${cached.displayName} avatar`;
+        return;
+      }
+
+      // Fetch from Firebase only if not cached
+      const snap = await getDoc(doc(db, 'users', user.uid));
+      const profile = snap.exists() ? snap.data() : {};
+      const displayName = profile.username || user.displayName || 'User';
+      const avatar = profile.avatarUrl || user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&length=1`;
+      
+      avatarEl.src = avatar;
+      avatarEl.alt = `${displayName} avatar`;
+
+      // Cache the result
+      setCachedProfile({
+        uid: user.uid,
+        displayName,
+        avatar
+      });
+    });
+  </script>
+</body>
+</html>

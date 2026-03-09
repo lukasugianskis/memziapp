@@ -1,0 +1,20 @@
+{
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/subjects/chemistry",
+      "destination": "/subjects/chemistry/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/subjects/chemistry/",
+      "destination": "/subjects/chemistry",
+      "permanent": true
+    }
+  ]
+  ,
+  "error": {
+    "notFound": "/error.html"
+  }
+}

@@ -24,28 +24,149 @@
       font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       overflow:hidden;
     }
-    .sidebar-shell{position:fixed; left:0; top:0; width:var(--sidebar); height:100vh; border-right:0px solid var(--border); background:#fff; z-index:50;}
+
+    #page-loading-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: #000;
+      z-index: 999999;
+      transform-origin: left;
+      animation: loadingProgress 0.25s ease-out forwards;
+    }
+
+    @keyframes loadingProgress {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+
+    body.loaded #page-loading-bar {
+      display: none;
+    }
+
+    /* Page fade-in effect */
+    #page {
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    body.loaded #page {
+      opacity: 1;
+    }
+
+        html, body {
+  overscroll-behavior: none;
+}
+
+    .sidebar{
+      position: fixed;
+      left: -7.5px;
+      top: 0;
+      width: var(--sidebar + 5px);
+      height: 100vh;
+      background: #ffffff;
+      border-radius: 0;
+      overflow-y: hidden;
+      overflow-x: hidden;
+      padding: 0px 16px 24px 20px;
+      scrollbar-width: thin;
+      scrollbar-color: #d4d8de transparent;
+      z-index: 10;
+    }
+
+    .sidebar::-webkit-scrollbar{
+      width:3px;
+      position: absolute;
+      left: 100px;
+    }
+
+    .sidebar::-webkit-scrollbar-track{
+      background:transparent;
+      margin:8px 0;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb{
+      background:#d4d8de;
+      border-radius:999px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb:hover{
+      background:#bcc2cb;
+    }
+
+    #topbar-mount {
+      position: fixed;
+      top: 2px;
+      right: 10px;
+      left: var(--sidebar);
+      height: 62.5px;
+      z-index: 1000;
+    }
+
+    .outermargins {
+      position: fixed;
+      top: 62.5px;
+      right: clamp(6px, 1vw, 10px);
+      left: calc(var(--sidebar) - 20px);
+      height: calc(100vh - 72px);
+      border: 2px solid #e6e6e6;
+      border-radius: 20px;
+      background-color: #ffffff;
+      box-sizing: border-box;
+      display: flex;
+      overflow: hidden;
+      z-index: 999;
+      padding: 0 clamp(16px, 3vw, 40px);
+    }
+
     .layout{
-  height:100vh; overflow-y:auto;
-  display:grid;
-  grid-template-columns: var(--sidebar) 1fr 320px;
-  gap:20px;
-  padding:28px 28px 28px 0; /* match home */
-}
+      height:100%;
+      width:100%;
+      overflow-y:auto;
+      overflow-x:hidden;
+      margin-right:-70px;
+      padding-right:70px;
+      position:relative;
+      background:#ffffff;
+      display:grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap:40px;
+      padding:48px 64px 40px;
+      scrollbar-width: thin;
+      scrollbar-color: #c7ccd4 transparent;
+    }
+
+    .layout::-webkit-scrollbar{
+      width:4px;
+    }
+
+    .layout::-webkit-scrollbar-track{
+      background:transparent;
+    }
+
+    .layout::-webkit-scrollbar-thumb{
+      background:#c7ccd4;
+      border-radius:999px;
+    }
+
+    .layout::-webkit-scrollbar-thumb:hover{
+      background:#b3bac4;
+    }
     .main{
-  grid-column:2;
-  max-width:900px;
-  width:80%;
-  margin:0 auto;
-}
+      grid-column:1;
+      max-width:900px;
+      width:100%;
+      margin:0 auto;
+    }
     .right{
-  transform: translateX(-40px);
-  grid-column:3;
-  display:flex;
-  flex-direction:column;
-  gap:14px;
-  padding-right:0; /* remove the 6px padding */
-}
+      grid-column:2;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      padding-right:0;
+    }
 
     /* Subject page */
     .subject-header{margin-bottom:16px;}
@@ -215,7 +336,7 @@
 }
 
     /* Right column — match home page */
-    .right{transform: translateX(-40px); grid-column:3; display:flex; flex-direction:column; gap:14px;}
+    .right{grid-column:2; display:flex; flex-direction:column; gap:14px;}
     .right .card{padding:18px; border-radius:18px; border:1.2px solid #e4e7ec; box-shadow:0 10px 30px rgba(15,17,19,0.04);}
     .right .mini-title{font-size:16px; letter-spacing:-0.1px;}
     .right .bars{height:90px;}
@@ -244,7 +365,7 @@
     .streak-card{
       background:#fff7e6; border:1px solid #ffe4c2; color:#7b2e00;
       padding:18px; border-radius:20px; position:relative; overflow:hidden;
-      box-shadow:0 14px 36px rgba(0,0,0,0.06); isolation:isolate;
+       isolation:isolate;
     }
     .streak-card::after{
       content:""; position:absolute; inset:0;
@@ -302,7 +423,7 @@
     .insight-card{
       position:relative; overflow:hidden; background:#ffe2e3; color:#c10008;
       border-radius:22px; padding:22px 22px 70px 22px;
-      box-shadow:0 18px 48px rgba(0,0,0,0.08); border:1px solid #fad1d2; isolation:isolate;
+       border:0px solid #fad1d2; isolation:isolate;
     }
     .insight-card::after{
       content:""; position:absolute; inset:0;
@@ -372,21 +493,284 @@
     }
     .poll-btn:disabled{opacity:0.6; cursor:not-allowed; box-shadow:none;}
 
+    @media (max-width:1430px){
+      .outermargins{
+        left: calc(var(--sidebar) - 12px);
+        right: 8px;
+        padding: 0 24px;
+      }
+      .layout{grid-template-columns:1fr;}
+      .right{display:none;}
+    }
+
     @media (max-width:1100px){
-      .layout{grid-template-columns: var(--sidebar) 1fr;}
-      .right{grid-column:2; flex-direction:row; flex-wrap:wrap;}
-      .right .card,.right .streak-card,.right .insight-card{flex:1 1 240px;}
+      .outermargins{
+        left: calc(var(--sidebar) - 8px);
+        right: 6px;
+        padding: 0 16px;
+      }
+      .layout{padding:34px 28px 28px;}
     }
-    @media (max-width:860px){
-      body{overflow-y:auto;}
-      .sidebar-shell{position:fixed; width:210px;}
-      .layout{grid-template-columns:1fr; padding:22px 16px 32px; margin-left:210px;}
-      .main,.right{grid-column:auto;}
+
+    @media (max-width:800px){
+      .outermargins {
+        top: 0;
+        right: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        border: none;
+        border-radius: 0;
+        padding: 0 16px;
+      }
+      .sidebar{display:none;}
+      .layout{padding:20px 0 28px;}
     }
-    @media (max-width:640px){
-      .sidebar-shell{display:none;}
-      .layout{grid-template-columns:1fr; margin-left:0; padding:20px 14px 28px;}
-      .right{flex-direction:column;}
+
+    .unsupported-device {
+      display: none;
+      min-height: 100vh;
+      width: 100%;
+      padding: 28px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #f8fafc;
+    }
+
+    .unsupported-device-card {
+      max-width: 420px;
+      background: #ffffff;
+      border: 1px solid #e6eaf0;
+      border-radius: 16px;
+      padding: 22px 18px;
+      box-shadow: 0 10px 30px rgba(15, 17, 19, 0.08);
+    }
+
+    .unsupported-device-card h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f1113;
+    }
+
+    .unsupported-device-card p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #5f6670;
+    }
+
+    @media (max-width: 900px), (max-height: 620px) {
+      #page,
+      #loading-overlay {
+        display: none !important;
+      }
+
+      .unsupported-device {
+        display: flex;
+      }
+    }
+
+    /* Quicksearch Modal Overlay */
+    .quicksearch-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 20px;
+    }
+
+    .quicksearch-overlay.active {
+      display: flex;
+    }
+
+    .quicksearch-modal {
+      width: 100%;
+      max-width: 640px;
+      max-height: 80vh;
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalSlideIn 280ms ease-out;
+      margin: auto;
+      transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .quicksearch-modal-header {
+      padding: 24px;
+      border-bottom: none;
+      display: flex;
+      justify-content: center;
+    }
+
+    .quicksearch-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f5f5f5;
+      border-radius: 16px;
+      padding: 12px 18px;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .quicksearch-search-bar i {
+      color: #9ca3af;
+      font-size: 18px;
+    }
+
+    .quicksearch-search-bar input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 16px;
+      font-weight: 550;
+      color: #111827;
+      font-family: Manrope, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    }
+
+    .quicksearch-search-bar input::placeholder {
+      color: #9ca3af;
+    }
+
+    .quicksearch-modal-body {
+      flex: 0 1 auto;
+      overflow-y: auto;
+      padding: 0 8px;
+      max-height: 0;
+      opacity: 0;
+      transition: max-height 350ms cubic-bezier(0.4, 0, 0.2, 1), opacity 300ms ease, padding 350ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .quicksearch-modal-body.has-results {
+      max-height: 70vh;
+      opacity: 1;
+      padding: 8px;
+    }
+
+    .quicksearch-modal-body::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .quicksearch-modal-body::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .quicksearch-modal-body::-webkit-scrollbar-thumb {
+      background: #d4d4d4;
+      border-radius: 999px;
+    }
+
+    .quicksearch-header {
+      padding: 16px 20px 12px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #9ca3af;
+      display: none;
+    }
+
+    .quicksearch-modal-body.has-results .quicksearch-header {
+      display: block;
+    }
+
+    .quicksearch-results {
+      padding: 8px;
+      overflow: hidden;
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+
+    .quicksearch-item-wrapper {
+      display: grid;
+      grid-template-rows: 1fr;
+      transition: grid-template-rows 300ms cubic-bezier(0.4, 0, 0.2, 1), opacity 200ms ease;
+    }
+
+    .quicksearch-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 140ms ease;
+      text-decoration: none;
+    }
+
+    .quicksearch-item:hover {
+      background: #f5f5f5;
+    }
+
+    .quicksearch-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #bfdbfe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .quicksearch-icon i {
+      font-size: 20px;
+      color: #1e40af;
+    }
+
+    .quicksearch-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .quicksearch-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 2px;
+    }
+
+    .quicksearch-subtitle {
+      font-size: 14px;
+      font-weight: 500;
+      color: #9ca3af;
+    }
+
+    .quicksearch-tag {
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: #f3f4f6;
+      font-size: 13px;
+      font-weight: 600;
+      color: #6b7280;
+      white-space: nowrap;
+    }
+
+    .quicksearch-empty {
+      padding: 32px 20px;
+      text-align: center;
+      color: #9ca3af;
+      font-size: 14px;
     }
   </style>
 </head>
@@ -394,13 +778,41 @@
   <!-- Loading Overlay -->
   <div id="loading-overlay">
     <div class="loading-container">
-      <img class="loading-icon" src="../images/loadingicon.svg" alt="Loading">
+      <div class="loading-logo">
+        <div class="loading-dot"></div>
+        <div class="loading-dot"></div>
+        <div class="loading-dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="unsupported-device" id="unsupported-device">
+    <div class="unsupported-device-card">
+      <h2>Sorry, this device is not supported yet.</h2>
+      <p>Please use a larger screen for the best Memzi experience.</p>
     </div>
   </div>
 
   <div id="page">
-    <aside class="sidebar-shell" id="sidebar"></aside>
+    <div class="quicksearch-overlay" id="quicksearchOverlay">
+      <div class="quicksearch-modal">
+        <div class="quicksearch-modal-header">
+          <div class="quicksearch-search-bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="quicksearchInput" placeholder="Search for topics, subjects...">
+          </div>
+        </div>
+        <div class="quicksearch-modal-body">
+          <div class="quicksearch-header">Relevant Results:</div>
+          <div class="quicksearch-results" id="quicksearchResults"></div>
+        </div>
+      </div>
+    </div>
 
+    <aside class="sidebar" id="sidebar"></aside>
+    <div id="topbar-mount"></div>
+
+    <div class="outermargins">
     <div class="layout">
       <!-- MAIN -->
       <main class="main">
@@ -426,21 +838,6 @@
 
       <!-- RIGHT (mirrors home) -->
       <aside class="right">
-        <div class="status-bar">
-          <div class="status-item">
-            <img src="../images/streak.png" style="position: relative; top: -2px;" alt="Streak icon">
-            <span class="streak-value">1</span>
-          </div>
-          <div class="status-item">
-            <img src="../images/xp2.png" style="scale:0.8" alt="Goal icon">
-            <span class="xp-value">1XP</span>
-          </div>
-          <div class="status-item">
-            <img src="../images/coin.png" style="scale: 0.9;" alt="Coins">
-            <span class="coin-value">489</span>
-          </div>
-        </div>
-
         <div class="streak-card">
           <div class="streak-body">
             <div class="streak-top">
@@ -482,7 +879,18 @@
         </div>
       </aside>
     </div>
+    </div>
   </div>
+
+<script>
+  const __subjectParam = new URLSearchParams(window.location.search).get('subject') || 'chemistry';
+  const __topicDataSrc = __subjectParam === 'biology'
+    ? './biology/questions-data-biology.js'
+    : __subjectParam === 'physics'
+      ? './physics/questions-data-physics.js'
+      : './chemistry/questions-data.js';
+  document.write(`<script src="${__topicDataSrc}"><\/script>`);
+</script>
 
 <!-- Firebase + user data -->
 <script type="module">
@@ -504,7 +912,11 @@
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
+  const currentSubject = new URLSearchParams(window.location.search).get('subject') || 'chemistry';
   const sbMount = document.getElementById('sidebar');
+  const topbarMount = document.getElementById('topbar-mount');
+  let latestProfile = null;
+  let latestAuthUser = null;
 
   // All paths now relative to /docs/subjects/
   const ROOT_PATH = '..';
@@ -526,6 +938,195 @@
     }
   })();
 
+  function initTopbarGoTimer(){
+    const goTimerEl = document.getElementById('goTimer') || document.querySelector('#topbar-mount .go-timer');
+    if (!goTimerEl || goTimerEl.dataset.countdownInit === '1') return;
+    goTimerEl.dataset.countdownInit = '1';
+
+    const now = new Date();
+    let target = new Date(now.getFullYear(), 3, 1, 0, 0, 0, 0);
+    if (now >= target) target = new Date(now.getFullYear() + 1, 3, 1, 0, 0, 0, 0);
+
+    const renderCountdown = () => {
+      const diff = target.getTime() - Date.now();
+      if (diff <= 0) target = new Date(target.getFullYear() + 1, 3, 1, 0, 0, 0, 0);
+
+      const safeDiff = Math.max(0, target.getTime() - Date.now());
+      const totalSeconds = Math.floor(safeDiff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      goTimerEl.innerHTML = `${days}<span>d</span>${hours}<span>h</span>${minutes}<span>m</span>${seconds}<span>s</span>`;
+    };
+
+    renderCountdown();
+    setInterval(renderCountdown, 1000);
+  }
+
+  (async function loadTopbar(){
+    try{
+      const html = await (await fetch(`${ROOT_PATH}/topbar.html`)).text();
+      topbarMount.innerHTML = html;
+      initTopbarGoTimer();
+      initQuicksearch();
+      if (latestProfile && latestAuthUser) {
+        syncTopbarAvatar(latestProfile, latestAuthUser);
+      }
+    }catch(e){
+      console.error('Topbar failed to load:', e);
+    }
+  })();
+
+  function initQuicksearch() {
+    const menuButton = document.getElementById('menuButton');
+    const quicksearchInput = document.getElementById('quicksearchInput');
+    const quicksearchOverlay = document.getElementById('quicksearchOverlay');
+    const quicksearchResults = document.getElementById('quicksearchResults');
+
+    if (!menuButton || !quicksearchInput || !quicksearchOverlay || !quicksearchResults) {
+      return;
+    }
+
+    const allTopics = [
+      { subject: 'Chemistry', id: 'C1', title: 'States of Matter', tag: 'Questionbank', href: `${ROOT_PATH}/subjects/chemistry?topic=states-of-matter` },
+      { subject: 'Chemistry', id: 'C2', title: 'Atomic Structure', tag: 'Questionbank', href: `${ROOT_PATH}/subjects/chemistry?topic=atomic-structure` },
+      { subject: 'Chemistry', id: 'C3', title: 'The Periodic Table', tag: 'Questionbank', href: `${ROOT_PATH}/subjects/chemistry?topic=the-periodic-table` },
+      { subject: 'Chemistry', id: 'C4', title: 'Chemical Bonding', tag: 'Questionbank', href: `${ROOT_PATH}/subjects/chemistry?topic=chemical-bonding` },
+      { subject: 'Chemistry', id: 'C5', title: 'Chemical Formulae and Equations', tag: 'Questionbank', href: `${ROOT_PATH}/subjects/chemistry?topic=chemical-formulae-and-equations` },
+      { subject: 'Chemistry', id: 'C6', title: 'Stoichiometry', tag: 'Questionbank', href: `${ROOT_PATH}/subjects/chemistry?topic=stoichiometry` },
+      { subject: 'Chemistry', id: 'C7', title: 'Acids, Bases and pH', tag: 'Questionbank', href: `${ROOT_PATH}/subjects/chemistry?topic=acids-bases-and-ph` },
+      { subject: 'Chemistry', id: 'C8', title: 'Energetics', tag: 'Questionbank', href: `${ROOT_PATH}/subjects/chemistry?topic=energetics` },
+      { subject: 'Chemistry', id: 'C9', title: 'Kinetics', tag: 'Questionbank', href: `${ROOT_PATH}/subjects/chemistry?topic=kinetics` },
+      { subject: 'Chemistry', id: 'C10', title: 'Chemical Equilibria', tag: 'Questionbank', href: `${ROOT_PATH}/subjects/chemistry?topic=chemical-equilibria` },
+      { subject: 'Chemistry', id: 'C11', title: 'Redox Reactions', tag: 'Questionbank', href: `${ROOT_PATH}/subjects/chemistry?topic=redox-reactions` },
+      { subject: 'Chemistry', id: 'C12', title: 'Electrochemistry', tag: 'Questionbank', href: `${ROOT_PATH}/subjects/chemistry?topic=electrochemistry` },
+      { subject: 'Chemistry', id: 'C13', title: 'Organic Chemistry', tag: 'Questionbank', href: `${ROOT_PATH}/subjects/chemistry?topic=organic-chemistry` },
+      { subject: 'Chemistry', id: 'C14', title: 'Industrial Chemistry', tag: 'Questionbank', href: `${ROOT_PATH}/subjects/chemistry?topic=industrial-chemistry` },
+      { subject: 'Chemistry', id: 'C15', title: 'Environmental Chemistry', tag: 'Questionbank', href: `${ROOT_PATH}/subjects/chemistry?topic=environmental-chemistry` },
+      { subject: 'Chemistry', id: 'C1', title: 'States of Matter', tag: 'Syllabus', href: `${ROOT_PATH}/subjects/chemistry/states-of-matter` },
+      { subject: 'Chemistry', id: 'C2', title: 'Atomic Structure', tag: 'Syllabus', href: `${ROOT_PATH}/subjects/chemistry/atomic-structure` },
+      { subject: 'Chemistry', id: 'C3', title: 'The Periodic Table', tag: 'Syllabus', href: `${ROOT_PATH}/subjects/chemistry/the-periodic-table` },
+      { subject: 'Chemistry', id: 'C4', title: 'Chemical Bonding', tag: 'Syllabus', href: `${ROOT_PATH}/subjects/chemistry/chemical-bonding` },
+      { subject: 'Chemistry', id: 'C5', title: 'Chemical Formulae and Equations', tag: 'Syllabus', href: `${ROOT_PATH}/subjects/chemistry/chemical-formulae-and-equations` },
+      { subject: 'Chemistry', id: 'C6', title: 'Stoichiometry', tag: 'Syllabus', href: `${ROOT_PATH}/subjects/chemistry/stoichiometry` },
+      { subject: 'Chemistry', id: 'C7', title: 'Acids, Bases and pH', tag: 'Syllabus', href: `${ROOT_PATH}/subjects/chemistry/acids-bases-and-ph` },
+      { subject: 'Chemistry', id: 'C8', title: 'Energetics', tag: 'Syllabus', href: `${ROOT_PATH}/subjects/chemistry/energetics` },
+      { subject: 'Chemistry', id: 'C9', title: 'Kinetics', tag: 'Syllabus', href: `${ROOT_PATH}/subjects/chemistry/kinetics` },
+      { subject: 'Chemistry', id: 'C10', title: 'Chemical Equilibria', tag: 'Syllabus', href: `${ROOT_PATH}/subjects/chemistry/chemical-equilibria` },
+      { subject: 'Chemistry', id: 'C11', title: 'Redox Reactions', tag: 'Syllabus', href: `${ROOT_PATH}/subjects/chemistry/redox-reactions` },
+      { subject: 'Chemistry', id: 'C12', title: 'Electrochemistry', tag: 'Syllabus', href: `${ROOT_PATH}/subjects/chemistry/electrochemistry` },
+      { subject: 'Chemistry', id: 'C13', title: 'Organic Chemistry', tag: 'Syllabus', href: `${ROOT_PATH}/subjects/chemistry/organic-chemistry` },
+      { subject: 'Chemistry', id: 'C14', title: 'Industrial Chemistry', tag: 'Syllabus', href: `${ROOT_PATH}/subjects/chemistry/industrial-chemistry` },
+      { subject: 'Chemistry', id: 'C15', title: 'Environmental Chemistry', tag: 'Syllabus', href: `${ROOT_PATH}/subjects/chemistry/environmental-chemistry` },
+    ];
+
+    menuButton.addEventListener('click', () => {
+      quicksearchOverlay.classList.add('active');
+      setTimeout(() => quicksearchInput.focus(), 100);
+      const modalBody = document.querySelector('.quicksearch-modal-body');
+      quicksearchResults.innerHTML = '<div class="quicksearch-empty">No results found</div>';
+      modalBody.classList.add('has-results');
+    });
+
+    quicksearchOverlay.addEventListener('click', (e) => {
+      if (e.target === quicksearchOverlay) {
+        closeSearch();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && quicksearchOverlay.classList.contains('active')) {
+        closeSearch();
+      }
+    });
+
+    function closeSearch() {
+      const modalBody = document.querySelector('.quicksearch-modal-body');
+      quicksearchOverlay.classList.remove('active');
+      quicksearchInput.value = '';
+      quicksearchResults.innerHTML = '';
+      modalBody.classList.remove('has-results');
+    }
+
+    quicksearchInput.addEventListener('input', (e) => {
+      performSearch(e.target.value);
+    });
+
+    function performSearch(query) {
+      const searchTerm = query.toLowerCase().trim();
+      const modalBody = document.querySelector('.quicksearch-modal-body');
+      
+      if (!searchTerm) {
+        quicksearchResults.style.opacity = '0';
+        quicksearchResults.style.transform = 'translateY(-4px)';
+        setTimeout(() => {
+          quicksearchResults.innerHTML = '<div class="quicksearch-empty">No results found</div>';
+          modalBody.classList.add('has-results');
+          setTimeout(() => {
+            quicksearchResults.style.opacity = '1';
+            quicksearchResults.style.transform = 'translateY(0)';
+          }, 20);
+        }, 150);
+        return;
+      }
+
+      const results = allTopics.filter(topic => {
+        return topic.title.toLowerCase().includes(searchTerm) ||
+               topic.id.toLowerCase().includes(searchTerm) ||
+               topic.subject.toLowerCase().includes(searchTerm);
+      });
+
+      renderResults(results.slice(0, 10));
+    }
+
+    function renderResults(results) {
+      const modalBody = document.querySelector('.quicksearch-modal-body');
+      
+      // Fade out
+      quicksearchResults.style.opacity = '0';
+      quicksearchResults.style.transform = 'translateY(-4px)';
+      
+      setTimeout(() => {
+        if (results.length === 0) {
+          quicksearchResults.innerHTML = '<div class="quicksearch-empty">No results found</div>';
+          modalBody.classList.add('has-results');
+        } else {
+          quicksearchResults.innerHTML = results.map(result => `
+            <a href="${result.href}" class="quicksearch-item">
+              <div class="quicksearch-icon">
+                <i class="fa-solid fa-align-left"></i>
+              </div>
+              <div class="quicksearch-content">
+                <div class="quicksearch-title">${result.subject}</div>
+                <div class="quicksearch-subtitle">${result.id}: ${result.title}</div>
+              </div>
+              <div class="quicksearch-tag">${result.tag}</div>
+            </a>
+          `).join('');
+          
+          modalBody.classList.add('has-results');
+        }
+        
+        // Fade in
+        setTimeout(() => {
+          quicksearchResults.style.opacity = '1';
+          quicksearchResults.style.transform = 'translateY(0)';
+        }, 20);
+      }, 150);
+    }
+  }
+
+  function syncTopbarAvatar(profile, user){
+    const topbarAvatar = document.getElementById('topbarAvatar');
+    if (!topbarAvatar) return;
+    const username = profile.username || user.displayName || 'User';
+    const avatar = profile.avatarUrl || user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(username)}&length=1`;
+    topbarAvatar.src = avatar;
+    topbarAvatar.alt = `${username} avatar`;
+  }
+
   // Add this constant after firebaseConfig in BOTH files:
 // In both home.html and chemistry.html, update the defaultSubjectProgress:
 const defaultSubjectProgress = {
@@ -537,11 +1138,31 @@ const defaultSubjectProgress = {
         C6: 0, C7: 0, C8: 0, C9: 0, C10: 0,
         C11: 0, C12: 0, C13: 0, C14: 0, C15: 0
       }
+    },
+    biology: {
+      overall: 0,
+      topics: {
+        C1: 0, C2: 0, C3: 0, C4: 0, C5: 0,
+        C6: 0, C7: 0, C8: 0, C9: 0, C10: 0,
+        C11: 0, C12: 0, C13: 0, C14: 0, C15: 0,
+        C16: 0, C17: 0, C18: 0, C19: 0, C20: 0,
+        C21: 0
+      }
+    },
+    physics: {
+      overall: 0,
+      topics: {
+        P1: 0, P2: 0, P3: 0, P4: 0, P5: 0, P6: 0,
+        P7: 0, P8: 0, P9: 0, P10: 0, P11: 0, P12: 0
+      }
     }
   }
 };
 
   function renderUser(profile, user){
+    latestProfile = profile;
+    latestAuthUser = user;
+
     const sbNameEl = sbMount.querySelector('#sidebarUsername');
     const sbBrandImg = sbMount.querySelector('#sidebarUserAvatar');
     const sbFootImg  = sbMount.querySelector('#sidebarUserAvatarSmall');
@@ -561,6 +1182,8 @@ const defaultSubjectProgress = {
     if (xpVal) xpVal.textContent = `${profile.stats?.xp ?? 0}XP`;
     if (coinVal) coinVal.textContent = profile.stats?.coins ?? 0;
     if (streakCount) streakCount.textContent = `${profile.stats?.streak ?? 0}-day streak`;
+
+    syncTopbarAvatar(profile, user);
   }
 
   function triggerStreakAnimation(isFrozenToday){
@@ -733,7 +1356,7 @@ onAuthStateChanged(auth, async (user) => {
   }
 
   // Initialize progress for existing users
-  if (!profile.subjectProgress?.subjects?.chemistry) {
+  if (!profile.subjectProgress?.subjects?.[currentSubject]) {
     await updateDoc(ref, {
       subjectProgress: defaultSubjectProgress,
       updatedAt: serverTimestamp()
@@ -751,11 +1374,20 @@ onAuthStateChanged(auth, async (user) => {
 
   renderUser(profile, user);
   
-  // Hide loading overlay
+  // Hide loading overlay with smooth fade
   const loadingOverlay = document.getElementById('loading-overlay');
   if (loadingOverlay) {
-    loadingOverlay.classList.add('hidden');
+    setTimeout(() => {
+      loadingOverlay.classList.add('hidden');
+    }, 300);
   }
+  
+  // Smooth fade-in for the page content
+  window.addEventListener('load', () => {
+    requestAnimationFrame(() => {
+      document.body.classList.add('loaded');
+    });
+  });
   
   // Ensure DOM is ready before initializing streak
   setTimeout(() => {
@@ -787,22 +1419,132 @@ onAuthStateChanged(auth, async (user) => {
         { id: "C14", title: "Industrial Chemistry", icon: "fa-solid fa-industry" },
         { id: "C15", title: "Environmental Chemistry", icon: "fa-solid fa-earth-europe" }
       ]
+    },
+    biology: {
+      title: "Biology: The Study of Life",
+      subtitle: "Biology explores living organisms and how life works. You will study cells, transport, respiration, coordination, inheritance, and ecosystems, linking these ideas to health and the natural world.",
+      iconColor: "#00CBB5",
+      topics: [
+        { id: "C1", title: "Characteristics and Classification of Living Organisms", icon: "fa-solid fa-dna" },
+        { id: "C2", title: "Organisation of the Organism", icon: "fa-solid fa-layer-group" },
+        { id: "C3", title: "Movement Into and Out of Cells", icon: "fa-solid fa-arrows-left-right" },
+        { id: "C4", title: "Biological Molecules", icon: "fa-solid fa-atom" },
+        { id: "C5", title: "Enzymes", icon: "fa-solid fa-bolt" },
+        { id: "C6", title: "Plant Nutrition", icon: "fa-solid fa-seedling" },
+        { id: "C7", title: "Human Nutrition", icon: "fa-solid fa-utensils" },
+        { id: "C8", title: "Transport in Plants", icon: "fa-solid fa-leaf" },
+        { id: "C9", title: "Transport in Animals", icon: "fa-solid fa-heart-pulse" },
+        { id: "C10", title: "Diseases and Immunity", icon: "fa-solid fa-shield-virus" },
+        { id: "C11", title: "Gas Exchange in Humans", icon: "fa-solid fa-lungs" },
+        { id: "C12", title: "Respiration", icon: "fa-solid fa-fire" },
+        { id: "C13", title: "Excretion in Humans", icon: "fa-solid fa-toilet" },
+        { id: "C14", title: "Coordination and Response", icon: "fa-solid fa-brain" },
+        { id: "C15", title: "Drugs", icon: "fa-solid fa-pills" },
+        { id: "C16", title: "Reproduction", icon: "fa-solid fa-baby" },
+        { id: "C17", title: "Inheritance", icon: "fa-solid fa-dna" },
+        { id: "C18", title: "Variation and Selection", icon: "fa-solid fa-chart-line" },
+        { id: "C19", title: "Organisms and Their Environment", icon: "fa-solid fa-earth-europe" },
+        { id: "C20", title: "Human Influences on Ecosystems", icon: "fa-solid fa-industry" },
+        { id: "C21", title: "Biotechnology and Genetic Modification", icon: "fa-solid fa-microscope" }
+      ]
+    },
+    physics: {
+      title: "Physics: Understanding the Physical World",
+      subtitle: "Physics explores forces, motion, energy, waves, electricity, and modern physics. You will use models and experiments to explain how the universe behaves.",
+      iconColor: "#FF6895",
+      topics: [
+        { id: "P1", title: "Measurements and Units", icon: "fa-solid fa-ruler" },
+        { id: "P2", title: "Motion", icon: "fa-solid fa-shoe-prints" },
+        { id: "P3", title: "Forces", icon: "fa-solid fa-hand-rock" },
+        { id: "P4", title: "Energy", icon: "fa-solid fa-bolt" },
+        { id: "P5", title: "Work, Power and Efficiency", icon: "fa-solid fa-cogs" },
+        { id: "P6", title: "Thermal Physics", icon: "fa-solid fa-temperature-half" },
+        { id: "P7", title: "Waves", icon: "fa-solid fa-water" },
+        { id: "P8", title: "Light", icon: "fa-solid fa-lightbulb" },
+        { id: "P9", title: "Electricity", icon: "fa-solid fa-plug" },
+        { id: "P10", title: "Magnetism and Electromagnetism", icon: "fa-solid fa-magnet" },
+        { id: "P11", title: "Atomic Physics", icon: "fa-solid fa-atom" },
+        { id: "P12", title: "Space Physics", icon: "fa-solid fa-star" }
+      ]
     }
   };
 
+  // Map topic IDs to slugs for fetching Firestore data
+  const topicIdToSlugBySubject = {
+    chemistry: {
+      C1: 'states-of-matter',
+      C2: 'atomic-structure',
+      C3: 'the-periodic-table',
+      C4: 'chemical-bonding',
+      C5: 'chemical-formulae-and-equations',
+      C6: 'stoichiometry',
+      C7: 'acids-bases-and-ph',
+      C8: 'energetics',
+      C9: 'kinetics',
+      C10: 'chemical-equilibria',
+      C11: 'redox-reactions',
+      C12: 'electrochemistry',
+      C13: 'organic-chemistry',
+      C14: 'industrial-chemistry',
+      C15: 'environmental-chemistry'
+    },
+    biology: {
+      C1: 'characteristics-and-classification-of-living-organisms',
+      C2: 'organisation-of-the-organism',
+      C3: 'movement-into-and-out-of-cells',
+      C4: 'biological-molecules',
+      C5: 'enzymes',
+      C6: 'plant-nutrition',
+      C7: 'human-nutrition',
+      C8: 'transport-in-plants',
+      C9: 'transport-in-animals',
+      C10: 'diseases-and-immunity',
+      C11: 'gas-exchange-in-humans',
+      C12: 'respiration',
+      C13: 'excretion-in-humans',
+      C14: 'coordination-and-response',
+      C15: 'drugs',
+      C16: 'reproduction',
+      C17: 'inheritance',
+      C18: 'variation-and-selection',
+      C19: 'organisms-and-their-environment',
+      C20: 'human-influences-on-ecosystems',
+      C21: 'biotechnology-and-genetic-modification'
+    },
+    physics: {
+      P1: 'measurements-and-units',
+      P2: 'motion',
+      P3: 'forces',
+      P4: 'energy',
+      P5: 'work-power-and-efficiency',
+      P6: 'thermal-physics',
+      P7: 'waves',
+      P8: 'light',
+      P9: 'electricity',
+      P10: 'magnetism-and-electromagnetism',
+      P11: 'atomic-physics',
+      P12: 'space-physics'
+    }
+  };
+  const topicIdToSlug = topicIdToSlugBySubject[currentSubject] || topicIdToSlugBySubject.chemistry;
+  const activeSubjectData = subjectData[currentSubject] || subjectData.chemistry;
+
   // Get progress data from user profile
-  const chemProgressData = profile.subjectProgress?.subjects?.chemistry || defaultSubjectProgress.subjects.chemistry;
+  const subjectProgressData = profile.subjectProgress?.subjects?.[currentSubject] || defaultSubjectProgress.subjects[currentSubject] || defaultSubjectProgress.subjects.chemistry;
 
   // Populate header
-  document.getElementById('subjectTitle').textContent = subjectData.chemistry.title;
-  document.getElementById('subjectSubtitle').textContent = subjectData.chemistry.subtitle;
+  document.getElementById('subjectTitle').textContent = activeSubjectData.title;
+  document.getElementById('subjectSubtitle').textContent = activeSubjectData.subtitle;
 
   const listEl = document.getElementById('topicList');
   const searchEl = document.getElementById('topicSearch');
   const sortBtn = document.getElementById('topicSort');
 
   let sortAsc = true;
-  let filtered = subjectData.chemistry.topics.slice();
+  let filtered = activeSubjectData.topics.slice();
+  
+  // Sort by ID ascending initially (C1-C15)
+  filtered = sortTopicsByIdAsc(filtered);
 
   function pctText(val) {
     if (val === null || val === undefined || isNaN(val)) return '0%';
@@ -813,6 +1555,14 @@ onAuthStateChanged(auth, async (user) => {
   function pctWidth(val) {
     if (val === null || val === undefined || isNaN(val)) return 0;
     return Math.round((val || 0) * 100);
+  }
+
+  function slugifyTopicTitle(title) {
+    return String(title || '')
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
   }
 
   function sortTopicsByIdAsc(topics) {
@@ -832,10 +1582,39 @@ onAuthStateChanged(auth, async (user) => {
   }
 
   function updateOverallProgress() {
-    const topicValues = Object.values(chemProgressData.topics);
+    const topicValues = Object.values(subjectProgressData.topics);
     const overallProgress = topicValues.reduce((sum, val) => sum + val, 0) / topicValues.length;
-    console.log(`Chemistry Progress: ${Math.round(overallProgress * 100)}%`);
+    console.log(`${currentSubject} Progress: ${Math.round(overallProgress * 100)}%`);
     // You could update a progress indicator in the header here
+  }
+
+  async function getTopicProgress(topicId) {
+    const user = auth.currentUser;
+    if (!user) return 0;
+    
+    try {
+      const topicSlug = topicIdToSlug[topicId];
+      if (!topicSlug) return 0;
+      
+      // Get total questions for this topic
+      const topicData = TOPIC_VALUES[topicSlug];
+      const totalQuestions = topicData?.questions?.length || 0;
+      
+      if (totalQuestions === 0) return 0;
+      
+      // Get correct answers from Firestore
+      const docRef = doc(db, 'users', user.uid, 'topics', topicSlug);
+      const snap = await getDoc(docRef);
+      const data = snap.exists() ? snap.data() : {};
+      const correctAnswers = data.correctAnswers || [];
+      
+      // Calculate progress: (correct / total) * 100 as a decimal (0-1)
+      const progress = correctAnswers.length / totalQuestions;
+      return Math.min(progress, 1); // Cap at 100%
+    } catch (error) {
+      console.error('Error getting topic progress:', error);
+      return 0;
+    }
   }
 
   async function updateTopicProgress(topicId, progress) {
@@ -851,10 +1630,10 @@ onAuthStateChanged(auth, async (user) => {
       ...userData.subjectProgress,
       subjects: {
         ...userData.subjectProgress.subjects,
-        chemistry: {
-          ...userData.subjectProgress.subjects.chemistry,
+        [currentSubject]: {
+          ...userData.subjectProgress.subjects[currentSubject],
           topics: {
-            ...userData.subjectProgress.subjects.chemistry.topics,
+            ...userData.subjectProgress.subjects[currentSubject].topics,
             [topicId]: Math.min(1, progress) // Cap at 100%
           }
         }
@@ -862,9 +1641,9 @@ onAuthStateChanged(auth, async (user) => {
     };
 
     // Calculate new overall progress
-    const topicValues = Object.values(updatedProgress.subjects.chemistry.topics);
+    const topicValues = Object.values(updatedProgress.subjects[currentSubject].topics);
     const overallProgress = topicValues.reduce((sum, val) => sum + val, 0) / topicValues.length;
-    updatedProgress.subjects.chemistry.overall = overallProgress;
+    updatedProgress.subjects[currentSubject].overall = overallProgress;
 
     // Save to Firestore
     await updateDoc(ref, {
@@ -873,14 +1652,16 @@ onAuthStateChanged(auth, async (user) => {
     });
 
     // Update local progress data
-    Object.assign(chemProgressData, updatedProgress.subjects.chemistry);
+    Object.assign(subjectProgressData, updatedProgress.subjects[currentSubject]);
     updateOverallProgress();
   }
 
 function render(items) {
   listEl.innerHTML = '';
-  items.forEach((topic, idx) => {
-    const topicProgress = chemProgressData.topics?.[topic.id] ?? 0;
+  
+  // Process all items without async to maintain order
+  Promise.all(items.map(async (topic, idx) => {
+    const topicProgress = await getTopicProgress(topic.id);
     const pct = pctWidth(topicProgress);
     const pctLabel = pctText(topicProgress);
 
@@ -889,11 +1670,11 @@ function render(items) {
     card.style.setProperty('--slide-idx', idx);
 
     card.innerHTML = `
-      <div class="topic-icon" style="background:${subjectData.chemistry.iconColor}">
+      <div class="topic-icon" style="background:${activeSubjectData.iconColor}">
         <i class="${topic.icon}"></i>
       </div>
       <div class="topic-body">
-        <h2 class="topic-title">${topic.title}</h2>
+        <h2 class="topic-title">${topic.id} - ${topic.title}</h2>
         <div class="topic-progress">
           <div class="bar-rail">
             <div class="bar-fill" style="--pct:${pct}%; width:${pct}%"></div>
@@ -903,13 +1684,28 @@ function render(items) {
       </div>
       <button class="topic-cta" data-topic-id="${topic.id}">Start</button>
     `;
-    listEl.appendChild(card);
-
-    // Add click handler to increment progress for demonstration
-    card.querySelector('.topic-cta').addEventListener('click', async () => {
-      const newProgress = Math.min(1, topicProgress + 0.1); // increase by 10% for demo
-      await updateTopicProgress(topic.id, newProgress);
-      render(filtered); // re-render with updated progress
+    
+    return { card, topic };
+  })).then(results => {
+    // Append all cards in the correct order
+    results.forEach(({ card }) => {
+      listEl.appendChild(card);
+    });
+    
+    // Add event listeners after all cards are rendered
+    results.forEach(({ card, topic }) => {
+      card.querySelector('.topic-cta').addEventListener('click', () => {
+        const topicSlug = slugifyTopicTitle(topic.title);
+        console.log('Navigating to topic:', topicSlug);
+        const loadingOverlay = document.getElementById('loading-overlay');
+        if (loadingOverlay) {
+          loadingOverlay.classList.remove('hidden');
+          loadingOverlay.classList.add('show');
+        }
+        setTimeout(() => {
+          window.location.href = `${ROOT_PATH}/subjects/${currentSubject}?subject=${currentSubject}&topic=${encodeURIComponent(topicSlug)}`;
+        }, 800);
+      });
     });
   });
 }
@@ -920,14 +1716,22 @@ render(filtered);
 // Optional: add search filter
 searchEl.addEventListener('input', () => {
   const val = searchEl.value.toLowerCase();
-  filtered = subjectData.chemistry.topics.filter(t => t.title.toLowerCase().includes(val));
+  filtered = activeSubjectData.topics.filter(t => t.title.toLowerCase().includes(val));
   render(filtered);
 });
 
 // Optional: add sort toggle
 sortBtn.addEventListener('click', () => {
   sortAsc = !sortAsc;
-  filtered.sort(sortAsc ? sortTopicsByIdAsc : sortTopicsByIdDesc);
+  filtered = filtered.sort(sortAsc ? (a, b) => {
+    const numA = parseInt(a.id.replace(/\D/g, ''), 10);
+    const numB = parseInt(b.id.replace(/\D/g, ''), 10);
+    return numA - numB;
+  } : (a, b) => {
+    const numA = parseInt(a.id.replace(/\D/g, ''), 10);
+    const numB = parseInt(b.id.replace(/\D/g, ''), 10);
+    return numB - numA;
+  });
   render(filtered);
 });
 
@@ -1052,6 +1856,38 @@ sortBtn.addEventListener('click', () => {
 
     renderPoll(pollData);
   })();
+</script>
+<div id="page-loading-bar"></div>
+<script>
+  window.addEventListener('load', () => {
+    requestAnimationFrame(() => {
+      document.body.classList.add('loaded');
+    });
+  });
+
+  // Smooth navigation with loading bar
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    
+    const href = link.getAttribute('href');
+    // Only intercept internal links (relative URLs)
+    if (!href || href.startsWith('#') || href.startsWith('http://') || href.startsWith('https://') || href.startsWith('mailto:')) return;
+    
+    e.preventDefault();
+    
+    // Show loading bar immediately
+    const loadingBar = document.getElementById('page-loading-bar');
+    if (loadingBar) {
+      document.body.classList.remove('loaded');
+      loadingBar.style.display = 'block';
+    }
+    
+    // Small delay to ensure bar is visible, then navigate
+    setTimeout(() => {
+      window.location.href = href;
+    }, 50);
+  });
 </script>
 </body>
 </html>
