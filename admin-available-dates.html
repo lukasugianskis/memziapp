@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin: Manage Available Dates</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css" />
+  <style>
+    :root {
+      --font-sans: 'Sora', ui-sans-serif, system-ui, sans-serif;
+      --color-black: #000;
+      --color-white: #fff;
+      --background: #fffdf5;
+      --primary: #FFD93D;
+      --accent: #4DA6FF;
+      --deal: #FF4D4D;
+      --success: #6bcb77;
+      --radius-xl: .75rem;
+      --shadow: 4px 4px #000;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--color-black);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      margin: 0;
+      position: relative;
+      overscroll-behavior: contain;
+    }
+
+    body:before {
+      content: "";
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(#000 1.2px, #0000 1.2px);
+      background-size: 24px 24px;
+      position: fixed;
+      inset: 0;
+      -webkit-mask-image: linear-gradient(90deg,#000 0% 15%,#0000001f 30% 70%,#000 85% 100%);
+      mask-image: linear-gradient(90deg,#000 0% 15%,#0000001f 30% 70%,#000 85% 100%);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      width: 100%;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 4px 4px #000;
+      border: 3px solid #000;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    h1, h2 {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      margin: 0 0 1.5rem 0;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #666;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .input-group {
+      margin-bottom: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+      color: #222;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    input[type="time"] {
+      width: 100%;
+      padding: 0.75em 1em;
+      border: 3px solid #000;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      background: #fff;
+      color: #000;
+      box-sizing: border-box;
+      box-shadow: 2px 2px #000;
+      transition: all 0.15s;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    input[type="date"]:focus,
+    input[type="time"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 2px 2px var(--accent);
+    }
+
+    button {
+      background: var(--primary);
+      color: var(--color-black);
+      font-weight: 700;
+      border: 3px solid #000;
+      border-radius: 12px;
+      padding: 0.75em 1.5em;
+      font-size: 1rem;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      box-shadow: 3px 3px #000;
+      transition: all 0.13s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 4px 4px #000;
+      background: #ffe066;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-delete {
+      background: var(--deal);
+      color: #fff;
+      padding: 0.5em 1em;
+      font-size: 0.9rem;
+    }
+
+    .btn-delete:hover:not(:disabled) {
+      background: #e13030;
+    }
+
+    .btn-small {
+      padding: 0.4em 0.8em;
+      font-size: 0.85rem;
+    }
+
+    .logout-btn {
+      float: right;
+      background: #999;
+      color: #fff;
+      padding: 0.5em 1em;
+      font-size: 0.85rem;
+      margin-top: -1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .logout-btn:hover {
+      background: #777;
+    }
+
+    #loginBox {
+      margin-top: 5rem;
+    }
+
+    #adminBox {
+      display: none;
+    }
+
+    .form-section {
+      background: #f9f9f9;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border: 2px solid #eee;
+    }
+
+    .form-section h3 {
+      font-size: 1.1rem;
+      margin: 0 0 1rem 0;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+    }
+
+    .add-time-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .add-time-row input {
+      flex: 1;
+    }
+
+    .add-time-row button {
+      flex-shrink: 0;
+    }
+
+    .times-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      min-height: 32px;
+      align-content: flex-start;
+    }
+
+    .time-chip {
+      background: var(--primary);
+      color: #000;
+      border-radius: 8px;
+      padding: 0.4em 0.8em;
+      font-size: 0.9rem;
+      border: 2px solid #000;
+      box-shadow: 2px 2px #000;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .time-chip button {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: none;
+      color: #000;
+      line-height: 1;
+    }
+
+    .time-chip button:hover {
+      transform: scale(1.2);
+    }
+
+    .dates-list {
+      margin: 1.5rem 0;
+    }
+
+    .date-item {
+      background: #f9f9f9;
+      border-radius: 12px;
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+      border: 2px solid #eee;
+      transition: all 0.15s;
+    }
+
+    .date-item:hover {
+      border-color: var(--primary);
+      box-shadow: 2px 2px var(--primary);
+    }
+
+    .date-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 2px solid #eee;
+    }
+
+    .date-header b {
+      font-size: 1.1rem;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .save-msg {
+      color: var(--success);
+      text-align: center;
+      margin: 1rem 0;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      padding: 1rem;
+      background: #f0f9f5;
+      border-radius: 8px;
+      border-left: 4px solid var(--success);
+      display: none;
+    }
+
+    .error-msg {
+      color: var(--deal);
+      text-align: center;
+      margin: 1rem 0;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      padding: 1rem;
+      background: #ffe6e6;
+      border-radius: 8px;
+      border-left: 4px solid var(--deal);
+      display: none;
+    }
+
+    #outputCode {
+      width: 100%;
+      padding: 1rem;
+      border: 3px solid #000;
+      border-radius: 12px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      background: #f5f5f5;
+      box-shadow: 2px 2px #000;
+      resize: vertical;
+      display: none;
+      min-height: 100px;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .button-group button {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 1.5rem;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      h2 {
+        font-size: 1.2rem;
+      }
+
+      input, button {
+        font-size: 16px;
+      }
+
+      .date-item {
+        padding: 1rem;
+      }
+
+      .date-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+
+      .btn-row {
+        width: 100%;
+      }
+
+      .btn-row button {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Login Card -->
+  <div class="container">
+    <div class="card" id="loginBox">
+      <h1>🔐 Admin</h1>
+      <div class="subtitle">Manage available dates for tutoring sessions</div>
+      <form id="loginForm">
+        <div class="input-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="admin" required autocomplete="username">
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+        <button type="submit" style="width: 100%; justify-content: center;">
+          <i class="hgi hgi-stroke hgi-login-03" style="font-size: 1.1em;"></i>
+          Login
+        </button>
+      </form>
+      <div class="error-msg" id="loginError">❌ Invalid username or password</div>
+    </div>
+
+    <!-- Admin Panel Card -->
+    <div class="card" id="adminBox">
+      <button class="logout-btn" id="logoutBtn"><i class="hgi hgi-stroke hgi-logout-02"></i> Logout</button>
+      
+      <h1>📅 Manage Dates</h1>
+      
+      <!-- Add New Date Section -->
+      <div class="form-section">
+        <h3>➕ Add New Date</h3>
+        <form id="addDateForm">
+          <div class="input-group">
+            <label for="newDate">Select Date</label>
+            <input type="date" id="newDate" required>
+          </div>
+          
+          <div class="input-group">
+            <label>Add Times</label>
+            <div class="add-time-row">
+              <input type="time" id="newTime" step="900">
+              <button type="button" id="addTimeBtn">Add Time</button>
+            </div>
+          </div>
+
+          <div class="times-list" id="newTimesList"></div>
+          
+          <button type="submit" style="width: 100%; justify-content: center;">
+            <i class="hgi hgi-stroke hgi-check-circle"></i>
+            Add Date & Times
+          </button>
+        </form>
+      </div>
+
+      <div class="save-msg" id="saveMsg">✅ Saved successfully! Changes are now live.</div>
+      <div class="error-msg" id="errorMsg"></div>
+
+      <!-- Existing Dates Section -->
+      <div>
+        <h2>📌 Your Dates</h2>
+        <div class="dates-list" id="datesList"></div>
+      </div>
+
+      <button id="saveBtn" style="width: 100%; justify-content: center; margin-top: 1rem;">
+        <i class="hgi hgi-stroke hgi-save-01"></i>
+        Save All Changes
+      </button>
+
+      <textarea id="outputCode" placeholder="Generated code will appear here..."></textarea>
+    </div>
+  </div>
+
+  <script>
+    // --- Login Logic ---
+    const loginForm = document.getElementById('loginForm');
+    const loginBox = document.getElementById('loginBox');
+    const adminBox = document.getElementById('adminBox');
+    const loginError = document.getElementById('loginError');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    loginForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value;
+      
+      if(user === 'admin' && pass === 'admin123') {
+        loginBox.style.display = 'none';
+        adminBox.style.display = 'block';
+        loginError.style.display = 'none';
+        loadDates();
+        document.getElementById('username').value = '';
+        document.getElementById('password').value = '';
+      } else {
+        loginError.style.display = 'block';
+        document.getElementById('password').value = '';
+      }
+    });
+
+    logoutBtn.addEventListener('click', function() {
+      adminBox.style.display = 'none';
+      loginBox.style.display = 'block';
+      loginForm.reset();
+    });
+
+    // --- Dates & Times Logic ---
+    let availableDates = {};
+
+    async function fetchDates() {
+      try {
+        const res = await fetch('/api/available-dates');
+        if (res.ok) {
+          availableDates = await res.json();
+          renderDatesList();
+          renderOutputCode();
+        }
+      } catch (e) {
+        console.error('Failed to fetch dates:', e);
+        showError('Failed to load dates from server');
+      }
+    }
+
+    async function updateDatesOnServer() {
+      try {
+        const res = await fetch('/api/available-dates', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ dates: availableDates, password: 'admin123' })
+        });
+        if (!res.ok) {
+          showError('Failed to save changes!');
+        }
+      } catch (e) {
+        console.error('Failed to save dates:', e);
+        showError('Error: ' + e.message);
+      }
+    }
+
+    function loadDates() {
+      fetchDates();
+    }
+
+    function showError(msg) {
+      const errorMsg = document.getElementById('errorMsg');
+      errorMsg.textContent = '⚠️ ' + msg;
+      errorMsg.style.display = 'block';
+      setTimeout(() => { errorMsg.style.display = 'none'; }, 5000);
+    }
+
+    // --- Add Date & Times ---
+    const addDateForm = document.getElementById('addDateForm');
+    const newDate = document.getElementById('newDate');
+    const newTime = document.getElementById('newTime');
+    const addTimeBtn = document.getElementById('addTimeBtn');
+    const newTimesList = document.getElementById('newTimesList');
+    let newTimes = [];
+
+    addTimeBtn.addEventListener('click', function() {
+      if(newTime.value && !newTimes.includes(newTime.value)) {
+        newTimes.push(newTime.value);
+        newTimes.sort();
+        renderNewTimes();
+        newTime.value = '';
+      }
+    });
+
+    function renderNewTimes() {
+      newTimesList.innerHTML = '';
+      newTimes.forEach(function(t, idx) {
+        const chip = document.createElement('span');
+        chip.className = 'time-chip';
+        chip.innerHTML = `${t} <button type="button">×</button>`;
+        chip.querySelector('button').onclick = function() {
+          newTimes.splice(idx, 1);
+          renderNewTimes();
+        };
+        newTimesList.appendChild(chip);
+      });
+    }
+
+    addDateForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      if(newDate.value && newTimes.length > 0) {
+        availableDates[newDate.value] = [...newTimes];
+        newDate.value = '';
+        newTimes = [];
+        renderNewTimes();
+        await updateDatesOnServer();
+        loadDates();
+      }
+    });
+
+    // --- Render Dates List ---
+    const datesList = document.getElementById('datesList');
+    
+    function renderDatesList() {
+      datesList.innerHTML = '';
+      const sortedDates = Object.keys(availableDates).sort();
+      
+      if(sortedDates.length === 0) {
+        datesList.innerHTML = '<p style="text-align:center;color:#999;">No dates added yet. Add one above!</p>';
+        return;
+      }
+
+      sortedDates.forEach(function(dateStr) {
+        const item = document.createElement('div');
+        item.className = 'date-item';
+
+        const header = document.createElement('div');
+        header.className = 'date-header';
+        const dateDisplay = new Date(dateStr).toLocaleDateString('en-US', { 
+          weekday: 'short', 
+          month: 'short', 
+          day: 'numeric' 
+        });
+        header.innerHTML = `<b>${dateStr} (${dateDisplay})</b>`;
+        const deleteBtn = document.createElement('button');
+        deleteBtn.className = 'btn-delete btn-small';
+        deleteBtn.textContent = '🗑️ Delete';
+        deleteBtn.type = 'button';
+        deleteBtn.onclick = async function() {
+          if(confirm('Delete this date and all its times?')) {
+            delete availableDates[dateStr];
+            await updateDatesOnServer();
+            loadDates();
+          }
+        };
+        header.appendChild(deleteBtn);
+        item.appendChild(header);
+
+        const timesRow = document.createElement('div');
+        timesRow.className = 'times-list';
+        availableDates[dateStr].forEach(function(time, idx) {
+          const chip = document.createElement('span');
+          chip.className = 'time-chip';
+          chip.innerHTML = `${time} <button type="button">×</button>`;
+          chip.querySelector('button').onclick = async function() {
+            availableDates[dateStr].splice(idx, 1);
+            if(availableDates[dateStr].length === 0) delete availableDates[dateStr];
+            await updateDatesOnServer();
+            loadDates();
+          };
+          timesRow.appendChild(chip);
+        });
+        item.appendChild(timesRow);
+
+        const addTimeRow = document.createElement('div');
+        addTimeRow.className = 'add-time-row';
+        const timeInput = document.createElement('input');
+        timeInput.type = 'time';
+        timeInput.step = '900';
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.textContent = '+ Add Time';
+        addBtn.onclick = async function() {
+          if(timeInput.value && !availableDates[dateStr].includes(timeInput.value)) {
+            availableDates[dateStr].push(timeInput.value);
+            availableDates[dateStr].sort();
+            await updateDatesOnServer();
+            loadDates();
+          }
+        };
+        addTimeRow.appendChild(timeInput);
+        addTimeRow.appendChild(addBtn);
+        item.appendChild(addTimeRow);
+        datesList.appendChild(item);
+      });
+    }
+
+    // --- Save/Export ---
+    const saveBtn = document.getElementById('saveBtn');
+    const saveMsg = document.getElementById('saveMsg');
+    const outputCode = document.getElementById('outputCode');
+
+    function renderOutputCode() {
+      const code = `// available-dates.js\n// Auto-generated - managed by server\nwindow.AVAILABLE_DATES = ${JSON.stringify(availableDates, null, 2)};`;
+      outputCode.value = code;
+    }
+
+    saveBtn.addEventListener('click', async function() {
+      await updateDatesOnServer();
+      renderOutputCode();
+      outputCode.style.display = 'block';
+      saveMsg.style.display = 'block';
+      setTimeout(() => { saveMsg.style.display = 'none'; }, 4000);
+    });
+
+    // Load dates on page load
+    window.addEventListener('load', function() {
+      if(adminBox.style.display !== 'none') {
+        loadDates();
+      }
+    });
+  </script>
+</body>
+</html>

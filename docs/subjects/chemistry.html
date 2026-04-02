@@ -4,9 +4,9 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Memzi | Subject</title>
-  <link rel="icon" href="../images/favicon.ico" type="image/ico">
+  <link rel="icon" href="/docs/images/favicon.ico" type="image/ico">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="../loading.css">
+  <link rel="stylesheet" href="/docs/loading.css">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
   </style>
@@ -841,7 +841,7 @@
         <div class="streak-card">
           <div class="streak-body">
             <div class="streak-top">
-              <img class="streak-icon-img" src="../images/streak.png" alt="Streak flame icon">
+              <img class="streak-icon-img" src="/docs/images/streak.png" alt="Streak flame icon">
               <div><span class="streak-count">2-day streak</span></div>
             </div>
             <p class="streak-sub">Log today to keep the run alive.</p>
@@ -885,10 +885,10 @@
 <script>
   const __subjectParam = new URLSearchParams(window.location.search).get('subject') || 'chemistry';
   const __topicDataSrc = __subjectParam === 'biology'
-    ? './biology/questions-data-biology.js'
+    ? '/docs/subjects/biology/questions-data-biology.js'
     : __subjectParam === 'physics'
-      ? './physics/questions-data-physics.js'
-      : './chemistry/questions-data.js';
+      ? '/docs/subjects/physics/questions-data-physics.js'
+      : '/docs/subjects/chemistry/questions-data.js';
   document.write(`<script src="${__topicDataSrc}"><\/script>`);
 </script>
 
@@ -897,7 +897,7 @@
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
   import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
   import { getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp, arrayUnion } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
-  import UserDataCache from '../userDataCache.js';
+  import UserDataCache from '/docs/userDataCache.js';
 
   const firebaseConfig = {
     apiKey: "AIzaSyCCVCdehMJHuPCN_YblbANoY_wxplCZY6o",

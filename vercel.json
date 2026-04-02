@@ -1,16 +1,66 @@
 {
-  "trailingSlash": false,
-  "rewrites": [
+  "version": 2,
+  "builds": [
     {
-      "source": "/subjects/chemistry",
-      "destination": "/subjects/chemistry/index.html"
+      "src": "api/index.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "docs/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "*.html",
+      "use": "@vercel/static"
     }
   ],
-  "redirects": [
+  "routes": [
     {
-      "source": "/subjects/chemistry/",
-      "destination": "/subjects/chemistry",
-      "permanent": true
+      "src": "/api/(.*)",
+      "dest": "api/index.js",
+      "methods": ["GET", "POST", "PUT", "DELETE"]
+    },
+    {
+      "src": "/admin-available-dates.html",
+      "dest": "/admin-available-dates.html"
+    },
+    {
+      "src": "/hire-tutor.html",
+      "dest": "/hire-tutor.html"
+    },
+    {
+      "src": "/local.html",
+      "dest": "/local.html"
+    },
+    {
+      "src": "/tutor.html",
+      "dest": "/tutor.html"
+    },
+    {
+      "src": "/(.*\\.html)$",
+      "dest": "/$1"
+    },
+    {
+      "src": "/subjects/(.*)",
+      "dest": "/docs/subjects/$1"
+    },
+    {
+      "src": "/docs/(.*)",
+      "dest": "/docs/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "api/index.js"
     }
-  ]
+  ],
+  "env": {
+    "NODE_ENV": "production"
+  },
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 60,
+      "memory": 1024
+    }
+  },
+  "trailingSlash": false
 }

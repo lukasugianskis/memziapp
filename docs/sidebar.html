@@ -61,8 +61,8 @@
       align-items: center;
       justify-content: space-between;
       padding: 5px 15px 5px 5px;
-      margin-left: -2px;
-      margin-right: 4px;
+      margin-left: 0px;
+      margin-right: -5px;
       margin-bottom: 2px;
       border-radius: 16px;
       background: #f5f5f5;
@@ -164,8 +164,8 @@
       flex-direction: column;
       position: absolute;
       top: calc(100% + 2px);
-      left: -2px;
-      width: calc(100% - 2px);
+      left: 0px;
+      width: calc(100% - 0px);
       border-radius: 18px;
       background: #ffffff;
       overflow: hidden;
@@ -238,8 +238,8 @@
       margin-top: 0px;
     }
     .sb-link {
-      margin-left: -2px;
-      margin-right: 4px;
+      margin-left: 0px;
+      margin-right: 0px;
       display: flex;
       align-items: center;
       gap: 5px;
@@ -356,7 +356,7 @@
       align-items: center;
       justify-content: space-between;
       flex: 1;
-      gap: 14px;
+      gap: 25px;
       min-width: 0;
     }
 
@@ -398,12 +398,12 @@
 
     <!-- Navigation -->
 <nav class="sb-nav">
-  <a class="sb-link" data-route="home" href="home.html">
+  <a class="sb-link" data-route="home" href="/docs/home.html">
     <i class="hgi hgi-stroke hgi-dashboard-square-02 nav-icon" aria-hidden="true"></i>
     <span>Home</span>
   </a>
 
-  <a class="sb-link" data-route="practice" href="subjects.html">
+  <a class="sb-link" data-route="practice" href="/docs/subjects.html">
     <i class="hgi hgi-stroke hgi-library nav-icon" aria-hidden="true"></i>
     <span>Practice Zone</span>
   </a>
@@ -414,13 +414,13 @@
     <span class="sb-badge">New</span>
   </a>
 
-  <a class="sb-link" data-route="notes" href="notes.html">
+  <a class="sb-link" data-route="notes" href="/docs/notes.html">
     <i class="hgi hgi-stroke hgi-sticky-note-02 nav-icon" aria-hidden="true"></i>
     <span>Notes</span>
     <span class="sb-badge">New</span>
   </a>
 
-  <a class="sb-link" data-route="assessments" href="topics.html?subject=Biology">
+  <a class="sb-link" data-route="assessments" href="/docs/topics.html?subject=Biology">
     <i class="hgi hgi-stroke hgi-document-validation nav-icon" aria-hidden="true"></i>
     <span>Assessments</span>
   </a>
@@ -440,15 +440,15 @@
 
     <!-- Footer: User info dynamically loaded from Firebase -->
     <div class="sb-footer">
-      <a class="sb-link sb-footer-link upgrade-link" data-route="settings" href="settings.html">
+      <a class="sb-link sb-footer-link upgrade-link" data-route="settings" href="/docs/settings.html">
         <i class="fa-solid fa-circle-up nav-icon" aria-hidden="true"></i>
         <span>Upgrade</span>
       </a>
-      <a class="sb-link sb-footer-link" data-route="settings" href="settings.html">
+      <a class="sb-link sb-footer-link" data-route="settings" href="/docs/settings.html">
         <i class="hgi hgi-stroke hgi-settings-05 nav-icon" aria-hidden="true"></i>
         <span>More</span>
       </a>
-      <a class="username-row-link" href="settings.html">
+      <a class="username-row-link" href="/docs/settings.html">
         <img class="avatar" id="sidebarUserAvatarSmall" alt="Profile">
         <span class="user-text-and-icon">
           <span class="name" id="sidebarUsername">User</span>

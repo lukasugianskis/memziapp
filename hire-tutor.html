@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>memzi.app — Hire a Tutor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css" />
+
+    <style>
+      :root {
+        --font-sans: 'Sora', ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+        --color-black: #000;
+        --color-white: #fff;
+        --background: #fffdf5;
+        --primary: #FFD93D;
+        --accent: #4DA6FF;
+        --deal: #FF4D4D;
+        --success: #6bcb77;
+        --radius-xl: .75rem;
+        --shadow: 4px 4px #000;
+        --dot-size: 4px;
+      }
+      body {
+        background: var(--background);
+        color: var(--color-black);
+        font-family: var(--font-sans);
+        min-height: 100vh;
+        margin: 0;
+        position: relative;
+        overscroll-behavior: contain;
+      }
+      body:before {
+        content: "";
+        z-index: 0;
+        pointer-events: none;
+        background-image: radial-gradient(#000 1.2px, #0000 1.2px);
+        background-size: 24px 24px;
+        position: fixed;
+        inset: 0;
+        -webkit-mask-image: linear-gradient(90deg,#000 0% 15%,#0000001f 30% 70%,#000 85% 100%);
+        mask-image: linear-gradient(90deg,#000 0% 15%,#0000001f 30% 70%,#000 85% 100%);
+      }
+      .floating-shape {
+        transition: transform 0.18s cubic-bezier(.4,0,.2,1), box-shadow 0.18s cubic-bezier(.4,0,.2,1);
+        position: absolute;
+        z-index: 1;
+      }
+      .floating-shape:hover {
+        transform: scale(1.12) rotate(12deg);
+        box-shadow: 0 0 24px 6px rgba(0,0,0,0.18), 8px 8px #000;
+      }
+      .animate-float { animation: float 3s ease-in-out infinite; }
+      @keyframes float {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-18px); }
+        100% { transform: translateY(0); }
+      }
+      .shape-yellow {
+        top: 2rem; left: 2.5rem; width: 60px; height: 60px; background: var(--primary); border-radius: 2px; border: 3px solid #000; box-shadow: 4px 4px #000; transform: rotate(10deg);
+      }
+      .shape-red {
+        top: 20%; right: 4rem; width: 70px; height: 70px; background: var(--deal); border-radius: 50%; border: 3px solid #000; box-shadow: 8px 8px #000; transform: rotate(-8deg);
+        animation-delay: 1s;
+      }
+      .shape-blue {
+        bottom: 5rem; left: 5rem; width: 50px; height: 50px; background: var(--accent); border-radius: 2px; border: 3px solid #000; box-shadow: 4px 4px #000; transform: rotate(30deg);
+        animation-delay: 2s;
+      }
+      .form-outer {
+        z-index: 2;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+      .form-card {
+        background: transparent;
+        border-radius: var(--radius-xl);
+        max-width: 480px;
+        width: 100%;
+        margin: 2.5rem auto 0 auto;
+        padding: 2.5rem 2.2rem 2.2rem 2.2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.7rem;
+        position: relative;
+      }
+      .form-title {
+        font-size: 4rem;
+        font-weight: 900;
+        margin-bottom: -20px;
+        margin-top: -70px;
+        letter-spacing: -0.02em;
+        text-align: center;
+        font-family: var(--font-sans);
+      }
+      .form-subtitle {
+        color: #676663;
+        font-size: 1.13rem;
+        font-weight: 500;
+        text-align: center;
+        margin-bottom: 10px;
+        font-family: 'Inter', sans-serif;
+      }
+      .form-label {
+        font-weight: 600;
+        font-size: 16px;
+        text-align: left;
+        font-family: var(--font-sans);
+      }
+      .form-input, .form-select {
+        width: 100%;
+        font-size: 0.975rem;
+        font-family: 'Inter', sans-serif;
+        border: 3px solid #000;
+        box-shadow: 3px 3px #000;
+        border-radius: 16px;
+        padding: 0.65em 1em;
+        background: #fffdf5;
+        color: #000;
+        margin-bottom: 1.1em;
+        margin-top: 10px;
+        outline: none;
+        transition: border-color 0.15s;
+      }
+      .form-input:focus, .form-select:focus {
+        border-color: var(--accent);
+      }
+      .form-input2 {
+        width: 108%;
+        font-size: 0.975rem;
+        font-family: 'Inter', sans-serif;
+        border: 3px solid #000;
+        box-shadow: 3px 3px #000;
+        border-radius: 16px;
+        padding: 0.65em 1em;
+        height: 100px;
+        background: #fffdf5;
+        color: #000;
+        margin-bottom: 1.1em;
+        margin-top: 10px;
+        outline: none;
+        transition: border-color 0.15s;
+        resize: vertical;
+        box-sizing: border-box;
+      }
+      .form-input2:focus, .form-select:focus {
+        border-color: var(--accent);
+      }
+      .age-slider-row {
+        display: flex;
+        align-items: center;
+        gap: 1.2em;
+        margin-bottom: 1.1em;
+      }
+      .age-slider-labels {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.1em;
+        margin-top: 0.2em;
+        color: #222;
+        font-family: 'Inter', sans-serif;
+      }
+      .age-slider {
+        flex: 1;
+        margin: 0 0.7em;
+        accent-color: var(--primary);
+        height: 2.5em;
+      }
+      .subject-row {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 1.1em;
+        margin-top: 15px;
+        flex-wrap: nowrap;
+      }
+      .subject-btn {
+        font-family: 'Inter', sans-serif;
+        font-size: 1rem;
+        font-weight: 600;
+        background: #fffdf5;
+        border: 3px solid #000;
+        box-shadow: 3px 3px #000;
+        border-radius: 14px;
+        padding: 0.5em 1.6em;
+        cursor: pointer;
+        margin-bottom: 0.2em;
+        transition: background 0.13s, color 0.13s, border-color 0.13s;
+        /* restore original look */
+        color: #000;
+      }
+      .subject-btn.selected {
+        background: var(--primary);
+        color: #000;
+        border-color: #000;
+      }
+      .checkbox-row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 1.1em;
+        margin-top: 15px;
+      }
+      .checkbox-label {
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+      }
+      .form-checkbox {
+        width: 1.2em;
+        height: 1.2em;
+        border: 2.5px solid #000;
+        border-radius: 9px;
+        accent-color: var(--primary);
+        margin-left: 0.3em;
+      }
+      .form-note {
+        font-size: 0.94em;
+        color: #444;
+        margin-top: 15px;
+        text-align: left;
+        font-family: 'Inter', sans-serif;
+      }
+      /* Calendar Styles */
+      .calendar-outer {
+        width: 100%;
+        margin-bottom: 1.1em;
+        margin-top: 10px;
+      }
+      .calendar-container {
+        width: 100%;
+        border: 3px solid #000;
+        box-shadow: 3px 3px #000;
+        background: #fffdf5;
+        border-radius: 16px;
+        padding: 1em 1em 1em 1em;
+        font-family: 'Inter', sans-serif;
+        margin-bottom: 1.5em;
+        user-select: none;
+        transition: border-color 0.15s;
+      }
+      .calendar-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 0.7em;
+      }
+      .calendar-title {
+        font-size: 1.12rem;
+        font-weight: 600;
+        color: #222;
+        letter-spacing: 0.01em;
+      }
+      .calendar-nav-btn {
+        cursor: pointer;
+        padding: 0.18em 0.80em;
+        font-size: 1.08rem;
+        font-weight: 800;
+        background: #FFD93D;
+        border: 2px solid #000;
+        border-radius: 8px;
+        box-shadow: 2px 2px #000;
+        transition: background 0.13s, box-shadow 0.13s, color 0.13s;
+      }
+      .calendar-nav-btn:disabled {
+        opacity: 0.4;
+        cursor: default;
+        background: #eee;
+      }
+      .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 0.3em;
+      }
+      .calendar-day,
+      .calendar-date {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.02rem;
+        font-weight: 600;
+        height: 38px;
+        border-radius: 10px;
+        line-height: 1.1;
+        user-select: none;
+      }
+      .calendar-day {
+        color: #666;
+        font-weight: 700;
+        background: transparent;
+        box-shadow: none;
+      }
+      .calendar-date {
+        background: transparent;
+        cursor: pointer;
+        border: none;
+        transition: background 0.13s, color 0.13s, box-shadow 0.13s;
+        color: #222;
+        box-shadow: none;
+      }
+      .calendar-date.available {
+        background: #FFD93D;
+        color: #000;
+      }
+      .calendar-date.today {
+        border: 2.5px transparent #ff0000;
+      }
+      .calendar-date.selected {
+        background: #f1b511 !important;
+        color: #fff !important;
+        font-weight: bold;
+      }
+      .calendar-date.unavailable {
+        background: #eee;
+        color: #aaa;
+        cursor: not-allowed;
+        opacity: .70;
+      }
+      .calendar-date:active:not(.unavailable) {
+        transform: scale(0.98);
+      }
+      .calendar-selected-info {
+        font-size: 0.99rem;
+        display: none;
+        color: #555;
+        margin-top: 0.4em;
+        text-align: center;
+        font-family: 'Inter', sans-serif;
+      }
+      .mb-6 {
+        margin-left: auto;
+        margin-right: auto;
+        margin-top: 60px;
+        margin-bottom: -20px;
+      }
+      .form-btn {
+        background: var(--primary);
+        color: #000;
+        font-weight: 900;
+        font-size: 1.25rem;
+        border: 3px solid #000;
+        border-radius: 16px;
+        box-shadow: 4px 4px #000;
+        padding: 1rem 2.5rem;
+        margin: 0 auto;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+        cursor: pointer;
+        transition: filter 0.13s;
+        display: block;
+
+      }
+      .form-btn:hover {
+        filter: brightness(0.95)
+      }
+.clean-pricing-outer {
+        width: 108%;
+        display: flex;
+        justify-content: center;
+        margin-bottom: 2rem;
+        margin-top: 1.2rem;
+      }
+      .clean-pricing-box {
+        width: 100%;
+        max-width: 5000px;
+        border-radius: 2.1rem;
+        box-shadow: 4px 4px 0 #000;
+        border: 3.5px solid #000;
+        background: #FCFAEF;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 2.2rem 2rem 2rem 2rem;
+        gap: 1.3rem;
+        font-family: var(--font-sans);
+        position: relative;
+        transition: box-shadow 0.14s;
+      }
+      .clean-pricing-box .price-row {
+  display: flex;
+  align-items: end;
+  gap: 0.55em;
+  margin-bottom: 0.2em;
+  justify-content: flex-start;
+  width: 100%;
+}
+      .clean-pricing-box .price-del {
+        font-family: 'Sora', sans-serif;
+        font-size: 30px;
+        color: #D9D9D9;
+        text-decoration: line-through;
+        font-weight: 600;
+      }
+      .clean-pricing-box .price-main {
+        font-family: 'Sora', sans-serif;
+        font-size: 40px;
+        color: #222;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .clean-pricing-box .price-unit {
+        font-size: 20px;
+        color: #888;
+        font-weight: 600;
+        margin-left: -5px;
+        padding-bottom: 0.12em;
+      }
+      .clean-pricing-box .limited {
+  width: 100%;
+  text-align: left;
+  color: #6D6D6D;
+  font-size: 0.86rem;
+  font-family: 'Inter', sans-serif;
+  margin-bottom: 4px;
+  margin-top: -20px;
+  font-weight: 500;
+}
+      .clean-pricing-box .benefits-list {
+        margin: 0;
+        padding: 0 0 0 0;
+        list-style: none;
+        width: 100%;
+        font-family: 'Inter', sans-serif;
+        font-size: 15px;
+        font-weight: 500;
+        color: #252525;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+      .clean-pricing-box .benefit-item {
+        display: flex;
+        align-items: center;
+        gap: 0.56em;
+        font-size: 1.01em;
+      }
+      .clean-pricing-box .icon-check {
+        color: #38bb40;
+        width: 1.3em;
+        height: 1.3em;
+        min-width: 24px;
+        min-height: 24px;
+        display: inline-block;
+      }
+      .clean-pricing-box .icon-cross {
+        color: #E13030;
+        width: 1.3em;
+        height: 1.3em;
+        min-width: 24px;
+        min-height: 24px;
+        display: inline-block;
+      }
+      @media (max-width: 600px) {
+        .clean-pricing-box { border-radius: 1.1rem; padding: 1.24rem 0.7rem 1.4rem 0.7rem; }
+        .clean-pricing-box .price-main { font-size: 1.53rem; }
+      }
+      @media (max-width: 600px) {
+        .form-card { padding: 1.2rem 0.5rem; }
+        .form-title { font-size: 1.5rem; }
+        .form-outer { min-height: unset; }
+        .calendar-header { flex-direction: column; gap: 0.3em;}
+        .calendar-container, .calendar-outer { padding: 0.6em 0.2em; }
+        .calendar-date, .calendar-day { height: 32px; font-size: 0.99rem;}
+        .subject-row { flex-wrap: wrap; gap: 8px;}
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Floating shapes and background -->
+    <div class="absolute z-40 animate-float shape-yellow floating-shape"></div>
+    <div class="absolute z-40 animate-float shape-red floating-shape"></div>
+    <div class="absolute z-40 animate-float shape-blue floating-shape"></div>
+    <div class="form-outer">
+      <div class="relative mx-auto max-w-5xl flex flex-col items-center text-center pt-2 md:pt-4">
+        <div class="mb-6 inline-flex items-center gap-2" style="background-color:#6BCB77; border-width:3px; border-style:solid; border-color:#000; padding-left:1rem; padding-right:1rem; padding-top:0.375rem; padding-bottom:0.375rem; border-radius:9999px; font-size:0.875rem; font-weight:800; color:#000; text-transform:uppercase; letter-spacing:.025em; box-shadow:4px 4px #000; width: 33%;">
+          <span class="w-2 h-2 bg-black rounded-full animate-pulse" style="display:inline-block;width:0.5rem;height:0.5rem;background:#000;border-radius:9999px;animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite;"></span>
+          ‎ Limited 50% Off Sale
+        </div>
+        <div class="form-title" style="margin-top: 50px; margin-bottom: -70px;">Get Started & Ace</div>
+        <div class="form-card">
+          <div class="form-subtitle">Fill in this form and book your first tutor session.</div>
+          <form id="hireForm" autocomplete="off">
+            <label class="form-label" for="name">Full Name:</label>
+            <input class="form-input" type="text" id="name" name="name" placeholder="Bob Macintosh">
+            <label class="form-label" for="email">Email:</label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="bob.macintosh@email.com">
+            <label class="form-label" for="phone">Phone:</label>
+            <input class="form-input" type="tel" id="phone" name="phone" placeholder="123-456-7890">
+
+            <label class="form-label">Subject:</label>
+            <div class="subject-row" id="subjectRow">
+              <button type="button" class="subject-btn" data-value="Maths">Maths</button>
+              <button type="button" class="subject-btn" data-value="English">English</button>
+              <button type="button" class="subject-btn" data-value="Biology">Biology</button>
+              <button type="button" class="subject-btn" data-value="Chemistry">Chemistry</button>
+            </div>
+            <input type="hidden" name="subject" id="subjectInput" required>
+            <div class="form-label" style="margin-bottom:0.5em;">Tell us what you need help with:</div>
+            <textarea class="form-input2" id="info" name="info" placeholder="Please include any specific topics you need help with..."></textarea>
+            <!-- CALENDAR SYSTEM STARTS HERE -->
+            <div class="form-label">Choose a date:</div>
+            <div class="calendar-outer">
+              <div id="calendar" class="calendar-container"></div>
+              <input type="hidden" name="sessionDate" id="selectedDateInput" required>
+            </div>
+            <!-- TIME SELECTION STARTS HERE -->
+            <div class="form-label">Choose a time:</div>
+            <div id="timeSelectionOuter" class="calendar-outer">
+              <div id="timeSelection" class="calendar-container" style="display:flex;flex-wrap:wrap;gap:0.7em 1em;"></div>
+              <input type="hidden" name="sessionTime" id="selectedTimeInput" required>
+              <div id="timeSelectedInfo" class="calendar-selected-info" style="display:hidden;"></div>
+            </div>
+            <!-- TIME SELECTION ENDS HERE -->
+           
+            
+
+ <div class="form-label">Pricing:</div>
+            <div class="clean-pricing-outer">
+              <div class="clean-pricing-box">
+                <div class="price-row">
+                  <span class="price-del">€20</span>
+                  <span class="price-main">€9.99</span>
+                  <span class="price-unit">/hour</span>
+                </div>
+                <div class="limited">* Limited time offer</div>
+                <ul class="benefits-list">
+                  <li class="benefit-item">
+                    <i class="hgi hgi-stroke hgi-checkmark-square-02" style="color: #24E924; scale: 1.4; left:1px;"></i>
+                    Structured learning plan
+                  </li>
+                  <li class="benefit-item">
+                    <i class="hgi hgi-stroke hgi-checkmark-square-02" style="color: #24E924; scale: 1.4; left:1px;"></i>
+                    Deeper explanations
+                  </li>
+                  <li class="benefit-item">
+                     <i class="hgi hgi-stroke hgi-checkmark-square-02" style="color: #24E924; scale: 1.4; left:1px;"></i>
+                    Exam-styled questions
+                  </li>
+                  <li class="benefit-item">
+                     <i class="hgi hgi-stroke hgi-checkmark-square-02" style="color: #24E924; scale: 1.4; left:1px;"></i>
+                    Personal feedback every session
+                  </li>
+                  <li class="benefit-item">
+                    <i class="hgi hgi-stroke hgi-checkmark-square-02" style="color: #24E924; scale: 1.4; left:1px;"></i>
+                    Custom mini-tests & quizzes
+                  </li>
+                  <li class="benefit-item">
+                    <i class="hgi hgi-stroke hgi-checkmark-square-02" style="color: #24E924; scale: 1.4; left:1px;"></i>
+                    Optional homework + review
+                  </li>
+                  <li class="benefit-item">
+                     <i class="hgi hgi-stroke hgi-checkmark-square-02" style="color: #24E924; scale: 1.4; left:1px;"></i>
+                    Detailed notes after sessions
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="form-label" style="margin-bottom:0.5em;">Extra information:</div>
+            <div class="form-note" style="margin-bottom: 20px;">
+              * Our tutoring services are primarily taught in English, so students must have a basic level of English that allows them to understand the lessons.
+              <div> ‎ </div>
+              <div>*Students should have access to a stable internet connection and a device (computer, tablet, or phone) for online lessons.</div>
+            </div>
+
+            <button class="form-btn" type="submit">Book a session!</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <!-- Main script moved to end of body for correct loading order -->
+    
+  </body>
+  <script>
+    // Subject selection logic: allow multiple selection
+    const subjectRow = document.getElementById('subjectRow');
+    const subjectInput = document.getElementById('subjectInput');
+    let selectedSubjects = [];
+    if (subjectRow && subjectInput) {
+      subjectRow.addEventListener('click', function(e) {
+        if (e.target.classList.contains('subject-btn')) {
+          const value = e.target.getAttribute('data-value');
+          if (e.target.classList.contains('selected')) {
+            // Deselect
+            e.target.classList.remove('selected');
+            selectedSubjects = selectedSubjects.filter(subj => subj !== value);
+          } else {
+            // Select
+            e.target.classList.add('selected');
+            selectedSubjects.push(value);
+          }
+          // Update hidden input (comma-separated)
+          subjectInput.value = selectedSubjects.join(', ');
+        }
+      });
+    }
+
+    // Calendar and Time system with improved "selected date/time" logic and state reset
+ (function() {
+  // Elements
+  const calendarEl = document.getElementById("calendar");
+  const selectedDateInput = document.getElementById("selectedDateInput");
+  const calendarSelectedInfo = document.querySelector(".calendar-selected-info");
+
+  const timeSelection = document.getElementById("timeSelection");
+  const selectedTimeInput = document.getElementById("selectedTimeInput");
+  
+
+  let today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  let currentMonth = today.getMonth();
+  let currentYear = today.getFullYear();
+
+  // **Central tracker**: ISO string ("YYYY-MM-DD") or null
+  let selectedDateString = null;
+
+  // For "3 months ahead" logic
+  let future = new Date(today);
+  future.setMonth(future.getMonth() + 3);
+  let lastAllowedMonth = future.getMonth();
+  let lastAllowedYear = future.getFullYear();
+
+  // ------- Helper functions
+  function addDays(date, days) {
+    let result = new Date(date);
+    result.setDate(result.getDate() + days);
+    return result;
+  }
+  function getNextMonthDate(year, month) {
+    if (month === 11) return { year: year + 1, month: 0 };
+    return { year, month: month + 1 };
+  }
+  function getPrevMonthDate(year, month) {
+    if (month === 0) return { year: year - 1, month: 11 };
+    return { year, month: month - 1 };
+  }
+  function isAvailable(d) {
+    if (!window.AVAILABLE_DATES) return false;
+    const iso = d.toISOString().slice(0, 10);
+    return Object.hasOwnProperty.call(window.AVAILABLE_DATES, iso);
+  }
+  function formatDateDisplay(date) {
+    if (!(date instanceof Date) || isNaN(date)) return "";
+    return date.toLocaleDateString(undefined, {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      weekday: "short"
+    });
+  }
+
+  // ----- Render time slot buttons for currently selected date
+  function renderTimeSelection(dateStr) {
+    timeSelection.innerHTML = "";
+    selectedTimeInput.value = "";
+   
+    if (!dateStr || !window.AVAILABLE_DATES[dateStr] || window.AVAILABLE_DATES[dateStr].length === 0) {
+      timeSelection.innerHTML = '<div style="color:#888;font-size:1em;">No times available for this date.</div>';
+      return;
+    }
+    window.AVAILABLE_DATES[dateStr].forEach(function (time, idx) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "subject-btn";
+      btn.style.marginBottom = "0.2em";
+      btn.textContent = time;
+      btn.onclick = function () {
+        document.querySelectorAll("#timeSelection .subject-btn.selected").forEach(el => el.classList.remove("selected"));
+        btn.classList.add("selected");
+        selectedTimeInput.value = time;
+        
+      };
+      timeSelection.appendChild(btn);
+    });
+  }
+
+  function renderCalendar(month, year) {
+    calendarEl.innerHTML = "";
+
+    // HEADER
+    const header = document.createElement("div");
+    header.className = "calendar-header";
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "calendar-nav-btn";
+    prevBtn.textContent = "<";
+    if (year < today.getFullYear() || (year === today.getFullYear() && month <= today.getMonth())) {
+      prevBtn.disabled = true;
+    }
+    prevBtn.onclick = function() {
+      if (prevBtn.disabled) return;
+      const prev = getPrevMonthDate(year, month);
+      currentMonth = prev.month;
+      currentYear = prev.year;
+      renderCalendar(currentMonth, currentYear);
+    };
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "calendar-nav-btn";
+    nextBtn.textContent = ">";
+    let isBeyond = year > lastAllowedYear || (year === lastAllowedYear && month >= lastAllowedMonth);
+    if (isBeyond) {
+      nextBtn.disabled = true;
+    }
+    nextBtn.onclick = function() {
+      if (nextBtn.disabled) return;
+      const next = getNextMonthDate(year, month);
+      currentMonth = next.month;
+      currentYear = next.year;
+      renderCalendar(currentMonth, currentYear);
+    };
+    const title = document.createElement("div");
+    title.className = "calendar-title";
+    title.textContent = new Date(year, month, 1).toLocaleDateString(undefined, { month: "long", year: "numeric" });
+    header.appendChild(prevBtn);
+    header.appendChild(title);
+    header.appendChild(nextBtn);
+    calendarEl.appendChild(header);
+
+    // Days labels
+    const daysRow = document.createElement("div");
+    daysRow.className = "calendar-grid";
+    for (let i = 0; i < 7; i++) {
+      const day = document.createElement("div");
+      day.className = "calendar-day";
+      day.textContent = ["S", "M", "T", "W", "T", "F", "S"][i];
+      daysRow.appendChild(day);
+    }
+    calendarEl.appendChild(daysRow);
+
+    // Calendar grid
+    const firstDay = new Date(year, month, 1);
+    const calGrid = document.createElement("div");
+    calGrid.className = "calendar-grid";
+    let curr = new Date(firstDay);
+    curr.setDate(1 - firstDay.getDay());
+    for (let i = 0; i < 42; i++) {
+      let cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "calendar-date";
+      if (curr.getMonth() === month) {
+        if (curr.getTime() === today.getTime()) cell.classList.add("today");
+        if (isAvailable(curr)) {
+          cell.classList.add("available");
+          cell.textContent = curr.getDate();
+          const iso = curr.toISOString().slice(0, 10);
+          cell.onclick = function() {
+            document.querySelectorAll(".calendar-date.selected").forEach(el => el.classList.remove("selected"));
+            cell.classList.add("selected");
+            selectedDateString = iso;
+            selectedDateInput.value = iso;
+            calendarSelectedInfo.textContent = "Selected: " + formatDateDisplay(curr);
+            renderTimeSelection(iso);
+            selectedTimeInput.value = "";
+            
+          };
+          // Restore selected if this is the selected day
+          if (selectedDateString && iso === selectedDateString) {
+            cell.classList.add("selected");
+          }
+        } else {
+          cell.classList.add("unavailable");
+          cell.textContent = curr.getDate();
+          cell.tabIndex = -1;
+          cell.disabled = true;
+        }
+      } else {
+        cell.classList.add("unavailable");
+        cell.textContent = "";
+        cell.tabIndex = -1;
+        cell.disabled = true;
+      }
+      calGrid.appendChild(cell);
+      curr = addDays(curr, 1);
+    }
+    calendarEl.appendChild(calGrid);
+
+    // After calendar draw: show selected date and time slots
+    if (selectedDateString && window.AVAILABLE_DATES[selectedDateString]) {
+      calendarSelectedInfo.textContent = "Selected: " + formatDateDisplay(new Date(selectedDateString));
+      selectedDateInput.value = selectedDateString;
+      renderTimeSelection(selectedDateString);
+    } else {
+      // If selection is lost, clear info and times
+      calendarSelectedInfo.textContent = "";
+      selectedDateInput.value = "";
+      renderTimeSelection(null);
+    }
+  }
+
+  function fetchAvailableDates(cb) {
+    fetch('/api/available-dates')
+      .then(res => res.json())
+      .then(data => {
+        window.AVAILABLE_DATES = data;
+        cb();
+      })
+      .catch(err => {
+        console.error('Failed to load available dates:', err);
+        window.AVAILABLE_DATES = {};
+        cb();
+      });
+  }
+
+  fetchAvailableDates(function() {
+    // Restore in-session date if present
+    if (selectedDateInput.value) selectedDateString = selectedDateInput.value;
+    renderCalendar(currentMonth, currentYear);
+  });
+
+  // Reset on form clear
+  document.getElementById("hireForm").addEventListener("reset", function() {
+    setTimeout(function() {
+      selectedDateInput.value = "";
+      selectedTimeInput.value = "";
+      selectedDateString = null;
+      renderCalendar(currentMonth, currentYear);
+      calendarSelectedInfo.textContent = "";
+      renderTimeSelection(null);
+      
+    }, 10);
+  });
+})();
+
+    // Enhanced submission: show summary and PayPal
+    const hireForm = document.getElementById('hireForm');
+    if(hireForm) {
+      hireForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        // Hide form card and sale banner
+        const formCard = document.querySelector('.form-card');
+        if (formCard) formCard.style.display = 'none';
+        const saleBanner = document.querySelector('.mb-6');
+        if (saleBanner) saleBanner.style.display = 'none';
+        const formTitle = document.querySelector('.form-title');
+        if (formTitle) formTitle.style.display = 'none';
+        // Remove any previous popout
+        let oldPopout = document.getElementById('pricingPopout');
+        if (oldPopout) oldPopout.remove();
+        // Gather info (no validation)
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone') ? document.getElementById('phone').value : '';
+        const subjects = document.getElementById('subjectInput').value;
+        const info = document.getElementById('info').value;
+        const date = document.getElementById('selectedDateInput').value;
+        const time = document.getElementById('selectedTimeInput').value;
+        // Create summary
+ const popout = document.createElement('div');
+popout.id = 'pricingPopout';
+popout.style.position = 'fixed';
+popout.style.top = '20px'; // Distance from top
+popout.style.left = '50%';
+popout.style.transform = 'translateX(-50%)';
+popout.style.zIndex = '9999';
+
+popout.style.display = 'flex';
+popout.style.flexDirection = 'column';
+popout.style.alignItems = 'center';
+popout.style.justifyContent = 'flex-start';
+popout.style.background = 'transparent';
+popout.style.border = '3px transparent #000';
+popout.style.borderRadius = '16px';
+popout.style.boxShadow = '4px 4px transparent';
+popout.style.padding = '2.5rem 2rem';
+popout.style.maxWidth = '480px';   // Most children limited to this width
+popout.style.width = '100%';
+
+popout.innerHTML = `
+  <h2 style="
+    font-family:'Sora',sans-serif;
+    font-size:4rem;
+    margin-bottom:2.2rem;
+    max-width:4800px;
+    font-weight:700;
+    width:auto;
+    display:block;
+    margin-left:calc(-50vw + 50%);
+    margin-right:calc(-50vw + 50%);
+    text-align:center;
+  ">Session Summary</h2>
+  <div style="font-size:20px;text-align:left;width:100%;margin-bottom:30px;display:flex;flex-direction:column;gap:10px;">
+    <div><span style="font-weight:600;">Name:</span> ${name}</div>
+    <div><span style="font-weight:600;">Email:</span> ${email}</div>
+    <div><span style="font-weight:600;">Phone:</span> ${phone}</div>
+    <div><span style="font-weight:600;">Subjects:</span> ${subjects}</div>
+    <div><span style="font-weight:600;">Date:</span> ${date}</div>
+    <div><span style="font-weight:600;">Time:</span> ${time}</div>
+    <div><span style="font-weight:600;">Details:</span> ${info}</div>
+    <div><span style="font-weight:600;">Total:</span> €9.99</div>
+  </div>
+    <a id="paypalBtn" href="https://www.paypal.com/paypalme/lukasugianskis/9.99gbp"
+    target="_blank"
+    style="background:#FFD93D;color:#000;font-weight:900;font-size:1.25rem;border:3px solid #000;border-radius:16px;box-shadow:4px 4px #000;padding:1rem 2.5rem;margin-bottom:1.5rem;text-decoration:none;display:inline-block;"><i class="hgi hgi-stroke hgi-paypal" style="top: 3px; margin-right:0.5rem; scale: 1.9;"></i>Pay with PayPal</a>
+    <div id="spinnerWrap" style="display:none;justify-content:center;align-items:center;margin-top:2rem;margin-bottom:1.5rem;">
+      <div id="spinner" style="border:6px solid #eee;border-top:6px solid #FFD93D;border-radius:50%;width:48px;height:48px;animation:spin 1s linear infinite;"></div>
+    </div>
+    <div id="afterPayMsg" style="display:none;margin-top:2rem;font-size:1.1rem;color:#222;text-align:center;">
+      <b>Thank you for your session!</b><br>
+      You will now receive an email with your session details.<br>
+      Please check your spam folder if you don't see it.<br>
+    </div>
+    <style>@keyframes spin { 0% { transform: rotate(0deg);} 100% { transform: rotate(360deg);} }</style>
+`;
+        document.querySelector('.form-outer').appendChild(popout);
+        popout.scrollIntoView({behavior:'smooth'});
+        // Show return button after PayPal click
+        const paypalBtn = popout.querySelector('#paypalBtn');
+        const returnBtn = popout.querySelector('#returnBtn');
+        const afterPayMsg = popout.querySelector('#afterPayMsg');
+        paypalBtn.addEventListener('click', function() {
+          // Show spinner
+          paypalBtn.style.display = 'none';
+          const spinnerWrap = popout.querySelector('#spinnerWrap');
+          spinnerWrap.style.display = 'flex';
+          // Save timestamp to localStorage
+          localStorage.setItem('memziapp_paypal_time', Date.now().toString());
+          // After 5 seconds, show thank you and send email
+          setTimeout(()=>{
+            spinnerWrap.style.display = 'none';
+            afterPayMsg.style.display = 'block';
+            // Send email with session summary
+            const email = document.getElementById('email').value;
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone') ? document.getElementById('phone').value : '';
+            const subjects = document.getElementById('subjectInput').value;
+            const info = document.getElementById('info').value;
+            const date = document.getElementById('selectedDateInput').value;
+            const time = document.getElementById('selectedTimeInput').value;
+            const summary =
+              `Thank you for booking a session!\n\n` +
+              `Name: ${name}\n` +
+              `Email: ${email}\n` +
+              `Phone: ${phone}\n` +
+              `Subjects: ${subjects}\n` +
+              `Date: ${date}\n` +
+              `Time: ${time}\n` +
+              `Details: ${info}\n` +
+              `Total: €9.99`;
+            fetch('/send-session-email', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                recipient: email,
+                subject: 'Your Tutor Session Confirmation',
+                body: summary
+              })
+            });
+          }, 5000);
+        });
+        if (returnBtn) {
+          returnBtn.addEventListener('click', function() {
+            paypalBtn.style.display = 'none';
+            returnBtn.style.display = 'none';
+            afterPayMsg.style.display = 'block';
+            // If user returns to page after PayPal, check if 5 seconds have passed
+            const spinnerWrap = popout.querySelector('#spinnerWrap');
+            const afterPayMsg = popout.querySelector('#afterPayMsg');
+            const lastPayTime = localStorage.getItem('memziapp_paypal_time');
+            if (lastPayTime) {
+              const elapsed = Date.now() - parseInt(lastPayTime, 10);
+              if (elapsed >= 5000) {
+                spinnerWrap.style.display = 'none';
+                afterPayMsg.style.display = 'block';
+                localStorage.removeItem('memziapp_paypal_time');
+              } else if (elapsed > 0) {
+                spinnerWrap.style.display = 'flex';
+                setTimeout(()=>{
+                  spinnerWrap.style.display = 'none';
+                  afterPayMsg.style.display = 'block';
+                  localStorage.removeItem('memziapp_paypal_time');
+                }, 5000 - elapsed);
+              }
+            }
+          });
+        }
+      });
+    }
+  </script>
+  </body>
+</html>

@@ -1,5 +1,31 @@
 {
   "dependencies": {
-    "firebase": "^12.10.0"
-  }
+    "express": "^5.2.1",
+    "firebase": "^12.10.0",
+    "socket.io": "^4.8.3"
+  },
+  "name": "memziapp",
+  "version": "1.0.0",
+  "description": "",
+  "main": "api/index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node api/index.js",
+    "dev": "node api/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lukasugianskis/memziapp.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/lukasugianskis/memziapp/issues"
+  },
+  "homepage": "https://github.com/lukasugianskis/memziapp#readme"
 }

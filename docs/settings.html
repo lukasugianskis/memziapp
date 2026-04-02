@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Memzi | Home</title>
+  <link rel="icon" href="/docs/images/favicon.ico" type="image/ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css" />
+  <link rel="stylesheet" href="/docs/loading.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  </style>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:ital,wght@0,200..900;1,200..900&display=swap');
+</style>
+
+  <style>
+/* Page load blur animation */
+.page-enter { filter: blur(4px); transform: scale(1.005); opacity: 0.85; }
+.page-enter-active {
+  filter: blur(0); transform: scale(1); opacity: 1;
+  transition: filter 0.8s ease, transform 0.8s ease, opacity 0.6s ease;
+}
+
+:root{
+  --bg:#ffffff; --text:#0f1113; --muted:#6b7178; --border:#d2d2d2;
+  --radius:18px; --sidebar:260px;
+  --accent:#ff8c33; --accent-strong:#ff7a00; --accent-soft:#fff1e0; --freeze:#3b82f6;
+
+  --ring-track:#EBE9E6;
+  --ring-fill:#FFD54F;
+
+  /* Tweak pill sizing/position here */
+  --pill-width: 20px;
+  --pill-height: 22px;
+  --pill-top-shift: -28px; /* negative = lift closer to ring gap */
+}
+
+*{box-sizing:border-box; user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none;}
+html,body{height:100%}
+body{
+  margin:0; background:#ffffff; color:var(--text);
+  font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  overflow:hidden;
+}
+
+#page-loading-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #000;
+  z-index: 999999;
+  transform-origin: left;
+  animation: loadingProgress 0.25s ease-out forwards;
+}
+
+@keyframes loadingProgress {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+body.loaded #page-loading-bar {
+  display: none;
+}
+
+html { scroll-behavior: smooth; }
+
+html, body {
+  overscroll-behavior: none;
+}
+
+
+.sidebar{
+  position: fixed;
+  left: -7.5px;
+  top: 0;
+  width: var(--sidebar + 5px);
+  height: 100vh;
+  background: #ffffff;
+  border-radius: 0;
+  overflow-y: hidden;
+  overflow-x: hidden;
+  padding: 0px 16px 24px 20px;
+  scrollbar-width: thin;
+  scrollbar-color: #d4d8de transparent;
+  z-index: 10;
+}
+
+.sidebar::-webkit-scrollbar{
+  width:3px;
+  position: absolute;
+  left: 100px;
+}
+
+.sidebar::-webkit-scrollbar-track{
+  background:transparent;
+  margin:8px 0;
+}
+
+.sidebar::-webkit-scrollbar-thumb{
+  background:#d4d8de;
+  border-radius:999px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover{
+  background:#bcc2cb;
+}
+
+#topbar-mount {
+  position: fixed;
+  top: 2px;
+  right: 10px;
+  left: var(--sidebar);
+  height: 62.5px;
+  z-index: 1000;
+}
+
+.outermargins {
+  position: fixed;
+  top: 62.5px;
+  right: clamp(6px, 1vw, 10px);
+  left: calc(var(--sidebar) - 20px);
+  height: calc(100vh - 72px);
+  border: 2px solid #e6e6e6;
+  border-radius: 20px;
+  background-color: #ffffff;
+  box-sizing: border-box;
+  display: flex;
+  overflow: hidden;
+  z-index: 999;
+  padding: 0 clamp(16px, 3vw, 40px);
+}
+
+.page{
+  flex: 1;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin-right: -40px;
+  padding-right: 40px;
+  position: relative;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: thin;
+  scrollbar-color: #c7ccd4 transparent;
+}
+
+.page::-webkit-scrollbar{
+  width: 4px;
+}
+
+.page::-webkit-scrollbar-track{
+  background: transparent;
+}
+
+.page::-webkit-scrollbar-thumb{
+  background: #c7ccd4;
+  border-radius: 999px;
+}
+
+.page::-webkit-scrollbar-thumb:hover{
+  background: #b3bac4;
+}
+
+.page-content-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 64px 40px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 40px;
+}
+
+.main{width: 100%;}
+.right{display:flex; flex-direction:column; gap:14px;}
+.card{
+  background:#fff; border:1.5px solid var(--border); border-radius:1rem;
+  padding:200px 15px 20px 15px; font-size:16px; font-weight:400;
+}
+.editable-frame{
+  padding:24px; height:20%; display:flex; flex-direction:column; justify-content:center; gap:10px;
+  border:2px dashed #d7dbea; background:#fbfcff; margin-bottom:50px; margin-top:20px;
+}
+
+/* WINTER ARC HERO */
+.winter-hero{
+  position:relative; overflow:hidden; border:none;
+  padding:clamp(22px, 3vw, 32px) clamp(20px, 2.6vw, 30px);
+  background: linear-gradient(165deg, #1442b7, #0088b4);
+  color:#e9f4ff; border-radius:24px; min-height:10px;
+  display:flex; flex-direction:column; justify-content:center; gap:clamp(12px, 1.8vw, 18px);
+}
+.winter-hero::after{
+  content:""; position:absolute; inset:0;
+  background: radial-gradient(circle at 25% 25%, rgba(255,255,255,0.10), transparent 35%),
+              radial-gradient(circle at 80% 15%, rgba(255,255,255,0.12), transparent 40%);
+  z-index:0;
+}
+.winter-copy{position:relative; z-index:1; display:flex; flex-direction:column; gap:10px;}
+.winter-title{font-size:clamp(24px, 3.4vw, 36px); margin:0; font-weight:800; letter-spacing:-0.4px; line-height:1.15;}
+.winter-timer{display:flex; align-items:center; flex-wrap:wrap; gap:10px; font-size:clamp(17px, 2.5vw, 28px); font-weight:700; color:#d6e9ff; font-family: Manrope, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif}
+.winter-timer .time{font-size:clamp(17px, 2.5vw, 28px); letter-spacing:0.3px; color:#eaf5ff; word-break:break-word;}
+.winter-hero-icon{
+  position:absolute;
+  right:clamp(-20px, -1.2vw, -8px);
+  top:60%;
+  transform:translateY(-50%) rotate(-16deg);
+  font-size:clamp(128px, 18vw, 202px);
+  color:rgba(232, 243, 255, 0.26);
+  z-index:1;
+  pointer-events:none;
+}
+.winter-cta{
+  width:max-content; display:inline-flex; align-items:center; overflow:hidden; isolation:isolate;
+  gap:10px; padding:clamp(10px, 1.4vw, 12px) clamp(14px, 2vw, 18px); border-radius:16px; border:none;
+  background:linear-gradient(165deg, #d7f3fe, #adf4fe);
+  color:#0b355e; font-weight:800; cursor:pointer;
+  font-size:clamp(14px, 1.8vw, 16px);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  margin-top:5px; z-index:0;
+}
+.winter-cta:hover{transform: translateY(0px);}
+.snowfield{pointer-events:none; position:absolute; inset:0; z-index:1; overflow:hidden;}
+.snowflake{
+  position:absolute; top:-10%; color: rgba(255,255,255,0.75); font-size:10px; opacity:0.8;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.18));
+  animation: fall-sway var(--fall-duration) linear infinite;
+}
+@keyframes fall-sway{
+  0%{transform: translate3d(var(--drift-start, 0px), -15vh, 0); opacity:0;}
+  70%{opacity:0.95;}
+  80%{opacity:0.65;}
+  100%{transform: translate3d(var(--drift, 0px), 75vh, 0); opacity:0;}
+}
+
+/* Pricing banner */
+.pricing-banner{
+  display:flex; align-items:center; justify-content:space-between;
+  background:#f2e7ff;
+  border-radius:22px;
+  padding:10px 20px; margin-top:-40px; margin-bottom: 40px;
+  color:#b87cf1; font-weight:500; font-size:16px;
+}
+.pricing-banner-left{display:flex; align-items:center; gap:12px;}
+.pricing-banner-badge{
+  background:#a55ee8; color:#fff; padding:5px 8px;
+  border-radius:99px; font-size:11px; font-weight:800;
+  text-transform:uppercase; letter-spacing:0.3px;
+  margin-left: -8px;
+}
+.pricing-banner-text{color:#a55ee8; letter-spacing:-0.1px;}
+.pricing-banner-btn{
+  display:flex; align-items:center; gap:8px;
+  background:transparent; border:none; color:#a55ee8;
+  font-size:15px; font-weight:600; cursor:pointer;
+  transition:gap 0.2s ease;
+}
+.pricing-banner-btn:hover{gap:12px;}
+.pricing-banner-btn i{font-size:14px;}
+
+/* SUBJECT BUTTONS using provided SVG */
+.practice-row{
+  display:flex;
+  flex-wrap:wrap;
+  column-gap:66px;
+  row-gap:20px;
+  margin:40px auto 26px;
+  justify-content:center;
+  max-width:522px;
+}
+.practice-card{
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+  flex:0 0 130px;
+}
+.subject-button{
+  position:relative; width:130px; height:130px; 
+  border:none; background:transparent; padding:0; cursor:pointer;
+}
+.subject-button:focus-visible{outline:2px solid #00b8ad; outline-offset:6px;}
+.subject-svg{
+  width:100%; height:100%; display:block;
+  filter: drop-shadow(0 14px 18px rgba(0,0,0,0.12));
+}
+
+/* Rings */
+.ring-track{
+  fill:none; stroke:var(--ring-track); stroke-width:77; stroke-linecap:round;
+}
+.ring-fill{
+  fill:none; stroke:var(--ring-fill); stroke-width:77; stroke-linecap:round;
+  transition: stroke-dashoffset 0.45s ease;
+  
+}
+
+
+
+/* Center core: only the LIGHT top circle moves on press */
+.subject-core .circle-top{
+  transition: transform 120ms ease, filter 120ms ease;
+}
+.subject-core .circle-bottom{
+  pointer-events:none;
+}
+.pressable {
+  transition: transform 120ms ease, filter 120ms ease;
+}
+
+.subject-button:hover .pressable {
+  filter: brightness(1.04);
+}
+
+.subject-button:active .pressable {
+  transform: translateY(40px);
+}
+
+/* Pill positioning and style (tweak with CSS vars) */
+.subject-pill{
+  width:var(--pill-width);
+  height:var(--pill-height);
+  border-radius:999px;
+  padding:0 16px;
+  display:inline-flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:10px; color:#6b6b6b;
+  background:#d4d4d4;
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.08);
+  margin-top:var(--pill-top-shift);
+  position:relative; z-index:2;
+}
+.subject-pill.is-filled{
+  background:#ffd54f; color:#6b5300;
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.10);
+}
+.badge-label{
+  margin-top:-10px;
+  font-size:15px; font-weight:600; color:#000;
+  display:flex; align-items:center; gap:4px; letter-spacing:-0.2px;
+}
+.badge-label .asterisk{color:#ff0000; font-weight:800;}
+
+/* Divider */
+.divider{
+  margin:20px 0; display:flex; align-items:center; font-weight:600; color:#979797;
+}
+.divider::before, .divider::after{
+  content:""; flex:1; border-top:1px solid #dddddd; margin:0 14px;
+}
+
+/* Divider 2 */
+.divider2{
+  overflow-x: visible;
+}
+.divider2::before, .divider2::after{
+  content:""; flex:1; border-top:1px solid #dddddd; margin:0 14px;
+}
+
+/* Badge gallery (uploaded badge images) */
+.badge-gallery{
+  margin-top: 60px;
+  margin-bottom: 60px;
+  display:flex; flex-wrap:wrap; gap:40px;
+  align-items:center; justify-content:center;
+}
+.earned-badge{
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  width:90px; 
+}
+
+#custom-tooltip {
+  position: fixed;
+  background: rgba(157, 157, 157, 0.8);
+  border: 3px solid #c5c5c5;
+  color: #fff;
+  font-family: 'Zalando Sans Expanded', sans-serif;
+  padding: 6px 10px;
+  border-radius: 16px;
+  font-size: 14px;
+  z-index: 1000;
+  display: none; /* hidden by default */
+    max-width: 200px;
+    visibility: hidden;
+}
+
+.earned-badge img{
+  width:100%; height:auto; display:block;
+}
+.earned-badge .earned-label{
+  font-size:13px; font-weight:600; color:#262525; text-align:center; line-height:1.3;
+}
+
+/* Locked badge state */
+.earned-badge.locked img,
+.earned-badge.locked svg { filter: grayscale(1) brightness(0.9); opacity: 0.58; }
+.earned-badge.locked .earned-label { color: #a8adb5; }
+.earned-badge.locked { pointer-events: auto; }
+
+/* Right column etc. (unchanged) */
+.mini-card{padding:20px;}
+.mini-title{font-weight:600; font-size:18px; margin-bottom:8px; color:#262525;}
+.bars{display:flex; align-items:flex-end; gap:6px; height:100px;}
+.bar{flex:1; background:#f1f3f6; border-radius:8px; overflow:hidden;}
+.bar>span{display:block; width:100%; height:var(--h,10%); background:#a8c8ff;}
+
+.right{gap:16px; margin-top: 20px;}
+.status-bar{
+  display:grid; grid-template-columns:repeat(3,1fr);
+  align-items:center; width:100%; background:transparent;
+  border:1.2px solid transparent; border-radius:18px;
+  padding:14px 16px; font-weight:700; gap:0;
+}
+/* Make the status items pressable with hover */
+    .status-item{
+      display:flex; align-items:center; gap:6px; color:#7b2e00; font-size:16px;
+      white-space:nowrap; justify-content:center; font-variant-numeric:tabular-nums;
+    }
+.status-item:nth-child(1){justify-content:flex-start;}
+.status-item:nth-child(2){justify-content:center; transform:translateX(-10px);}
+.status-item:nth-child(3){justify-content:flex-end;}
+.status-item span{overflow:visible; text-overflow:clip; position:relative; top:0;}
+.status-item img{width:28px; height:28px; object-fit:contain; display:block; position: static;}
+.streak-value{color:#b96423; font-weight:700;}
+.xp-value{color:#b757fb; font-weight:700;}
+.coin-value{color:#f1ad0f; font-weight:700;}
+
+.insight-card{
+  position:relative; overflow:hidden; background:#ffe2e3; color:#c10008;
+  border-radius:25px; padding:22px 22px 70px 22px;
+   border:0px solid #fadbdc; isolation:isolate;
+}
+.insight-card::after{
+  content:""; position:absolute; inset:0;
+  background: radial-gradient(circle at 80% 70%, rgba(255,182,190,0.25), transparent 45%),
+              radial-gradient(circle at 20% 20%, rgba(255,231,238,0.8), transparent 40%);
+  z-index:0;
+}
+.insight-illust{
+  position:absolute; bottom:-6px; right:20px;
+  font-size:120px; color:rgba(191, 32, 32, 0.08);
+  z-index:0; transform:rotate(-8deg);
+}
+.insight-body{position:relative; z-index:1; max-width:80%;}
+.insight-title{font-size:26px; font-weight:800; line-height:1.18; margin:0 0 10px 0; letter-spacing:-0.3px;}
+.insight-sub{font-size:17px; color:#ef3942; line-height:1.5; margin:0 0 18px 0;}
+.insight-btn{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:12px 18px; background:#ff4a53; color:#fff; font-weight:700;
+  border-radius:17px; border:none; cursor:pointer;
+  box-shadow:0 10px 30px rgba(184, 0, 61, 0.25);
+  transition:transform 0.12s ease, box-shadow 0.12s ease;
+}
+.insight-btn:hover{box-shadow:0 12px 36px rgba(184, 0, 43, 0.3);}
+.dot-row{
+  position:absolute; left:50%; bottom:18px; transform:translateX(-50%);
+  display:flex; gap:8px; z-index:1;
+}
+.dot-row span{
+  width:12px; height:12px; border-radius:50%;
+  background:#ffd0d2; cursor:pointer; transition:background 0.2s, box-shadow 0.2s;
+}
+.dot-row span.active{
+  background:#fb2c37; box-shadow:0 0 0 5px rgba(214, 0, 50, 0.18);
+}
+
+.right-grid{display:grid; grid-template-columns:1fr; gap:14px;}
+.right .card{padding:18px; border-radius:18px; border:1.2px solid #e4e7ec; box-shadow:0 10px 30px rgba(15,17,19,0.04);}
+.right .mini-title{font-size:16px; letter-spacing:-0.1px;}
+.bars{height:90px;}
+.bar{background:#eef2ff;}
+.bar>span{background:#6ea8ff;}
+
+.poll-card{
+      position:relative; overflow:hidden; background:#e9f5ff; color:#0b3b70;
+      border-radius:22px; padding:20px 20px 26px; border:1px solid #c7e4ff;
+      box-shadow:0 14px 32px rgba(0,0,0,0.06); isolation:isolate;
+      display:flex; flex-direction:column; gap:14px;
+      visibility: hidden;
+    }
+    .poll-title{font-size:26px; font-weight:800; margin-bottom:10px;}
+    .poll-question{font-size:17px; max-width: 200px; margin:0; color:#0f2f54;}
+    .poll-options{display:flex; flex-direction:column; gap:10px; margin:6px 0 4px;}
+    .poll-option{
+      border:1px solid #cfe6ff; border-radius:14px; padding:12px 14px; background:#fff;
+      display:flex; justify-content:space-between; align-items:center; cursor:pointer;
+      transition:transform 0.08s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+      font-weight:600; color:#0f2f54;
+    }
+    .poll-option:hover{background-color: #f8f8f8;}
+    .poll-option.active{
+      background: #eeeeee;
+    }
+    .poll-option .pct{font-weight:700; color:#1f4b89; font-variant-numeric:tabular-nums;}
+    .poll-footer{
+      display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+      font-size:13px; color:#315a96; font-weight:600;
+    }
+    .poll-status{display:flex; align-items:center; gap:6px;}
+    .poll-btn{
+      border:none; background:#0f70ff; color:#fff; padding:10px 14px; border-radius:12px;
+      font-weight:700; cursor:pointer;
+      transition:transform 0.08s ease, box-shadow 0.12s ease;
+    }
+    .poll-btn:disabled{opacity:0.6; cursor:not-allowed; box-shadow:none;}
+
+.streak-card{
+  background:#fff7e6; border:2px solid #fbeed3; color:#7b2e00;
+  padding:18px; border-radius:25px; position:relative; overflow:hidden;
+   isolation:isolate;
+}
+.streak-card::after{
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(circle at 80% 70%, rgba(255,189,89,0.18), transparent 45%),
+             radial-gradient(circle at 20% 20%, rgba(255,231,194,0.8), transparent 40%);
+  z-index:0;
+}
+.streak-body{position:relative; z-index:1;}
+.streak-top{display:flex; align-items:center; gap:5px; margin-bottom:6px;}
+.streak-icon-img{width:44px; height:44px; object-fit:contain; position: relative; top:-4px;}
+.streak-count{display:block; font-weight:800; font-size:24px; letter-spacing:-0.2px; color:#7b2e00; margin:0;}
+.streak-sub{margin:4px 7px 14px; font-size:15px; color:#9b4c12; line-height:1.4;}
+
+.streak-calendar{
+  background:rgba(255,255,255,0.82);
+  border:1px solid rgba(255,255,255,0.55);
+  border-radius:14px; padding:10px 12px;
+  display:grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap:8px; box-shadow:0 10px 24px rgba(255,126,43,0.08);
+}
+.streak-day{
+  text-align:center; display:flex; flex-direction:column; gap:6px;
+  color:#a86a30; font-weight:700; font-size:12px; min-width:0;
+}
+.streak-day .day-label{color:#b97436; letter-spacing:-0.05px; white-space:nowrap;}
+.streak-day .dot{
+  width:30px; height:30px; margin:0 auto; border-radius:50%;
+  border:2px dashed #ffcb9d; display:inline-flex; align-items:center; justify-content:center;
+  color:#ff8a1a; background:rgba(255,255,255,0.65); box-shadow:inset 0 0 0 1px rgba(255,255,255,0.25);
+  font-size:14px; transition:transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.streak-day.completed .dot{
+  background:linear-gradient(145deg, #ffb564, #ff9c38); color:#fff; border:2px solid #ffe6c7;
+}
+.streak-day.frozen .dot{
+  background:var(--freeze); color:#fff; border:none; box-shadow:0 6px 12px rgba(59,130,246,0.28);
+}
+.streak-day.today .dot{background:linear-gradient(145deg, #ffb564, #ff9c38); color:#fff; border:none; box-shadow:0 6px 12px rgba(255,126,43,0.22);}
+.streak-day.today.completed .dot{
+  border:2px solid #ffe6c7; background:linear-gradient(145deg, #ffb564, #ff9c38);
+}
+
+@keyframes dot-pop{
+  0% { transform: scale(0.85); box-shadow: 0 0 0 0 rgba(255,138,26,0.3); }
+  60%{ transform: scale(1.12); box-shadow: 0 10px 24px rgba(255,138,26,0.35); }
+  100%{ transform: scale(1); box-shadow: 0 6px 14px rgba(255,138,26,0.22); }
+}
+@keyframes check-pop{
+  0% { transform: scale(0) translateY(-4px); opacity: 0; }
+  55%{ transform: scale(1.18) translateY(1px); opacity: 1; }
+  100%{ transform: scale(1) translateY(0); opacity: 1; }
+}
+.dot.dot-activate { animation: dot-pop 0.45s ease-out; }
+.check-icon { display:inline-block; animation: check-pop 0.45s ease-out forwards; color:#fff; }
+
+@media (max-width:1430px){
+  .outermargins{
+    left: calc(var(--sidebar) - 12px);
+    right: 8px;
+    padding: 0 24px;
+  }
+  .page-content-wrapper{grid-template-columns:1fr;}
+  .right{display:none;}
+}
+
+@media (max-width:1100px){
+  .outermargins{
+    left: calc(var(--sidebar) - 8px);
+    right: 6px;
+    padding: 0 16px;
+  }
+  .page-content-wrapper{grid-template-columns: 1fr;}
+  .right{flex-direction:row; flex-wrap:wrap;}
+  .right .card{flex:1 1 240px;}
+  .insight-card{min-width:260px;}
+  .winter-hero{gap:14px;}
+  .winter-copy{max-width:calc(100% - 120px);}
+  .winter-hero-icon{font-size:clamp(110px, 14vw, 170px); opacity:0.2;}
+}
+@media (max-width:980px){
+  .winter-copy{max-width:100%;}
+  .winter-title{font-size:clamp(22px, 3.2vw, 30px);}
+  .winter-timer,
+  .winter-timer .time{font-size:clamp(16px, 2.4vw, 22px);}
+  .winter-hero-icon{font-size:96px; right:-30px; opacity:0.14;}
+}
+@media (max-width:800px){
+  .outermargins {
+    top: 0;
+    right: 0;
+    width: 100vw;
+    height: 100vh;
+    border: none;
+    border-radius: 0;
+  }
+
+  .sidebar{
+    display:none;
+  }
+
+  .page-content-wrapper{grid-template-columns:1fr;}
+  .main,.right{grid-column:auto;}
+  .main{width: 100%;}
+  .insight-body{max-width:100%;}
+  .streak-calendar{grid-template-columns: repeat(7, minmax(34px, 1fr));}
+  .status-bar{flex-wrap:wrap;}
+}
+
+
+  /* Fallback for unsupported small screens */
+  .unsupported-device {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 28px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #f8fafc;
+  }
+
+  .unsupported-device-card {
+    max-width: 420px;
+    background: #ffffff;
+    border: 1px solid #e6eaf0;
+    border-radius: 16px;
+    padding: 22px 18px;
+    box-shadow: 0 10px 30px rgba(15, 17, 19, 0.08);
+  }
+
+  .unsupported-device-card h2 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #0f1113;
+  }
+
+  .unsupported-device-card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #5f6670;
+  }
+
+  @media (max-width: 900px), (max-height: 620px) {
+    #page,
+    #loading-overlay {
+      display: none !important;
+    }
+
+    .unsupported-device {
+      display: flex;
+    }
+  }
+
+  /* Quicksearch Modal Overlay */
+  .quicksearch-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 20px;
+  }
+
+  .quicksearch-overlay.active {
+    display: flex;
+  }
+
+  .quicksearch-modal {
+    width: 100%;
+    max-width: 640px;
+    max-height: 80vh;
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: modalSlideIn 280ms ease-out;
+    margin: auto;
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes modalSlideIn {
+    from {
+      opacity: 0;
+      transform: translateY(-20px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .quicksearch-modal-header {
+    padding: 24px;
+    border-bottom: none;
+    display: flex;
+    justify-content: center;
+  }
+
+  .quicksearch-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f5f5f5;
+    border-radius: 16px;
+    padding: 12px 18px;
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .quicksearch-search-bar i {
+    color: #9ca3af;
+    font-size: 18px;
+  }
+
+  .quicksearch-search-bar input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 16px;
+    font-weight: 550;
+    color: #111827;
+    font-family: Manrope, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  }
+
+  .quicksearch-search-bar input::placeholder {
+    color: #9ca3af;
+  }
+
+  .quicksearch-modal-body {
+    flex: 0 1 auto;
+    overflow-y: auto;
+    padding: 0 8px;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 350ms cubic-bezier(0.4, 0, 0.2, 1), opacity 300ms ease, padding 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .quicksearch-modal-body.has-results {
+    max-height: 70vh;
+    opacity: 1;
+    padding: 8px;
+  }
+
+  .quicksearch-modal-body::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .quicksearch-modal-body::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .quicksearch-modal-body::-webkit-scrollbar-thumb {
+    background: #d4d4d4;
+    border-radius: 999px;
+  }
+
+  .quicksearch-header {
+    padding: 16px 20px 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #9ca3af;
+    display: none;
+  }
+
+  .quicksearch-modal-body.has-results .quicksearch-header {
+    display: block;
+  }
+
+  .quicksearch-results {
+    padding: 8px;
+    overflow: hidden;
+    transition: opacity 200ms ease, transform 200ms ease;
+  }
+
+  .quicksearch-item-wrapper {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 300ms cubic-bezier(0.4, 0, 0.2, 1), opacity 200ms ease;
+  }
+
+  .quicksearch-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 140ms ease;
+    text-decoration: none;
+  }
+
+  .quicksearch-item:hover {
+    background: #f5f5f5;
+  }
+
+  .quicksearch-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #bfdbfe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .quicksearch-icon i {
+    font-size: 20px;
+    color: #1e40af;
+  }
+
+  .quicksearch-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .quicksearch-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 2px;
+  }
+
+  .quicksearch-subtitle {
+    font-size: 14px;
+    font-weight: 500;
+    color: #9ca3af;
+  }
+
+  .quicksearch-tag {
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: #f3f4f6;
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b7280;
+    white-space: nowrap;
+  }
+
+  .quicksearch-empty {
+    padding: 32px 20px;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 14px;
+  }
+
+  </style>
+</head>
+
+<body>
+  <!-- Loading Overlay -->
+  <div id="loading-overlay">
+    <div class="loading-container">
+      <div class="loading-logo">
+        <div class="loading-dot"></div>
+        <div class="loading-dot"></div>
+        <div class="loading-dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="unsupported-device" id="unsupported-device">
+    <div class="unsupported-device-card">
+      <h2>Sorry, this device is not supported yet.</h2>
+      <p>Please use a larger screen for the best Memzi experience.</p>
+    </div>
+  </div>
+
+  <div class="quicksearch-overlay" id="quicksearchOverlay">
+    <div class="quicksearch-modal">
+      <div class="quicksearch-modal-header">
+        <div class="quicksearch-search-bar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="quicksearchInput" placeholder="Search for topics, subjects...">
+        </div>
+      </div>
+      <div class="quicksearch-modal-body">
+        <div class="quicksearch-header">Relevant Results:</div>
+        <div class="quicksearch-results" id="quicksearchResults"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page">
+
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div id="topbar-mount"></div>
+
+  <div class="outermargins">
+    <main class="page">
+<div class="frame">
+   <h3 style="display: flex; align-items: center; font-size:35px; font-weight:700; color:#0f1113; margin-bottom:48px;">
+ <i class="hgi hgi-stroke hgi-settings-01" style="margin-right:10px; font-size:40px; color: #0f1113;"></i>
+  Settings
+</h3>
+ <h2 style="display: flex; align-items: center; font-size:24px; font-weight:700; color:#0f1113; margin-bottom:18px;">
+  <i class="hgi hgi-stroke hgi-user-circle" style="margin-right:10px; font-size:30px;"></i>
+  My Profile
+</h2>
+  <div class="profile-card">
+    <div class="profile-header">
+      <div id="profileAvatar" class="profile-image" style="display:flex;align-items:center;justify-content:center;background:#dddddd;color:#222222;font-size:2.8rem;font-weight:400;text-transform:uppercase;"></div>
+      <div class="profile-info">
+        <h1 class="profile-name2" id="profileName">Loading...</h1>
+        <p class="profile-username" id="profileUsername">@</p>
+        <p class="profile-email" id="profileEmail">...</p>
+        <p class="profile-joined" id="profileJoined">Joined ...</p>
+        <span class="profile-role" id="profileRole1">Student</span>
+      </div>
+    </div>
+  </div>
+  <h2 style="margin-top: 50px;display: flex; align-items: center; font-size:24px; font-weight:700; color:#0f1113; margin-bottom:18px;">
+  <i class="hgi hgi-stroke hgi-delivery-box-01" style="margin-right:10px; font-size:30px;"></i>
+  Current Plan
+</h2>
+<h4 style="margin-top: 0px; font-size:14px; font-weight:600; color:#737373; margin-bottom:18px;">
+  Manage your subscription, view usage, and update billing information.
+</h4>
+<div class="plan-card" style="display: flex; justify-content: space-between; align-items: center;">
+   <h1 class="plan-name">Memzo Free:</h1>
+   <h1 class="plan-change">Change</h1>
+</div>
+<h2 style="margin-top: 50px;display: flex; align-items: center; font-size:24px; font-weight:700; color:#0f1113; margin-bottom:18px;">
+ <i class="hgi hgi-stroke hgi-user-account" style="margin-right:10px; font-size:30px;"></i>
+  Account Settings<i class="fa-solid fa-circle-exclamation" style="color: #fb2c37; font-size: 22px;margin-left: 10px;"></i>
+</h2>
+<h4 style="margin-top: 0px; font-size:14px; font-weight:600; color:#737373; margin-bottom:18px;">
+  Manage your account settings and connected services.
+</h4>
+<button id="logoutBtn"class="logoutBtn">
+   <h1 class="logout-name">Logout</h1>
+</button>
+</div>
+
+<style>
+.frame {
+  display: flex;
+  flex-direction: column; /* vertical stack */
+  justify-content: start; 
+  align-items: center;    /* centers children by default */
+  min-height: 100vh;
+  background: #ffffff;
+  margin-top: 70px;
+}
+
+/* Make H2 align left but keep the card centered */
+.frame h2 {
+  align-self: flex-start; /* move only this element to the start (left) */
+  margin-left: 220px;      /* optional padding from left edge */
+}
+.frame h3 {
+  align-self: flex-start; /* move only this element to the start (left) */
+  margin-left: 220px;      /* optional padding from left edge */
+}
+.frame h4{
+  align-self: flex-start; /* move only this element to the start (left) */
+  margin-left: 220px;      /* optional padding from left edge */
+}
+
+.profile-card {
+  width: 700px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 20px;
+  border: 2px solid #e6e6e6;
+  font-family: sans-serif;
+}
+
+.plan-card {
+  width: 700px;
+  background: #f5f5f5;
+  border-radius: 18px;
+  padding: 12px;
+  font-family: sans-serif;
+}
+
+.plan-name {
+  margin-left: 5px;
+  font-size: 15px;
+  color: #757575;
+  font-weight: 550;
+
+}
+
+.plan-change {
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 13px;
+  margin: 0;
+  font-size: 14px;
+  color: #757575;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.plan-change:hover {
+  background: #eeeeee;
+  color: #333333;
+}
+
+.logoutBtn {
+   border: none;
+   cursor: pointer;
+  width: 90px;
+  background: #ffe2e3;
+  border-radius: 16px;
+  padding: 12px;
+  font-family: sans-serif;
+  margin-right: 600px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.logout-name {
+  margin: 0;
+  font-size: 17px;
+  color: #e7000b;
+  font-weight: 550;
+}
+.logoutBtn:hover {
+  background: #ffcfd1;
+}
+
+.logoutBtn:hover .logout-name {
+  color: #ce030d;
+}
+
+.profile-header {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.profile-image {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-top: -60px;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.profile-name2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.profile-username, .profile-email, .profile-joined {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 550;
+  color: #666;
+}
+
+.profile-role {
+  display: flex;
+  width: 40%;
+  margin-top: 0px;
+  padding: 5px 12px;
+  background: #f0f0f0;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 550;
+  color: #737373;
+}
+
+.school {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f8f8f8;
+  padding: 8px 12px;
+  
+  border-radius: 12px;
+  font-size: 14px;
+  color: #333;
+  margin-top: 50px;
+}
+
+.remove-school {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #666;
+}
+</style>
+
+<!-- Tooltip element -->
+<div id="custom-tooltip"></div>
+
+        </div>
+
+        <!-- Right column removed -->
+      </div>
+    </main>
+  </div>
+
+<script>
+const tooltip = document.getElementById("custom-tooltip");
+const badges = document.querySelectorAll(".earned-badge");
+if (badges && tooltip) {
+  badges.forEach(badge => {
+    badge.addEventListener("mousemove", (e) => {
+      tooltip.style.left = e.clientX + 15 + "px"; // offset from cursor
+      tooltip.style.top = e.clientY + 15 + "px";
+      tooltip.textContent = badge.dataset.tooltip;
+      tooltip.style.display = "block";
+    });
+    badge.addEventListener("mouseleave", () => {
+      tooltip.style.display = "none";
+    });
+  });
+}
+
+// Function to update badges based on streak
+function updateBadgesBasedOnStreak(streakDays) {
+  const badgeElements = document.querySelectorAll('.earned-badge');
+  
+  // Badge unlock thresholds
+  const badgeThresholds = [
+    { badge: badgeElements[0], name: 'Streak Starter', threshold: 1 },
+    { badge: badgeElements[1], name: 'Streak Soldier', threshold: 7 },
+    { badge: badgeElements[2], name: 'Streak Star', threshold: 30 }
+  ];
+  
+  badgeThresholds.forEach(({ badge, name, threshold }) => {
+    if (badge) {
+      if (streakDays >= threshold) {
+        badge.classList.remove('locked');
+      } else {
+        badge.classList.add('locked');
+      }
+    }
+  });
+}</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
+  // Duplicate import removed to fix SyntaxError
+  import { getFirestore, doc, getDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCCVCdehMJHuPCN_YblbANoY_wxplCZY6o",
+    authDomain: "memzi-app.firebaseapp.com",
+    projectId: "memzi-app",
+    storageBucket: "memzi-app.firebasestorage.app",
+    messagingSenderId: "349085053833",
+    appId: "1:349085053833:web:453159a83aef206ff02758",
+    measurementId: "G-64N2KVKC42"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const sbMount = document.getElementById('sidebar');
+
+  // Profile UI elements
+  const profileName = document.getElementById('profileName');
+  const profileUsername = document.getElementById('profileUsername');
+  const profileEmail = document.getElementById('profileEmail');
+  const profileJoined = document.getElementById('profileJoined');
+  const profileRole = document.getElementById('profileRole');
+  const logoutBtn = document.getElementById('logoutBtn');
+  const profileAvatar = document.getElementById('profileAvatar');
+
+  function formatJoinedDate(timestamp) {
+    if (!timestamp) return '';
+    const joined = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+    const now = new Date();
+    const diff = Math.floor((now - joined) / (1000 * 60 * 60 * 24));
+    return `Joined ${diff} day${diff === 1 ? '' : 's'} ago`;
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      window.location.href = 'sign-in.html';
+      return;
+    }
+    profileEmail.textContent = user.email || '';
+    profileName.textContent = user.displayName || 'No Name';
+    profileUsername.textContent = user.displayName ? '@' + user.displayName.replace(/\s+/g, '').toLowerCase() : '@unknown';
+    // Set avatar to first letter of email
+    if (profileAvatar && user.email) {
+      profileAvatar.textContent = user.email[0].toUpperCase();
+    }
+
+    // Try to get extra user data from Firestore
+    try {
+      const userDoc = await getDoc(doc(db, 'users', user.uid));
+      if (userDoc.exists()) {
+        const data = userDoc.data();
+        if (data.displayName) profileName.textContent = data.displayName;
+        if (data.username) profileUsername.textContent = '@' + data.username;
+        if (data.role) profileRole.textContent = data.role;
+        if (data.joined) profileJoined.textContent = formatJoinedDate(data.joined);
+        else if (user.metadata && user.metadata.creationTime) profileJoined.textContent = formatJoinedDate(new Date(user.metadata.creationTime));
+        else profileJoined.textContent = '';
+      } else {
+        // Fallback to Auth creation time
+        if (user.metadata && user.metadata.creationTime) profileJoined.textContent = formatJoinedDate(new Date(user.metadata.creationTime));
+        else profileJoined.textContent = '';
+        profileRole.textContent = 'User';
+      }
+    } catch (e) {
+      profileJoined.textContent = '';
+      profileRole.textContent = 'User';
+    }
+  });
+
+  if (logoutBtn) {
+    logoutBtn.onclick = async () => {
+      await signOut(auth);
+      window.location.href = 'sign-in.html';
+    };
+  }
+
+  
+
+  (async function loadSidebar(){
+    try{
+      const html = await (await fetch('sidebar.html')).text();
+      sbMount.innerHTML = html;
+      sbMount.querySelector('[data-route="home"]')?.classList.add('active');
+    }catch(e){
+      sbMount.innerHTML = '<div style="padding:16px">Sidebar failed to load.</div>';
+    }
+  })();
+
+  function initTopbarGoTimer(){
+    const goTimerEl = document.getElementById('goTimer') || document.querySelector('#topbar-mount .go-timer');
+    if (!goTimerEl || goTimerEl.dataset.countdownInit === '1') return;
+    goTimerEl.dataset.countdownInit = '1';
+
+    const now = new Date();
+    let target = new Date(now.getFullYear(), 3, 1, 0, 0, 0, 0); // April 1
+    if (now >= target) target = new Date(now.getFullYear() + 1, 3, 1, 0, 0, 0, 0);
+
+    const renderCountdown = () => {
+      const diff = target.getTime() - Date.now();
+
+      if (diff <= 0) {
+        const rollover = new Date(target.getFullYear() + 1, 3, 1, 0, 0, 0, 0);
+        target = rollover;
+      }
+
+      const safeDiff = Math.max(0, target.getTime() - Date.now());
+      const totalSeconds = Math.floor(safeDiff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      goTimerEl.innerHTML = `${days}<span>d</span>${hours}<span>h</span>${minutes}<span>m</span>${seconds}<span>s</span>`;
+    };
+
+    renderCountdown();
+    setInterval(renderCountdown, 1000);
+  }
+
+  (async function loadTopbar(){
+    try{
+      const topbarMount = document.getElementById('topbar-mount');
+      const html = await (await fetch('topbar.html')).text();
+      topbarMount.innerHTML = html;
+      initTopbarGoTimer();
+      initQuicksearch();
+    }catch(e){
+      console.error('Topbar failed to load:', e);
+    }
+  })();
+
+  function initQuicksearch() {
+    const menuButton = document.getElementById('menuButton');
+    const quicksearchInput = document.getElementById('quicksearchInput');
+    const quicksearchOverlay = document.getElementById('quicksearchOverlay');
+    const quicksearchResults = document.getElementById('quicksearchResults');
+
+    if (!menuButton || !quicksearchInput || !quicksearchOverlay || !quicksearchResults) {
+      console.error('Quicksearch elements not found!');
+      return;
+    }
+
+    const allTopics = [
+      { subject: 'Chemistry', id: 'C1', title: 'States of Matter', tag: 'Questionbank', href: 'subjects/chemistry?topic=states-of-matter' },
+      { subject: 'Chemistry', id: 'C2', title: 'Atomic Structure', tag: 'Questionbank', href: 'subjects/chemistry?topic=atomic-structure' },
+      { subject: 'Chemistry', id: 'C3', title: 'The Periodic Table', tag: 'Questionbank', href: 'subjects/chemistry?topic=the-periodic-table' },
+      { subject: 'Chemistry', id: 'C4', title: 'Chemical Bonding', tag: 'Questionbank', href: 'subjects/chemistry?topic=chemical-bonding' },
+      { subject: 'Chemistry', id: 'C5', title: 'Chemical Formulae and Equations', tag: 'Questionbank', href: 'subjects/chemistry?topic=chemical-formulae-and-equations' },
+      { subject: 'Chemistry', id: 'C6', title: 'Stoichiometry', tag: 'Questionbank', href: 'subjects/chemistry?topic=stoichiometry' },
+      { subject: 'Chemistry', id: 'C7', title: 'Acids, Bases and pH', tag: 'Questionbank', href: 'subjects/chemistry?topic=acids-bases-and-ph' },
+      { subject: 'Chemistry', id: 'C8', title: 'Energetics', tag: 'Questionbank', href: 'subjects/chemistry?topic=energetics' },
+      { subject: 'Chemistry', id: 'C9', title: 'Kinetics', tag: 'Questionbank', href: 'subjects/chemistry?topic=kinetics' },
+      { subject: 'Chemistry', id: 'C10', title: 'Chemical Equilibria', tag: 'Questionbank', href: 'subjects/chemistry?topic=chemical-equilibria' },
+      { subject: 'Chemistry', id: 'C11', title: 'Redox Reactions', tag: 'Questionbank', href: 'subjects/chemistry?topic=redox-reactions' },
+      { subject: 'Chemistry', id: 'C12', title: 'Electrochemistry', tag: 'Questionbank', href: 'subjects/chemistry?topic=electrochemistry' },
+      { subject: 'Chemistry', id: 'C13', title: 'Organic Chemistry', tag: 'Questionbank', href: 'subjects/chemistry?topic=organic-chemistry' },
+      { subject: 'Chemistry', id: 'C14', title: 'Industrial Chemistry', tag: 'Questionbank', href: 'subjects/chemistry?topic=industrial-chemistry' },
+      { subject: 'Chemistry', id: 'C15', title: 'Environmental Chemistry', tag: 'Questionbank', href: 'subjects/chemistry?topic=environmental-chemistry' },
+      { subject: 'Chemistry', id: 'C1', title: 'States of Matter', tag: 'Syllabus', href: 'subjects/chemistry/states-of-matter' },
+      { subject: 'Chemistry', id: 'C2', title: 'Atomic Structure', tag: 'Syllabus', href: 'subjects/chemistry/atomic-structure' },
+      { subject: 'Chemistry', id: 'C3', title: 'The Periodic Table', tag: 'Syllabus', href: 'subjects/chemistry/the-periodic-table' },
+      { subject: 'Chemistry', id: 'C4', title: 'Chemical Bonding', tag: 'Syllabus', href: 'subjects/chemistry/chemical-bonding' },
+      { subject: 'Chemistry', id: 'C5', title: 'Chemical Formulae and Equations', tag: 'Syllabus', href: 'subjects/chemistry/chemical-formulae-and-equations' },
+      { subject: 'Chemistry', id: 'C6', title: 'Stoichiometry', tag: 'Syllabus', href: 'subjects/chemistry/stoichiometry' },
+      { subject: 'Chemistry', id: 'C7', title: 'Acids, Bases and pH', tag: 'Syllabus', href: 'subjects/chemistry/acids-bases-and-ph' },
+      { subject: 'Chemistry', id: 'C8', title: 'Energetics', tag: 'Syllabus', href: 'subjects/chemistry/energetics' },
+      { subject: 'Chemistry', id: 'C9', title: 'Kinetics', tag: 'Syllabus', href: 'subjects/chemistry/kinetics' },
+      { subject: 'Chemistry', id: 'C10', title: 'Chemical Equilibria', tag: 'Syllabus', href: 'subjects/chemistry/chemical-equilibria' },
+      { subject: 'Chemistry', id: 'C11', title: 'Redox Reactions', tag: 'Syllabus', href: 'subjects/chemistry/redox-reactions' },
+      { subject: 'Chemistry', id: 'C12', title: 'Electrochemistry', tag: 'Syllabus', href: 'subjects/chemistry/electrochemistry' },
+      { subject: 'Chemistry', id: 'C13', title: 'Organic Chemistry', tag: 'Syllabus', href: 'subjects/chemistry/organic-chemistry' },
+      { subject: 'Chemistry', id: 'C14', title: 'Industrial Chemistry', tag: 'Syllabus', href: 'subjects/chemistry/industrial-chemistry' },
+      { subject: 'Chemistry', id: 'C15', title: 'Environmental Chemistry', tag: 'Syllabus', href: 'subjects/chemistry/environmental-chemistry' },
+    ];
+
+    menuButton.addEventListener('click', () => {
+      quicksearchOverlay.classList.add('active');
+      setTimeout(() => quicksearchInput.focus(), 100);
+      const modalBody = document.querySelector('.quicksearch-modal-body');
+      quicksearchResults.innerHTML = '<div class="quicksearch-empty">No results found</div>';
+      modalBody.classList.add('has-results');
+    });
+
+    quicksearchOverlay.addEventListener('click', (e) => {
+      if (e.target === quicksearchOverlay) {
+        closeSearch();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && quicksearchOverlay.classList.contains('active')) {
+        closeSearch();
+      }
+    });
+
+    function closeSearch() {
+      const modalBody = document.querySelector('.quicksearch-modal-body');
+      quicksearchOverlay.classList.remove('active');
+      quicksearchInput.value = '';
+      quicksearchResults.innerHTML = '';
+      modalBody.classList.remove('has-results');
+    }
+
+    quicksearchInput.addEventListener('input', (e) => {
+      performSearch(e.target.value);
+    });
+
+    function performSearch(query) {
+      const searchTerm = query.toLowerCase().trim();
+      const modalBody = document.querySelector('.quicksearch-modal-body');
+      
+      if (!searchTerm) {
+        quicksearchResults.style.opacity = '0';
+        quicksearchResults.style.transform = 'translateY(-4px)';
+        setTimeout(() => {
+          quicksearchResults.innerHTML = '<div class="quicksearch-empty">No results found</div>';
+          modalBody.classList.add('has-results');
+          setTimeout(() => {
+            quicksearchResults.style.opacity = '1';
+            quicksearchResults.style.transform = 'translateY(0)';
+          }, 20);
+        }, 150);
+        return;
+      }
+
+      const results = allTopics.filter(topic => {
+        return topic.title.toLowerCase().includes(searchTerm) ||
+               topic.id.toLowerCase().includes(searchTerm) ||
+               topic.subject.toLowerCase().includes(searchTerm);
+      });
+
+      renderResults(results.slice(0, 10));
+    }
+
+    function renderResults(results) {
+      const modalBody = document.querySelector('.quicksearch-modal-body');
+      
+      // Fade out
+      quicksearchResults.style.opacity = '0';
+      quicksearchResults.style.transform = 'translateY(-4px)';
+      
+      setTimeout(() => {
+        if (results.length === 0) {
+          quicksearchResults.innerHTML = '<div class="quicksearch-empty">No results found</div>';
+          modalBody.classList.add('has-results');
+        } else {
+          quicksearchResults.innerHTML = results.map(result => `
+            <a href="${result.href}" class="quicksearch-item">
+              <div class="quicksearch-icon">
+                <i class="fa-solid fa-align-left"></i>
+              </div>
+              <div class="quicksearch-content">
+                <div class="quicksearch-title">${result.subject}</div>
+                <div class="quicksearch-subtitle">${result.id}: ${result.title}</div>
+              </div>
+              <div class="quicksearch-tag">${result.tag}</div>
+            </a>
+          `).join('');
+          
+          modalBody.classList.add('has-results');
+        }
+        
+        // Fade in
+        setTimeout(() => {
+          quicksearchResults.style.opacity = '1';
+          quicksearchResults.style.transform = 'translateY(0)';
+        }, 20);
+      }, 150);
+    }
+  }
+
+  // Add this function after firebaseConfig
+async function initializeSubjectProgressForExistingUsers() {
+  const user = auth.currentUser;
+  if (!user) return;
+  
+  const ref = doc(db, "users", user.uid);
+  const snap = await getDoc(ref);
+  
+  if (snap.exists()) {
+    const data = snap.data();
+    
+    // Check if subjectProgress doesn't exist or has wrong structure
+if (
+  !data.subjectProgress ||
+  !data.subjectProgress.subjects ||
+  !data.subjectProgress.subjects.chemistry
+) {
+  await updateDoc(ref, {
+    subjectProgress: defaultSubjectProgress,
+    updatedAt: serverTimestamp()
+  });
+}
+
+if (!data.subjectProgressInitialized) {
+  await updateDoc(ref, {
+    subjectProgress: defaultSubjectProgress,
+    subjectProgressInitialized: true
+  });
+}
+  }
+}
+
+// Call this in onAuthStateChanged after getting the user
+onAuthStateChanged(auth, async (user) => {
+  if (!user) { window.location.href = "sign-in.html"; return; }
+  
+  const ref = doc(db, 'users', user.uid);
+await initializeSubjectProgressForExistingUsers();
+
+const snap = await getDoc(ref);
+const profile = snap.exists() ? snap.data() : {};
+  
+  const cards = document.querySelectorAll('.practice-card');
+
+cards.forEach(card => {
+  const subject = card.dataset.subject;
+
+  const progress =
+    profile.subjectProgress?.subjects?.[subject]?.overall ?? 0;
+
+  updateRing(card, progress);
+});
+});
+
+
+
+  // Add this constant after firebaseConfig in BOTH files:
+// In both home.html and chemistry.html, update the defaultSubjectProgress:
+const defaultSubjectProgress = {
+  subjects: {
+    chemistry: {
+      overall: 0,
+      topics: {
+        C1: 0, C2: 0, C3: 0, C4: 0, C5: 0,
+        C6: 0, C7: 0, C8: 0, C9: 0, C10: 0,
+        C11: 0, C12: 0, C13: 0, C14: 0, C15: 0
+      }
+    }
+  }
+};
+
+function updateRing(card, percent) {
+  const ring = card.querySelector('.ring-fill');
+  const pill = card.querySelector('.subject-pill');
+
+  const length = ring.getTotalLength();
+  ring.style.strokeDasharray = length;
+
+  const clamped = Math.max(0, Math.min(100, percent));
+  ring.style.strokeDashoffset = length * (1 - clamped / 100);
+
+  pill.textContent = `${Math.round(clamped)}%`;
+  pill.classList.toggle('is-filled', clamped > 0);
+}
+
+  const DEBUG_TODAY = null;
+  const todayIso = () => { const d = DEBUG_TODAY ? new Date(DEBUG_TODAY) : new Date(); d.setHours(0,0,0,0); return d.toISOString().slice(0,10); };
+  const isoDaysAgo = (n) => { const d = DEBUG_TODAY ? new Date(DEBUG_TODAY) : new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-n); return d.toISOString().slice(0,10); };
+  const daysBetween = (isoA, isoB) => { if(!isoA||!isoB) return Infinity; const a=new Date(`${isoA}T00:00:00`); const b=new Date(`${isoB}T00:00:00`); return Math.round((b-a)/86400000); };
+  const weekStartSunday = (isoDate) => { const d = new Date(`${isoDate}T00:00:00`); const day=d.getDay(); d.setDate(d.getDate()-day); d.setHours(0,0,0,0); return d.toISOString().slice(0,10); };
+  const isSameWeekSundayStart = (isoA, isoB) => weekStartSunday(isoA) === weekStartSunday(isoB);
+
+export async function saveOnboarding(formData){
+  const user = auth.currentUser;
+  if (!user) return;
+  const ref = doc(db, "users", user.uid);
+  await setDoc(ref, {
+    age: formData.age ?? null,
+    username: formData.username ?? user.displayName ?? "User",
+    subjects: formData.subjects ?? [],
+    avatarUrl: user.photoURL ?? "",
+    stats: { streak: 1, xp: 0, coins: 0, lastActive: todayIso(), completions: [todayIso()], frozen: [] },
+    subjectProgress: defaultSubjectProgress, // ADD THIS LINE
+    completions: [todayIso()],
+    frozen: [],
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp()
+  }, { merge: true });
+}
+
+  async function updateDailyStats(ref){
+    const snap = await getDoc(ref);
+    const data = snap.exists() ? snap.data() : {};
+    const stats = data.stats || {};
+    const last = stats.lastActive || null;
+    const today = todayIso();
+    const gap = daysBetween(last, today);
+
+    const thisWeekStart = weekStartSunday(today);
+    const filterWeek = (arr=[]) => arr.filter(iso => isSameWeekSundayStart(iso, today));
+
+    let completions = Array.isArray(stats.completions) ? stats.completions.slice()
+                    : Array.isArray(data.completions) ? data.completions.slice() : [];
+    let frozen = Array.isArray(stats.frozen) ? stats.frozen.slice()
+                 : Array.isArray(data.frozen) ? data.frozen.slice() : [];
+
+    if (last && !isSameWeekSundayStart(last, today)) { completions = []; frozen = []; }
+
+    if (last === today) {
+      if (!completions.includes(today)) completions.push(today);
+      const newStats = { ...stats, completions };
+      await updateDoc(ref, { stats: newStats, completions, frozen, updatedAt: serverTimestamp() });
+      return { stats: newStats, meta: { isNewDay:false, wasFrozen:false, wasReset:false, frozenDates:frozen, missedDates:[] } };
+    }
+
+    let newStreak = stats.streak ?? 0;
+    let newCompletions = completions.includes(today) ? completions : completions.concat(today);
+    let newFrozen = frozen;
+    let wasFrozen = false;
+    let wasReset = false;
+    let missedDates = [];
+
+    if (gap === 1) {
+      newStreak = newStreak + 1;
+    } else if (gap === 2) {
+      const missed = isoDaysAgo(1);
+      missedDates = [missed];
+      if (!newFrozen.includes(missed)) newFrozen = newFrozen.concat(missed);
+      newStreak = newStreak + 1;
+      wasFrozen = true;
+    } else if (gap > 2 || !isFinite(gap)) {
+      newStreak = 1;
+      newCompletions = [today];
+      newFrozen = [];
+      wasReset = true;
+      missedDates = [];
+    }
+
+    newCompletions = filterWeek(newCompletions);
+    newFrozen = filterWeek(newFrozen);
+
+    const newStats = {
+      streak: newStreak,
+      xp: (stats.xp ?? 0) + 10,
+      coins: (stats.coins ?? 0) + 5,
+      lastActive: today,
+      completions: newCompletions,
+      frozen: newFrozen
+    };
+
+    await updateDoc(ref, { stats: newStats, completions: newCompletions, frozen: newFrozen, updatedAt: serverTimestamp() });
+
+    return { stats: newStats, meta: { isNewDay:true, wasFrozen, wasReset, frozenDates:newFrozen, missedDates } };
+  }
+
+function renderUser(profile, user){
+  const sbNameEl = sbMount.querySelector('#sidebarUsername');
+  const sbBrandImg = sbMount.querySelector('#sidebarUserAvatar');
+  const sbFootImg  = sbMount.querySelector('#sidebarUserAvatarSmall');
+
+  const avatar = profile.avatarUrl || user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(profile.username || 'User')}&length=1`;
+  if (sbNameEl) sbNameEl.textContent = profile.username || user.displayName || 'User';
+  if (sbBrandImg) sbBrandImg.src = avatar;
+  if (sbFootImg)  sbFootImg.src  = avatar;
+
+  const streakVal = document.querySelector('.streak-value');
+  const xpVal     = document.querySelector('.xp-value');
+  const coinVal   = document.querySelector('.coin-value');
+  const streakCount = document.querySelector('.streak-count');
+
+  if (streakVal) streakVal.textContent = profile.stats?.streak ?? 0;
+  if (xpVal) xpVal.textContent = `${profile.stats?.xp ?? 0}XP`;
+  if (coinVal) coinVal.textContent = profile.stats?.coins ?? 0;
+  if (streakCount) streakCount.textContent = `${profile.stats?.streak ?? 0}-day streak`;
+
+  // Update topbar stats
+  const topbarStreak = document.getElementById('topbarStreak');
+  const topbarXP = document.getElementById('topbarXP');
+  const topbarCoins = document.getElementById('topbarCoins');
+  const topbarAvatar = document.getElementById('topbarAvatar');
+
+  if (topbarStreak) topbarStreak.textContent = profile.stats?.streak ?? 0;
+  if (topbarXP) topbarXP.textContent = `${profile.stats?.xp ?? 0}XP`;
+  if (topbarCoins) topbarCoins.textContent = profile.stats?.coins ?? 0;
+  if (topbarAvatar) {
+    topbarAvatar.src = avatar;
+    topbarAvatar.alt = `${profile.username || user.displayName || 'User'} avatar`;
+  }
+
+  // Update badges based on streak
+  const currentStreak = profile.stats?.streak ?? 0;
+  updateBadgesBasedOnStreak(currentStreak);
+
+  // UPDATE CHEMISTRY PROGRESS RING AND PILL
+  updateChemistryProgress(profile);
+}
+
+// NEW FUNCTION: Update Chemistry progress display
+function updateChemistryProgress(profile) {
+  const chemistryCard = document.querySelector('.practice-card.chemistry');
+  if (!chemistryCard) return;
+  
+  // Get progress from Firestore, default to 0
+  const chemProgress = profile.subjectProgress?.subjects?.chemistry?.overall || 0;
+  const progressPercent = Math.round(chemProgress * 100);
+   
+  // Update data attribute
+  chemistryCard.dataset.progress = progressPercent;
+  
+  // Update progress ring
+  const fill = chemistryCard.querySelector('.ring-fill');
+  const track = chemistryCard.querySelector('.ring-track');
+  const pill = chemistryCard.querySelector('.subject-pill');
+  
+  if (fill && track) {
+    const len = track.getTotalLength();
+    fill.style.strokeDasharray = len;
+    // Start hidden and animate from left to target
+    fill.style.strokeDashoffset = len;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        fill.style.strokeDashoffset = len - (len * progressPercent / 100);
+      });
+    });
+  }
+  
+  if (pill) {
+    if (progressPercent > 0) {
+      pill.textContent = `${progressPercent}%`;
+      pill.classList.add('is-filled');
+    } else {
+      pill.textContent = '0%';
+      pill.classList.remove('is-filled');
+    }
+  }
+}
+
+  function triggerStreakAnimation(isFrozenToday){
+    const todayDot = document.querySelector('.streak-day.today .dot');
+    if (!todayDot) return;
+    todayDot.classList.remove('dot-activate'); void todayDot.offsetWidth;
+    todayDot.classList.add('dot-activate');
+    todayDot.innerHTML = `<i class="fa-solid fa-check check-icon" style="color:#fff"></i>`;
+  }
+
+  function initStreak(stats){
+    const streakCountEl = document.querySelector('.streak-count');
+    const streakSubEl   = document.querySelector('.streak-sub');
+    const streakDaysEl  = document.querySelector('.streak-calendar');
+    if (!streakDaysEl || !streakCountEl || !streakSubEl) return;
+
+    const completionSet = new Set((stats?.completions || []).filter(Boolean));
+    const frozenSet = new Set((stats?.frozen || []).filter(Boolean));
+
+    const today = DEBUG_TODAY ? new Date(DEBUG_TODAY) : new Date();
+    today.setHours(0,0,0,0);
+    const todayIsoStr = today.toISOString().slice(0,10);
+
+    function getWeekDates(date){
+      const start = new Date(date);
+      start.setUTCDate(date.getUTCDate() - date.getUTCDay());
+      return Array.from({length:7}, (_,i)=>{
+        const d = new Date(start);
+        d.setUTCDate(start.getUTCDate()+i);
+        return d;
+      });
+    }
+
+    const week = getWeekDates(today);
+    const streak = Math.max(stats?.streak ?? 1, 1);
+    streakCountEl.textContent = `${streak}-day streak`;
+    streakSubEl.textContent = "Log today to keep the run alive.";
+
+    streakDaysEl.innerHTML = week.map(d=>{
+      const iso = d.toISOString().slice(0,10);
+      const dayLabel = d.toLocaleDateString(undefined,{weekday:'short'});
+      const isToday = iso === todayIsoStr;
+      const isFrozen = frozenSet.has(iso);
+      const done = completionSet.has(iso) || isFrozen;
+      const classes = ['streak-day'];
+      if (done) classes.push('completed');
+      if (isFrozen) classes.push('frozen');
+      if (isToday) classes.push('today');
+      const icon = done ? `<i class="fa-solid fa-check" style="color:#fff"></i>` : '';
+      return `
+  <div class="${classes.join(' ')}">
+    <span class="day-label">${dayLabel}</span>
+    <span class="dot">${icon}</span>
+  </div>`;
+    }).join('');
+  }
+
+  onAuthStateChanged(auth, async (user)=>{
+    if (!user) { window.location.href = "sign-in.html"; return; }
+
+    const ref = doc(db, 'users', user.uid);
+    const snap = await getDoc(ref);
+    let profile = snap.exists() ? snap.data() : {};
+
+    // Ensure stats object exists (handle legacy data)
+    if (!snap.exists() || !profile.stats) {
+      const today = todayIso();
+      const initialStats = {
+        streak: 1,
+        xp: 0,
+        coins: 0,
+        lastActive: today,
+        completions: [today],
+        frozen: []
+      };
+      
+      if (!snap.exists()) {
+        // Brand new user
+        await setDoc(ref, {
+          username: user.displayName || 'User',
+          subjects: [],
+          age: null,
+          stats: initialStats,
+          subjectProgress: defaultSubjectProgress,
+          completions: [today],
+          frozen: [],
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+      } else {
+        // Existing user but missing stats - add it
+        await updateDoc(ref, {
+          stats: initialStats,
+          updatedAt: serverTimestamp()
+        });
+      }
+      
+      profile = (await getDoc(ref)).data();
+    }
+
+    const { stats, meta } = await updateDailyStats(ref);
+    profile = { ...profile, stats };
+
+    // Cache user data for instant access on other pages
+    console.log('User data cached:', profile.username);
+
+    renderUser(profile, user);
+    initStreak(profile.stats);
+
+    // Hide loading overlay
+    const loadingOverlay = document.getElementById('loading-overlay');
+    if (loadingOverlay) {
+      loadingOverlay.classList.add('hidden');
+    }
+
+    if (meta.isNewDay) {
+      setTimeout(()=>{
+        const isFrozenToday = meta.wasFrozen && meta.missedDates.includes(isoDaysAgo(1));
+        triggerStreakAnimation(isFrozenToday);
+      }, 400);
+    }
+  });
+</script>
+
+<script>
+  const track = document.querySelector('.carousel-track');
+  if (track) {
+    const items = Array.from(track.children);
+    const dots = document.querySelectorAll('.carousel-dots .dot');
+    let index = 0;
+    function goToSlide(i) {
+      track.style.transform = `translateX(-${i * 100}%)`;
+      dots.forEach(dot => dot.classList.remove('active'));
+      dots[i].classList.add('active');
+      index = i;
+    }
+    setInterval(() => {
+      let nextIndex = (index + 1) % items.length;
+      goToSlide(nextIndex);
+    }, 10000);
+    dots.forEach((dot, i) => dot.addEventListener('click', () => goToSlide(i)));
+  }
+
+  const heroQuotes = [
+    "“Success is built from small efforts, repeated.”",
+    "“Don’t watch the clock; do what it does. Keep going.”",
+    "“Little by little, a little becomes a lot.”"
+  ];
+  const heroText = document.querySelector('.quote-hero-text');
+  const heroDots = document.querySelectorAll('.dot-row span');
+  const heroBtn  = document.querySelector('.quote-hero-btn');
+  let heroIndex = 0;
+  function setHeroQuote(i){
+    if (!heroText || !heroDots.length) return;
+    heroText.textContent = heroQuotes[i];
+    heroDots.forEach(d=>d.classList.remove('active'));
+    heroDots[i].classList.add('active');
+    heroIndex = i;
+  }
+  heroDots.forEach(d=>d.addEventListener('click', ()=>setHeroQuote(Number(d.dataset.quote))));
+  if (heroBtn) heroBtn.addEventListener('click', ()=>setHeroQuote((heroIndex+1)%heroQuotes.length));
+  if (heroText && heroDots.length) setInterval(()=>{ setHeroQuote((heroIndex+1)%heroQuotes.length); }, 10000);
+</script>
+
+<script>
+  const page = document.getElementById("page");
+  page.classList.add("page-enter");
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      page.classList.add("page-enter-active");
+      page.classList.remove("page-enter");
+    });
+  });
+
+  const snowRoot = document.querySelector('.winter-hero .snowfield');
+  if (snowRoot) {
+    const flakes = 36;
+    const symbols = ['\u2744', '\u2745', '\u2746'];
+    for (let i = 0; i < flakes; i++) {
+      const f = document.createElement('span');
+      f.className = 'snowflake';
+      f.textContent = symbols[i % symbols.length];
+      const size = 8 + Math.random() * 8;
+      const startX = Math.random() * 100;
+      const duration = 8 + Math.random() * 7;
+      const delay = Math.random() * 6;
+      const drift = Math.random() * 24 - 12;
+      const driftStart = Math.random() * 16 - 8;
+      f.style.left = `${startX}%`;
+      f.style.fontSize = `${size}px`;
+      f.style.animationDelay = `${delay}s`;
+      f.style.setProperty('--drift', `${drift}px`);
+      f.style.setProperty('--drift-start', `${driftStart}px`);
+      f.style.setProperty('--fall-duration', `${duration}s`);
+      snowRoot.appendChild(f);
+    }
+  }
+
+  const countdownEl = document.getElementById('winterCountdown');
+  if (countdownEl) {
+    function getTargetDate(){
+      const now = new Date();
+      const year = now.getUTCFullYear();
+      return new Date(Date.UTC(year, 2, 15, 23, 59, 59));
+    }
+    const target = getTargetDate();
+    function tick(){
+      const now = new Date();
+      const diff = target - now;
+      if (diff <= 0){
+        countdownEl.textContent = '0d 0h 0m 0s';
+        return;
+      }
+      const s = Math.floor(diff/1000);
+      const days = Math.floor(s/86400);
+      const hrs = Math.floor((s % 86400)/3600);
+      const mins = Math.floor((s % 3600)/60);
+      const secs = s % 60;
+      countdownEl.textContent = `${days}d ${hrs}h ${mins}m ${secs}s`;
+      requestAnimationFrame(()=>{ setTimeout(tick, 1000); });
+    }
+    tick();
+  }
+</script>
+
+<script>
+  (function(){
+    const card = document.getElementById('pollCard');
+    const qEl = document.getElementById('pollQuestion');
+    const optsEl = document.getElementById('pollOptions');
+    const statusEl = document.getElementById('pollStatus');
+    const submitBtn = document.getElementById('pollSubmit');
+
+    // TODO: set to your Discord webhook or other endpoint
+    const WEBHOOK_URL = 'https://discord.com/api/webhooks/1462528238701121648/zqjDZsRcXrACfDgbpoDbT5hnorvw5ek3mPmWnpU2GuCFrQjwRBCE4zr4Kw-f2LLqFPZ8';
+
+    // Example poll; replace by loading from poll.js or Firestore
+    const pollData = {
+      id: 'poll-2026-01-18',
+      question: 'Which subject should we spotlight next?',
+      options: [
+        { id: 'chem', label: 'Chemistry' },
+        { id: 'bio', label: 'Biology' },
+        { id: 'phys', label: 'Physics' },
+        { id: 'math', label: 'Math' },
+        { id: 'hist', label: 'History' }
+      ],
+      allowRevote: false
+    };
+
+    let selected = null;
+    let submitting = false;
+
+    function renderPoll(p){
+      if (!card) return;
+      card.dataset.pollId = p.id;
+      qEl.textContent = p.question;
+      optsEl.innerHTML = '';
+      p.options.forEach(opt=>{
+        const div = document.createElement('button');
+        div.type = 'button';
+        div.className = 'poll-option';
+        div.dataset.optionId = opt.id;
+        div.innerHTML = `<span>${opt.label}</span><span class="pct"></span>`;
+        div.addEventListener('click', ()=>{
+          selected = opt.id;
+          document.querySelectorAll('.poll-option').forEach(o=>o.classList.remove('active'));
+          div.classList.add('active');
+          submitBtn.disabled = false;
+          statusEl.textContent = 'Ready to submit.';
+        });
+        optsEl.appendChild(div);
+      });
+      submitBtn.disabled = true;
+      statusEl.textContent = 'Choose an option.';
+    }
+
+async function sendVote(pollId, optionId){
+      const payload = {
+        content: `🗳️ Poll ${pollId}: ${optionId}`,
+        username: 'Poll Bot'
+      };
+      return fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    submitBtn?.addEventListener('click', async ()=>{
+      if (!selected || submitting) return;
+      submitting = true;
+      submitBtn.disabled = true;
+      statusEl.textContent = 'Submitting...';
+      try{
+        await sendVote(card.dataset.pollId, selected);
+        statusEl.textContent = pollData.allowRevote
+          ? 'Vote recorded. You can change your choice.'
+          : 'Vote recorded.';
+        if (!pollData.allowRevote){
+          document.querySelectorAll('.poll-option').forEach(o=>o.disabled = true);
+        } else {
+          submitBtn.disabled = false;
+        }
+      }catch(err){
+        console.error(err);
+        statusEl.textContent = 'Failed to submit. Try again.';
+        submitBtn.disabled = false;
+      }finally{
+        submitting = false;
+      }
+    });
+
+    renderPoll(pollData);
+  })();
+</script>
+
+<!-- Subject navigation + /subjects redirect -->
+<script>
+  (function(){
+    const subjectOrder = ['chemistry', 'biology', 'physics', 'math', 'history'];
+    const cards = document.querySelectorAll('.practice-card');
+    cards.forEach(card => {
+      const subject = card.dataset.subject || subjectOrder.find(s => card.classList.contains(s));
+      if (!subject) return;
+      const target = `subjects/${subject}.html`;
+      const button = card.querySelector('.subject-button');
+      const label = card.querySelector('.badge-label');
+      const attach = (el) => el && el.addEventListener('click', () => { window.location.href = target; });
+      attach(button);
+      attach(label);
+      if (button) button.setAttribute('aria-label', `${subject} badge → go to ${target}`);
+    });
+
+    // Redirect /subjects -> /subjects/chemistry
+    const normalizedPath = window.location.pathname.replace(/\/+$/, '');
+    if (normalizedPath === 'subjects') {
+      window.location.replace('subjects/chemistry.html');
+    }
+  })();
+
+  /* Progress ring wiring for provided SVG path */
+  (function(){
+    document.querySelectorAll('.practice-card').forEach(card=>{
+      const pct = Math.max(0, Math.min(100, Number(card.dataset.progress || 0)));
+      const fill = card.querySelector('.ring-fill');
+      const track = card.querySelector('.ring-track');
+      const pill = card.querySelector('.subject-pill');
+      if (fill && track){
+        const len = track.getTotalLength();
+        fill.style.strokeDasharray = len;
+        // start hidden and animate from left to target
+        fill.style.strokeDashoffset = len;
+        requestAnimationFrame(()=>{
+          requestAnimationFrame(()=>{
+            fill.style.strokeDashoffset = len - (len * pct / 100);
+          });
+        });
+      }
+      if (pill){
+        if (pct > 0){
+          pill.textContent = `${pct}%`;
+          pill.classList.add('is-filled');
+        } else {
+          pill.textContent = '0%';
+          pill.classList.remove('is-filled');
+        }
+      }
+    });
+  })();
+</script>
+
+
+<div id="page-loading-bar"></div>
+<script>
+  window.addEventListener('load', () => {
+    requestAnimationFrame(() => {
+      document.body.classList.add('loaded');
+    });
+  });
+
+  // Smooth navigation with loading bar
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    
+    const href = link.getAttribute('href');
+    // Only intercept internal links (relative URLs)
+    if (!href || href.startsWith('#') || href.startsWith('http://') || href.startsWith('https://') || href.startsWith('mailto:')) return;
+    
+    e.preventDefault();
+    
+    // Show loading bar immediately
+    const loadingBar = document.getElementById('page-loading-bar');
+    if (loadingBar) {
+      document.body.classList.remove('loaded');
+      loadingBar.style.display = 'block';
+    }
+    
+    // Small delay to ensure bar is visible, then navigate
+    setTimeout(() => {
+      window.location.href = href;
+    }, 50);
+  });
+</script>
+
+</body>
+</html>

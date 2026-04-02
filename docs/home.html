@@ -4,10 +4,10 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Memzi | Home</title>
-  <link rel="icon" href="images/favicon.ico" type="image/ico">
+  <link rel="icon" href="/docs/images/favicon.ico" type="image/ico">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css" />
-  <link rel="stylesheet" href="loading.css">
+  <link rel="stylesheet" href="/docs/loading.css">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
   </style>
@@ -920,7 +920,7 @@ html, body {
         <div class="winter-copy">
           <h2 style="font-family: 'Zalando Sans Expanded', sans-serif;" class="winter-title">Memzi Go™</h2>
           <div class="winter-timer">
-            <span style="font-family: 'Zalando Sans Expanded', sans-serif;">Ends in</span>
+            <span style="font-family: 'Zalando Sans Expanded', sans-serif;">Opens in</span>
             <span style="font-family: 'Zalando Sans Expanded', sans-serif;" class="time" id="winterCountdown">--d --h --m --s</span>
           </div>
           <button id="winter-cta" class="winter-cta">
@@ -1045,17 +1045,17 @@ html, body {
 
     <section class="badge-gallery">
   <div class="earned-badge" data-tooltip="Awarded for starting your first streak!">
-    <img src="images/streakbadge.png" alt="Badge">
+    <img src="/docs/images/streakbadge.png" alt="Badge">
     <div class="earned-label">Streak Starter</div>
   </div>
 
   <div class="earned-badge locked" data-tooltip="Earn this after a 7-day streak.">
-    <img src="images/streakbadge7.png" alt="Locked badge">
+    <img src="/docs/images/streakbadge7.png" alt="Locked badge">
     <div class="earned-label">Streak Soldier</div>
   </div>
 
   <div class="earned-badge locked" data-tooltip="Earn this after a 30-day streak.">
-    <img src="images/streakbadge30.png" alt="Locked badge">
+    <img src="/docs/images/streakbadge30.png" alt="Locked badge">
     <div class="earned-label">Streak Star</div>
   </div>
 </section>
@@ -1071,7 +1071,7 @@ html, body {
       <div class="streak-card">
         <div class="streak-body">
           <div class="streak-top">
-            <img class="streak-icon-img" src="images/streak.png" alt="Streak flame icon">
+            <img class="streak-icon-img" src="/docs/images/streak.png" alt="Streak flame icon">
             <div><span class="streak-count">2-day streak</span></div>
           </div>
           <p class="streak-sub">Log today to keep the run alive.</p>
@@ -1162,7 +1162,7 @@ function updateBadgesBasedOnStreak(streakDays) {
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
   import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
   import { getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp, arrayUnion } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
-  import UserDataCache from './userDataCache.js';
+  import UserDataCache from '/docs/userDataCache.js';
 
   const firebaseConfig = {
     apiKey: "AIzaSyCCVCdehMJHuPCN_YblbANoY_wxplCZY6o",

@@ -1,0 +1,112 @@
+# 🎯 Quick Reference Card
+
+## Start Here
+
+```bash
+cd /Users/lukas/memziapp
+node server.js
+```
+
+Then open in browser:
+- Admin: http://localhost:3000/admin-available-dates.html
+- Booking: http://localhost:3000/hire-tutor.html
+
+---
+
+## Admin Login
+```
+Username: admin
+Password: admin123
+```
+
+---
+
+## API Endpoints
+
+### Get Dates
+```bash
+curl http://localhost:3000/api/available-dates
+```
+
+### Add/Update Dates
+```bash
+curl -X POST http://localhost:3000/api/available-dates \
+  -H "Content-Type: application/json" \
+  -d '{
+    "dates": {"2026-05-01": ["09:00", "14:00"]},
+    "password": "admin123"
+  }'
+```
+
+---
+
+## How It Works
+
+```
+Admin Panel → Add Date → Click Save → Server Updates → 
+Booking Form Refreshes → Calendar Shows New Date
+```
+
+---
+
+## Files Changed
+
+| File | Change |
+|------|--------|
+| hire-tutor.html | Added dynamic fetch from API |
+| admin-available-dates.html | Now saves to server API |
+| server.js | Already configured |
+
+---
+
+## Data Format
+
+```json
+{
+  "2026-04-15": ["09:00", "10:00", "14:00"],
+  "2026-04-16": ["11:00", "15:00"]
+}
+```
+
+---
+
+## Troubleshooting
+
+| Issue | Fix |
+|-------|-----|
+| Calendar empty | Add dates in admin panel |
+| Changes don't appear | Refresh booking form |
+| Server won't start | Check port 3000 not in use |
+| Login fails | Username: admin, Password: admin123 |
+| API error | Check console: F12 → Console |
+
+---
+
+## Key URLs
+
+| Purpose | URL |
+|---------|-----|
+| Booking Form | http://localhost:3000/hire-tutor.html |
+| Admin Panel | http://localhost:3000/admin-available-dates.html |
+| API | http://localhost:3000/api/available-dates |
+
+---
+
+## Documentation
+
+- **Quick Start:** QUICK_START.md (2 min)
+- **Testing:** TESTING_GUIDE.md (30 min)
+- **Full Docs:** See DOCUMENTATION_INDEX.md
+
+---
+
+## Stop Server
+
+```
+Press Ctrl+C in terminal
+```
+
+---
+
+**Last Updated:** April 1, 2026
+**Status:** ✅ Production Ready
